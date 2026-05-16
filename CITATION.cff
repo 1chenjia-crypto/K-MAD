@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the K-MAD manuscript and link to this code repository."
+title: "K-MAD: A knowledge-guided multi-agent framework for functional module discovery in cancer protein-protein interaction networks"
+type: software
+version: "0.1.0"
+authors:
+  - family-names: "Chen"
+    given-names: "Jia"
+  - family-names: "Xu"
+    given-names: "Bo"
+  - family-names: "Li"
+    given-names: "Haonan"
+  - family-names: "Zhong"
+    given-names: "Bingxu"
+  - family-names: "Li"
+    given-names: "Litong"
+  - family-names: "Kong"
+    given-names: "Yan"
+  - family-names: "Lu"
+    given-names: "Hui"
+repository-code: "https://github.com/<your-org-or-user>/kmad"
+license: "MIT"
+keywords:
+  - knowledge-guided module discovery
+  - multi-agent
+  - PPI network
+  - hepatocellular carcinoma
+  - cirrhosis-to-HCC transition
+preferred-citation:
+  type: article
+  title: "K-MAD: A knowledge-guided multi-agent framework for functional module discovery in cancer protein-protein interaction networks"
+  authors:
+    - family-names: "Chen"
+      given-names: "Jia"
+    - family-names: "Xu"
+      given-names: "Bo"
+    - family-names: "Li"
+      given-names: "Haonan"
+    - family-names: "Zhong"
+      given-names: "Bingxu"
+    - family-names: "Li"
+      given-names: "Litong"
+    - family-names: "Kong"
+      given-names: "Yan"
+    - family-names: "Lu"
+      given-names: "Hui"
+  journal: "Manuscript in preparation"
+  year: 2026
+  notes: "Use the final journal or preprint citation once available."

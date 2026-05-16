@@ -1,0 +1,13 @@
+numpy>=1.23
+pandas>=1.5
+scipy>=1.10
+scikit-learn>=1.2
+networkx>=2.8
+pydantic>=1.10,<3
+spacy>=3.5
+transformers>=4.35
+torch>=2.1
+torch-geometric>=2.4
+python-igraph>=0.10
+leidenalg>=0.10
+gseapy>=1.1

@@ -1,0 +1,36 @@
+{
+    "project": "KMAP",
+    "resource_pack_version": "v1.0",
+    "description": "Resource manifest for KMAP multi-agent framework.",
+    "concept_db": {
+      "version": "v1.0",
+      "description": "Canonical biological concept dictionary used by K-Agent.",
+      "files": {
+        "pathway_terms_file": "resources/concept_db/pathway_terms.txt",
+        "process_terms_file": "resources/concept_db/process_terms.txt",
+        "concept_synonym_file": "resources/concept_db/concept_synonym_map.json"
+      }
+    },
+    "mygene_local": {
+      "version": "v1.0",
+      "description": "Local gene alias mapping dictionary for gene normalization.",
+      "files": {
+        "alias_map_file": "resources/mygene_local/gene_alias_map.pkl"
+      }
+    },
+    "models": {
+      "biobert_model": {
+        "version": "local_biobert_v1",
+        "description": "Local pretrained BioBERT model used for embedding and semantic encoding.",
+        "path": "resources/models/biobert-model"
+      }
+    },
+    "examples": {
+      "version": "v1.0",
+      "description": "Optional example files for testing the pipeline.",
+      "files": {
+        "sample_abstract_file": "resources/examples/sample_abstracts.txt",
+        "sample_ppi_file": "resources/examples/sample_ppi.tsv"
+      }
+    }
+  }
