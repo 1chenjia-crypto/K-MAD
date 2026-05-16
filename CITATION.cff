@@ -18,7 +18,7 @@ authors:
     given-names: "Yan"
   - family-names: "Lu"
     given-names: "Hui"
-repository-code: "https://github.com/<your-org-or-user>/kmad"
+repository-code: "https://github.com/1chenjia-crypto/K-MAD"
 license: "MIT"
 keywords:
   - knowledge-guided module discovery
