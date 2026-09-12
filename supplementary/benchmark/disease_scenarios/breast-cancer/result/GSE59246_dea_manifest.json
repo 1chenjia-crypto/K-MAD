@@ -1,0 +1,19 @@
+{
+  "dataset": "GSE59246",
+  "platform": "GPL13607",
+  "contrast": "IBC - DCIS",
+  "selected_samples": [46, 56],
+  "excluded_groups": ["Normal breast tissue", "other non-DCIS/IBC samples"],
+  "input": "${KMAD_PROJECT_ROOT}/multi-disease/breast-cancer/GSE59246_series_matrix.txt.gz",
+  "annotation": "${KMAD_PROJECT_ROOT}/multi-disease/breast-cancer/GPL13607_annotation.tsv",
+  "preprocessing": {
+    "source": "GEO Series Matrix processed expression",
+    "additional_log2_applied": false,
+    "expression_range": [0.5792, 18.6111],
+    "note": "No additional RMA/GC-RMA/quantile normalization"
+  },
+  "probe_to_gene": "first symbol before ///; trim; mean aggregation",
+  "method": "limma lmFit -> contrasts.fit -> eBayes -> topTable; BH",
+  "threshold": "adj.P.Val < 0.001 & abs(logFC) > 1",
+  "outputs": "${KMAD_PROJECT_ROOT}/multi-disease/breast-cancer/result"
+}

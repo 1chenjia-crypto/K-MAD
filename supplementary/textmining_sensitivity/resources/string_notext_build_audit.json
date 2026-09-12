@@ -1,0 +1,43 @@
+{
+ "source_links": "${KMAD_PROJECT_ROOT}/STRING_local/9606.protein.links.detailed.v12.0.txt",
+ "source_links_sha256": "4587c8c1df62c91e2f6af06e6039e84579455e4a94cd44a96c89075ac19d6451",
+ "source_info": "${KMAD_PROJECT_ROOT}/STRING_local/9606.protein.info.v12.0.txt",
+ "source_info_sha256": "a65e52748022d6a8e953843645a5032b094017225d95de9c6cb6fd4577d0a7ad",
+ "string_version": "v12.0",
+ "species": "9606 Homo sapiens",
+ "prior": 0.041,
+ "channels": [
+  "neighborhood",
+  "fusion",
+  "cooccurence",
+  "coexpression",
+  "experimental",
+  "database",
+  "textmining"
+ ],
+ "channels_kept_for_notext": [
+  "neighborhood",
+  "fusion",
+  "cooccurence",
+  "coexpression",
+  "experimental",
+  "database"
+ ],
+ "rows_total": 13715404,
+ "rows_mapped_to_symbols": 13715404,
+ "reconstruction_control": {
+  "description": "all seven channels recombined vs the published combined_score",
+  "exact_match_fraction": 0.5034206794054334,
+  "within_1_fraction": 0.9990940113758224,
+  "max_abs_diff": 2,
+  "median_abs_diff": 0.0
+ },
+ "threshold_700_effect": {
+  "full_ge700": 473860,
+  "notext_ge700": 266562,
+  "both": 266544,
+  "lost": 207316,
+  "gained": 18
+ },
+ "limitation": "links.full is not available locally, so direct and homology-transferred text-mining evidence cannot be separated; removing the text-mining column removes both together."
+}

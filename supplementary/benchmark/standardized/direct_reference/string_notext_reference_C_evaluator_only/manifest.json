@@ -1,0 +1,39 @@
+{
+  "task": "evaluator-only Reference C pathway recovery for frozen primary HCC STRING no-text sensitivity partition",
+  "no_upstream_rerun": true,
+  "frozen_partition_path": "${KMAD_PROJECT_ROOT}/runs/GSE63898_STRING_NOTEXT_SENSITIVITY_20260827_213638/DEWR_result_notext/leiden/all_modules.csv",
+  "partition_filter": {
+    "Seed": 42,
+    "Resolution": 1.5
+  },
+  "module_rows_used": 14,
+  "module_membership_changed": false,
+  "reference": "HCC disease-specific direct Reference C",
+  "reference_path": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/direct_reference/ref_C_HCC.json",
+  "reference_gene_count": 120,
+  "evaluator_script": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/_run_final_benchmark.py",
+  "evaluator_function": "evaluate_reactomepa",
+  "reactome_gmt": "${KMAD_PROJECT_ROOT}/KMAP/resources/enrichment_db/Reactome_2022.gmt",
+  "parameters": {
+    "universe": "full Reactome-annotated human gene universe",
+    "universe_size": 10488,
+    "pathway_size_min": 10,
+    "pathway_size_max": 500,
+    "ora": "hypergeometric per module",
+    "bh": "Benjamini-Hochberg separately within each module",
+    "fdr_threshold": "<0.05",
+    "module_min_genes_in_universe": 3,
+    "deduplication": "union significant Reactome terms across modules at method level",
+    "support_rule": "complete Reactome pathway gene set contains >=2 Reference-C HCC genes",
+    "metric": "unique_supported_pathways / unique_significant_pathways",
+    "bootstrap_B": 2000,
+    "bootstrap_seed": 42
+  },
+  "historical_opentarget_notext_values_excluded": true,
+  "outputs": {
+    "summary": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/direct_reference/string_notext_reference_C_evaluator_only/notext_reference_C_pathway_recovery_summary.tsv",
+    "detail": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/direct_reference/string_notext_reference_C_evaluator_only/notext_reference_C_pathway_detail.tsv",
+    "input_modules": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/direct_reference/string_notext_reference_C_evaluator_only/notext_reference_C_evaluator_input_modules.tsv",
+    "manifest": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/direct_reference/string_notext_reference_C_evaluator_only/manifest.json"
+  }
+}

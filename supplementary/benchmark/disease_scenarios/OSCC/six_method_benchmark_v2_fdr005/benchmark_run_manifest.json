@@ -1,0 +1,38 @@
+{
+  "background_gene_universe": "score>=700 candidate PPI nodes",
+  "background_genes": 311,
+  "baseline_dir": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark-v2/scenarios/oral_dysplasia_oscc_fdr005",
+  "bootstrap_B": 2000,
+  "bootstrap_seed": 42,
+  "candidate_ppi": "${KMAD_PROJECT_ROOT}/multi-disease/OSCC/ppi_fdr005/GSE30784_candidate_ppi_edges_score700.tsv",
+  "created_at": "2026-08-31T15:28:50",
+  "dea_input": "${KMAD_PROJECT_ROOT}/multi-disease/OSCC/GSE30784_OSCC_vs_Dysplasia_DEA/GSE30784_OSCC_vs_Dysplasia_DEG_FDR0.05_logFC1.csv",
+  "dea_threshold_used": "FDR < 0.05 and abs(logFC) > 1; 595 genes",
+  "kmad_run": "${KMAD_PROJECT_ROOT}/runs/oral_epithelial_dysplasia_oral_squamous_cell_carcinoma_oral_epithelial_dysplasia_to_oral_squamous_cell_carcinoma_progres_20260831_134114",
+  "mcode_dir": "${KMAD_PROJECT_ROOT}/multi-disease/OSCC/mcode-module",
+  "methods": [
+    "K-MAD",
+    "PPI-Leiden",
+    "Louvain",
+    "MCL",
+    "ClusterONE",
+    "MCODE"
+  ],
+  "module_size_filter": "3 <= module size in candidate-PPI background <= 100",
+  "no_parameter_tuning_after_results": true,
+  "opentarget_highconf_rule": "gene retained if any frozen white-listed evidence source > 0; globalScore and EuropePMC/literature-only are not sufficient",
+  "opentarget_references": {
+    "dysplastic_oral_keratinocyte": "${KMAD_PROJECT_ROOT}/multi-disease/OSCC/Dysplastic Oral Keratinocyte.tsv",
+    "oral_cavity_squamous_cell_carcinoma": "${KMAD_PROJECT_ROOT}/multi-disease/OSCC/oral cavity squamous cell carcinoma.tsv"
+  },
+  "protocol": "Standardized six-method Benchmark Protocol v2 adapted to GSE30784 FDR0.05 595-gene exploratory scenario",
+  "reactome": "${KMAD_PROJECT_ROOT}/KMAP_multiagent/resources/enrichment_db/Reactome_2022.gmt",
+  "reactome_fdr_threshold": 0.05,
+  "scenario": "oral epithelial dysplasia -> oral cavity squamous cell carcinoma",
+  "supplemental_outputs": {
+    "globalScore_sensitivity_not_primary": "${KMAD_PROJECT_ROOT}/multi-disease/OSCC/six_method_benchmark_v2_fdr005/benchmark_globalScore_sensitivity_summary.tsv",
+    "method_ranking": "${KMAD_PROJECT_ROOT}/multi-disease/OSCC/six_method_benchmark_v2_fdr005/benchmark_method_ranking.tsv",
+    "pairwise_fisher": "${KMAD_PROJECT_ROOT}/multi-disease/OSCC/six_method_benchmark_v2_fdr005/benchmark_pairwise_fisher.tsv"
+  },
+  "support_rule": "significant module-Reactome association and >=2 genes in module ∩ Reactome term ∩ Open Targets reference genes"
+}

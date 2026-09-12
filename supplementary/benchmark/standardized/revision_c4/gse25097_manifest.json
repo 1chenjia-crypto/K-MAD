@@ -1,0 +1,32 @@
+{
+  "generated": "2026-09-02T13:12:51+0800",
+  "task": "Reviewer 2 Major Concern 4 GSE25097 external expression-pattern replication audit and enhanced statistics",
+  "no_module_discovery_rerun": true,
+  "no_module_redefinition": true,
+  "random_seed": 42,
+  "inputs": {
+    "figure_script": "${KMAD_PROJECT_ROOT}/runs/GSE25097/code/module_score_validation.R",
+    "figure_output": "${KMAD_PROJECT_ROOT}/runs/GSE25097/result/module_score_validation_final",
+    "gse25097_expr": "${KMAD_PROJECT_ROOT}/runs/GSE25097/GSE25097_gene_expression_with_symbols.csv",
+    "gse25097_sample": "${KMAD_PROJECT_ROOT}/runs/GSE25097/GSE25097_sample_info.csv",
+    "gse25097_pdata": "${KMAD_PROJECT_ROOT}/gene_list/GSE25097/GSE25097_pdata_full.csv",
+    "figure_module_dir": "${KMAD_PROJECT_ROOT}/runs/GSE25097/module",
+    "gse63898_expr": "${KMAD_PROJECT_ROOT}/LIHC/data/geo/process/GSE63898_processed/GSE63898_gene_expression_matrix.csv",
+    "gse63898_sample": "${KMAD_PROJECT_ROOT}/LIHC/data/geo/process/GSE63898_processed/GSE63898_sample_info.csv",
+    "frozen_modules": "${KMAD_PROJECT_ROOT}/runs/GSE63898/DEWR_result_main/leiden/resolution_1_5/leiden_resolution_1_5_summary.csv"
+  },
+  "frozen_module_resolution": "Leiden resolution 1.5",
+  "sample_counts_GSE25097": {
+    "cirrhosis": 40,
+    "healthy": 6,
+    "non_tumor": 243,
+    "tumor": 268
+  },
+  "score_definition": "gene-wise z-score across samples within each dataset; module score is mean across detected module genes; no sign alignment",
+  "primary_replication_contrast": "GSE25097 tumor/HCC vs cirrhosis, unpaired Wilcoxon and Hedges g bootstrap CI",
+  "roc_definition": "tumor positive vs healthy+cirrhosis+adjacent non-tumor negative",
+  "single_module_roc": "prespecified module score, no fitted model; bootstrap AUC CI",
+  "combined_roc": "five-module logistic regression fitted in GSE25097; stratified 5-fold OOF CV added, seed=42",
+  "pca": "exploratory PCA on five Figure 9 module scores, centered and scaled",
+  "preservation": "supplementary within-module expression correlation and gene-level delta concordance; not PPI topology preservation"
+}

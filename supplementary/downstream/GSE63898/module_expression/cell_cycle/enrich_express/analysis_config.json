@@ -1,0 +1,65 @@
+{
+  "OUTPUT_DIR": "${KMAD_PROJECT_ROOT}/runs/GSE63898_verify/cell_cycle",
+  "GSE_EXPR_FILE": "${KMAD_PROJECT_ROOT}/LIHC/data/geo/process/GSE63898_processed/GSE63898_gene_expression_with_symbols.csv",
+  "GSE_META_FILE": "${KMAD_PROJECT_ROOT}/LIHC/data/geo/process/GSE63898_processed/GSE63898_sample_info.csv",
+  "TCGA_EXPR_FILE": null,
+  "TCGA_CLINICAL_FILE": null,
+  "GENESETS": {
+    "GO_BP": "GO_Biological_Process_2023",
+    "KEGG": "KEGG_2021_Human",
+    "Reactome": "Reactome_2022",
+    "Hallmark": "MSigDB_Hallmark_2020"
+  },
+  "ADJ_P_CUTOFF": 0.05,
+  "TOP_N_TERMS": 10,
+  "GENE_SETS": {
+    "Core19": [
+      "ASPM",
+      "AURKA",
+      "BUB1",
+      "CCNA2",
+      "CCNB1",
+      "CCNB2",
+      "CDK1",
+      "CDKN3",
+      "CENPF",
+      "HMMR",
+      "KIF20A",
+      "NDC80",
+      "NUSAP1",
+      "RRM2",
+      "TOP2A",
+      "TPX2",
+      "TTK",
+      "UBE2C",
+      "ZWINT"
+    ],
+    "Shared8": [
+      "ATAD2",
+      "CDC6",
+      "DTL",
+      "GMNN",
+      "PHLDA1",
+      "PPP2R2A",
+      "UBE2S",
+      "UBE2T"
+    ],
+    "LeidenOnly7": [
+      "CDKN1C",
+      "CENPW",
+      "FAM83D",
+      "GADD45G",
+      "PRIM1",
+      "RNASEH2A",
+      "TUBG1"
+    ],
+    "KG_Module11": [
+      "CDKN1A",
+      "CDKN1C",
+      "CDKN2C",
+      "CSRNP1",
+      "GADD45B",
+      "GADD45G"
+    ]
+  }
+}

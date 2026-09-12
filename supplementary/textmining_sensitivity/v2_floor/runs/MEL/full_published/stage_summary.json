@@ -1,0 +1,11 @@
+{
+ "scenario": "MEL",
+ "branch": "full_published",
+ "candidate_rows": 171104,
+ "candidate_undirected": 85552,
+ "ge700_rows": 6598,
+ "ge700_undirected": 3299,
+ "ge700_nodes": 1075,
+ "dewr_edges": 1795,
+ "dewr_nodes": 491
+}

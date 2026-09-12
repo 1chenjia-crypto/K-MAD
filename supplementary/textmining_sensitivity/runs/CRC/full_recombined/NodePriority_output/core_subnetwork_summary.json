@@ -1,0 +1,33 @@
+{
+  "primary_ppi_file": "${KMAD_PROJECT_ROOT}/bib-kmad/final-KMAD/string_textmining_sensitivity/runs/CRC/full_recombined/candidate_ppi_score700.tsv",
+  "kagent_output_dir": "${KMAD_PROJECT_ROOT}/runs/colorectal_adenoma_colorectal_adenocarcinoma_adenoma_carcinoma_sequence_20260828_150607/KAgent_output",
+  "num_primary_nodes": 457,
+  "num_primary_edges": 1535,
+  "num_high_confidence_seeds": 55,
+  "num_secondary_seed_pool": 60,
+  "num_final_seed_nodes": 115,
+  "num_disease_related_genes": 206,
+  "num_trajectory_genes": 0,
+  "num_core_nodes": 236,
+  "num_core_edges": 1242,
+  "params": {
+    "high_seed_percent": 0.12,
+    "secondary_seed_percent": 0.25,
+    "disease_bonus": 0.05,
+    "trajectory_bonus": 0.05,
+    "alpha_wsem": 0.55,
+    "beta_intent": 0.15,
+    "gamma_lit": 0.2,
+    "eta_disease": 0.1,
+    "topo_degree_weight": 0.45,
+    "topo_betweenness_weight": 0.25,
+    "topo_coreness_weight": 0.2,
+    "topo_pagerank_weight": 0.1,
+    "final_knowledge_weight": 0.6,
+    "final_topology_weight": 0.4,
+    "min_neighbor_support": 2,
+    "min_edge_weight": 0.7,
+    "min_neighbor_priority": 0.4,
+    "min_neighbor_topology": 0.3
+  }
+}

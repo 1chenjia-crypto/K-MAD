@@ -1,0 +1,14 @@
+{
+  "sender": "DEWR-Agent",
+  "receiver": "M-Agent",
+  "version": "main_result_v1",
+  "num_nodes": 66,
+  "num_edges": 96,
+  "weighted_edge_file": "dewr_main_reconstructed_edges.csv",
+  "compat_weighted_edge_file": "dewr_reconstructed_edges.csv",
+  "threshold_summary_file": "threshold_summary_main.csv",
+  "recommended_resolution_range": [
+    0.6,
+    1.5
+  ]
+}

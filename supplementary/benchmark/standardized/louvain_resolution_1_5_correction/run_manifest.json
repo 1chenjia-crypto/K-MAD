@@ -1,0 +1,96 @@
+{
+  "analysis": "matched-resolution Louvain correction for standardized benchmark",
+  "timestamp": "2026-09-05T11:44:15",
+  "output_dir": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/louvain_resolution_1_5_correction",
+  "script_path": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/louvain_resolution_1_5_correction/run_louvain_r1_5_correction.py",
+  "script_sha256": "7c93f74da36c2da3225b5dff1f39f4c5a354f6e3843d029c6664c8efa97cdf38",
+  "software": {
+    "python": "3.11.5 (main, Sep 11 2023, 13:54:46) [GCC 11.2.0]",
+    "python_executable": "<python-env>",
+    "igraph_version": "0.11.6",
+    "igraph_community_multilevel_signature": "(graph, weights=None, return_levels=False, resolution=1)",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2"
+  },
+  "implementation": "igraph.Graph.community_multilevel",
+  "resolution": 1.5,
+  "seed": 42,
+  "rng": "random.Random(42) via igraph.set_random_number_generator; random.seed(42); numpy.random.seed(42)",
+  "number_of_runs_per_scenario": 1,
+  "no_resolution_sweep": true,
+  "no_multiple_seed_selection": true,
+  "no_benchmark_driven_parameter_selection": true,
+  "statement": "No resolution sweep or benchmark-driven parameter selection was performed.",
+  "input_network": {
+    "directed": false,
+    "weight": "STRING combined_score / 1000",
+    "self_loops": "removed",
+    "duplicate_undirected_edges": "collapsed by maximum combined_score",
+    "candidate_gene_thresholds_changed": false,
+    "string_input_changed": false
+  },
+  "minimum_retained_module_size": 3,
+  "evaluator": {
+    "name": "final Reference-C adapted Core&Peel Reactome evaluator",
+    "source": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/_run_final_benchmark.py",
+    "reference": "disease-specific direct Open Targets Reference C, OT 26.06",
+    "reactome_gmt": "${KMAD_PROJECT_ROOT}/KMAP/resources/enrichment_db/Reactome_2022.gmt",
+    "reactome_universe": 10488,
+    "minGSSize": 10,
+    "maxGSSize": 500,
+    "minimum_evaluable_module_reactome_genes": 3,
+    "ora": "separately per module",
+    "multiple_testing": "BH separately within each module",
+    "support_rule": "complete Reactome pathway gene set contains >=2 Reference-C genes"
+  },
+  "scenarios": [
+    {
+      "scenario": "cirrhosis-hcc",
+      "label": "GSE63898 HCC vs cirrhosis",
+      "input_ppi_path": "${KMAD_PROJECT_ROOT}/GSE63898_cirrhosis_hcc/GSE63898_PPI_700.tsv",
+      "input_ppi_sha256": "f9930e121c33e608f05caecd1e2cf0e267e3fc169b75f36d9bab854e8e5f0953",
+      "input_edges_after_cleanup": 1070,
+      "graph_nodes": 352,
+      "graph_edges": 1070,
+      "complete_modules": 18,
+      "genes_assigned": 336,
+      "genes_unassigned": 16
+    },
+    {
+      "scenario": "colorectal-adenoma",
+      "label": "GSE20916 colorectal adenocarcinoma vs adenoma",
+      "input_ppi_path": "${KMAD_PROJECT_ROOT}/multi-disease/colorectal-adenoma/ppi/GSE20916_candidate_ppi_edges_score700.tsv",
+      "input_ppi_sha256": "f7739ba01a97044372788a12447671efb2ff895da317dfe34c61d7fb197e44af",
+      "input_edges_after_cleanup": 1532,
+      "graph_nodes": 457,
+      "graph_edges": 1532,
+      "complete_modules": 23,
+      "genes_assigned": 409,
+      "genes_unassigned": 48
+    },
+    {
+      "scenario": "melanoma",
+      "label": "GSE3189 melanoma vs nevus",
+      "input_ppi_path": "${KMAD_PROJECT_ROOT}/multi-disease/melanoma/ppi/GSE3189_candidate_ppi_edges_score700.tsv",
+      "input_ppi_sha256": "bba0790172d42d26ae73aaf07ff3e6565d34021488f3938df0353b759a8f765c",
+      "input_edges_after_cleanup": 3345,
+      "graph_nodes": 1092,
+      "graph_edges": 3345,
+      "complete_modules": 36,
+      "genes_assigned": 1050,
+      "genes_unassigned": 42
+    }
+  ],
+  "membership_files": {
+    "cirrhosis-hcc": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/louvain_resolution_1_5_correction/cirrhosis-hcc/louvain_r1_5_gene_membership.tsv",
+    "colorectal-adenoma": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/louvain_resolution_1_5_correction/colorectal-adenoma/louvain_r1_5_gene_membership.tsv",
+    "melanoma": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/louvain_resolution_1_5_correction/melanoma/louvain_r1_5_gene_membership.tsv"
+  },
+  "complete_partition_files": {
+    "cirrhosis-hcc": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/louvain_resolution_1_5_correction/cirrhosis-hcc/louvain_r1_5_complete_partition.tsv",
+    "colorectal-adenoma": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/louvain_resolution_1_5_correction/colorectal-adenoma/louvain_r1_5_complete_partition.tsv",
+    "melanoma": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/louvain_resolution_1_5_correction/melanoma/louvain_r1_5_complete_partition.tsv"
+  },
+  "historical_outputs_not_overwritten": true,
+  "other_methods_changed": false
+}

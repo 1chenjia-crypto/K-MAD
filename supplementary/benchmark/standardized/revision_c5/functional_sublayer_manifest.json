@@ -1,0 +1,76 @@
+{
+  "task": "Reviewer 2 Major Concern 5 functional sublayer quantitative evaluation",
+  "timestamp": "2026-09-03T17:23:08.126048",
+  "module_definitions": "${KMAD_PROJECT_ROOT}/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A6/source_partitions/A6_full_kmad/all_modules.csv",
+  "fixed_partition": {
+    "ablation": "A6_full_kmad",
+    "seed": 42,
+    "leiden_resolution": 1.5,
+    "no_module_discovery_rerun": true,
+    "no_module_membership_changes": true,
+    "no_representative_module_reselection": true
+  },
+  "semantic_coherence": {
+    "semantic_matrix": "${KMAD_PROJECT_ROOT}/runs/GSE63898_HCC_vs_Cirrhosis/20260413_144755/DEWR_output/S_semantic_propagated.npy",
+    "semantic_gene_index": "${KMAD_PROJECT_ROOT}/runs/GSE63898_HCC_vs_Cirrhosis/20260413_144755/DEWR_output/genes_index.csv",
+    "matrix_shape": [
+      368,
+      368
+    ],
+    "eligible_gene_universe_file": "${KMAD_PROJECT_ROOT}/GSE63898_cirrhosis_hcc/GSE63898_sig_genes_p0.01_logFC1.0.csv",
+    "eligible_gene_count_for_null": 368,
+    "permutations": 10000,
+    "random_seed": 42,
+    "statistic": "mean pairwise upper-triangle semantic similarity",
+    "empirical_p": "(1 + null >= observed) / (permutations + 1)",
+    "note": "Run-specific frozen propagated disease-context semantic matrix was used because earlier GSE63898_cirrhosis_hcc/DEWR_v1_output 162-gene matrices did not cover checkpoint-brake genes sufficiently.",
+    "previous_limited_semantic_candidates_not_used_for_primary": [
+      "${KMAD_PROJECT_ROOT}/GSE63898_cirrhosis_hcc/DEWR_v1_output/S_semantic_propagated.npy",
+      "${KMAD_PROJECT_ROOT}/GSE63898_cirrhosis_hcc/KAgent_DEWR_v1/S_semantic_init.npy"
+    ]
+  },
+  "enrichment_specificity": {
+    "file": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/revision_c5/enrichment_specificity_size_matched.tsv",
+    "databases": [
+      "GO Biological Process",
+      "KEGG",
+      "MSigDB Hallmark"
+    ],
+    "reactome_excluded_from_internal_specificity": true,
+    "permutations": 10000,
+    "random_seed": 42,
+    "source": "existing/generated frozen enrichment specificity table; no discovery rerun"
+  },
+  "term_redundancy": {
+    "file": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/revision_c5/functional_sublayer_term_redundancy.tsv",
+    "databases": [
+      "GO Biological Process",
+      "KEGG",
+      "MSigDB Hallmark"
+    ],
+    "metrics": [
+      "significant term-set Jaccard",
+      "underlying term gene-set Jaccard",
+      "enriched-overlap-gene Jaccard"
+    ]
+  },
+  "c4_preservation_reuse": {
+    "file": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/revision_c5/c4_preservation_reuse.tsv",
+    "source_file": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/revision_c4/gse25097_module_preservation.tsv",
+    "interpretation_scope": "supplementary co-expression/expression-pattern support only; not PPI topology preservation"
+  },
+  "software": {
+    "python": "3.6.8",
+    "numpy": "1.16.6",
+    "pandas": "0.24.1"
+  },
+  "outputs": {
+    "semantic_coherence_size_matched": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/revision_c5/semantic_coherence_size_matched.tsv",
+    "enrichment_specificity_size_matched": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/revision_c5/enrichment_specificity_size_matched.tsv",
+    "functional_sublayer_term_redundancy": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/revision_c5/functional_sublayer_term_redundancy.tsv",
+    "cellcycle_sublayer_annotation": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/revision_c5/cellcycle_sublayer_annotation.md",
+    "c4_preservation_reuse": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/revision_c5/c4_preservation_reuse.tsv",
+    "functional_sublayer_summary": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/revision_c5/functional_sublayer_summary.md",
+    "functional_sublayer_manifest": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/revision_c5/functional_sublayer_manifest.json"
+  }
+}

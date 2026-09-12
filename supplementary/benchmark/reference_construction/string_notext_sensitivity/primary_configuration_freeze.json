@@ -1,0 +1,83 @@
+{
+  "timestamp": "20260827_213638",
+  "primary_analysis": "N_full remains primary; this is an added sensitivity analysis only",
+  "candidate_gene_set": {
+    "kagent_genes_order_path": "${KMAD_PROJECT_ROOT}/runs/GSE63898_HCC_vs_Cirrhosis/20260413_144755/KAgent_output/genes_order.txt",
+    "kagent_genes_order_count": 368,
+    "frozen_core_universe_count": 195,
+    "frozen_core_universe_source": "core752_edge_channel_details.tsv gene1/gene2 union"
+  },
+  "node_priority_parameters": {
+    "source_core_ppi": "${KMAD_PROJECT_ROOT}/runs/GSE63898/node_subnetwork_from_score700_result_main/core_score700_edges.csv",
+    "frozen_core_nodes": 195,
+    "frozen_core_edges": 752
+  },
+  "dewr_parameters": {
+    "TOPK": 15,
+    "THRESHOLD": 0.6,
+    "TOM_WEIGHT": 0.35,
+    "EDGE_BETWEENNESS_WEIGHT": 0.4,
+    "ETA_PRIOR_SEMANTIC": 0.6,
+    "ETA_GAT_SEMANTIC": 0.4,
+    "LAMBDA_TOPO": 0.45,
+    "LAMBDA_SEM": 0.3,
+    "LAMBDA_INTENT": 0.08,
+    "LAMBDA_NODE_SEM": 0.1,
+    "LAMBDA_SHARED": 0.07,
+    "LOW_TOPO_THRESHOLD": 0.25,
+    "LOW_EVIDENCE_PENALTY": 0.05,
+    "WFINAL_THRESHOLDS": [
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7
+    ]
+  },
+  "clipping_normalization": "1st-99th percentile clipping followed by min-max normalization as in frozen main scripts",
+  "semantic_propagation_configuration": {
+    "frozen_primary_behavior": "GAT OFF: raw gene_embeddings are passed directly to build_semantic_from_gat/top-k semantic graph; no train_semantic_gat/refined_embeddings used",
+    "topk": 15,
+    "threshold": 0.6,
+    "eta_prior_semantic": 0.6,
+    "eta_gat_semantic": 0.4
+  },
+  "leiden": {
+    "implementation": "leidenalg.RBConfigurationVertexPartition",
+    "leidenalg_version": "unknown",
+    "igraph_version": "0.11.6",
+    "resolution_primary": 1.5,
+    "resolution_sweep": [
+      0.6,
+      0.8,
+      1.0,
+      1.2,
+      1.5,
+      1.8,
+      2.0,
+      2.2,
+      2.5
+    ],
+    "random_seed": 42,
+    "minimum_module_size": 3
+  },
+  "gat_primary_status": "OFF for frozen primary sensitivity matching; no GAT training in frozen dewr_main_config and old frozen code used direct embedding propagation only",
+  "macp_feedback_status": "Not triggered in this sensitivity; no upstream rerun allowed. Existing frozen primary MACP feedback was not used to redefine parameters for this analysis.",
+  "string_notext_definition": {
+    "exclude": "textmining",
+    "retain": [
+      "neighborhood",
+      "fusion",
+      "cooccurence",
+      "coexpression",
+      "experimental",
+      "database"
+    ],
+    "prior": 0.041,
+    "threshold": "recomputed_no_text_score >= 700",
+    "full_file_available": false,
+    "direct_vs_transferred_distinguishable": false
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "analysis": "Q2 module-level disease-gene concentration",
+  "reference": "disease-specific (germline/clinical) OT ge1",
+  "background": "scenario PPI network node universe (shared across methods)",
+  "per_module_test": "hypergeometric enrichment of reference genes in module, BH FDR<0.05 within method",
+  "primary_metric": "recovery_in_enriched = disease genes in FDR<0.05 modules / capturable disease genes",
+  "network_nodes": {
+    "cirrhosis-hcc": 352,
+    "colorectal-adenoma": 457,
+    "melanoma": 1092
+  },
+  "reference_sizes_in_network": "see D_capturable column"
+}

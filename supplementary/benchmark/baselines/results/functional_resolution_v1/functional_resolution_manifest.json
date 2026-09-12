@@ -1,0 +1,17 @@
+{
+  "analysis": "functional_resolution_v1",
+  "enrichment_detail": "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/hcc_benchmark_v1/benchmark_enrichment_detail.csv",
+  "fdr_cutoff": 0.05,
+  "input_sha256": {
+    "enrichment_detail": "821860ad3d004875eac4e03676323c79ead21685b0e3d9873fdfb5886c476a48",
+    "module_metrics": "7060e930a1151b01701a51034b1c37f84e30a23d49468955855a740b7b9a5b87"
+  },
+  "metrics": {
+    "High_Redundancy_ModulePair_Rate": "fraction of module pairs with token Jaccard >= 0.5",
+    "Median_Pairwise_Token_Jaccard": "median pairwise Jaccard similarity of tokenized enriched-term labels within a method",
+    "Unique_Term_Ratio": "unique top significant term keys divided by all retained top significant module terms"
+  },
+  "module_metrics": "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/hcc_benchmark_v1/benchmark_module_metrics.csv",
+  "output_dir": "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/functional_resolution_v1",
+  "top_n_terms_per_module": 10
+}

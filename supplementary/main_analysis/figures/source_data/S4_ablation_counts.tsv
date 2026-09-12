@@ -1,0 +1,25 @@
+scenario	arm	label	n_terms_changed_vs_full	single_component_ablation	graph_nodes	graph_edges	modules	genes_assigned	genes_in_candidate_set	significant_pathways	supported_pathways	supported_fraction	wilson_low	wilson_high
+HCC	A0_baseline	A0  Baseline	10	False	336	-1	18	336	336	300	108	0.36	0.3078	0.4158
+HCC	A1_node_priority	A1  Node-priority	8	False	213	864	10	213	213	248	98	0.3952	0.3364	0.4572
+HCC	A2_topology_only	A2  Topology-only	6	False	195	752	14	191	191	260	110	0.4231	0.3646	0.4838
+HCC	A3_semantic_prior	A3  Semantic-prior	6	False	195	752	10	192	192	237	98	0.4135	0.3527	0.4771
+HCC	A4_topology_semantic	A4  Topology-semantic	1	True	195	752	12	193	193	229	102	0.4454	0.3825	0.5102
+HCC	A5_semantic_final	A5  Semantic-final	5	False	195	752	11	193	193	245	98	0.4	0.3407	0.4624
+HCC	A6_full_kmad	A6  Full K-MAD	0	False	195	752	12	193	193	258	109	0.4225	0.3638	0.4835
+HCC	A7_full_no_gat	A7  Full, no GAT	1	True	195	752	11	191	191	227	101	0.4449	0.3817	0.51
+colorectal adenocarcinoma	A0_baseline	A0  Baseline	10	False	409	-1	24	409	409	345	110	0.3188	0.2719	0.3698
+colorectal adenocarcinoma	A1_node_priority	A1  Node-priority	8	False	236	1239	12	232	232	210	80	0.381	0.318	0.4482
+colorectal adenocarcinoma	A2_topology_only	A2  Topology-only	6	False	124	526	14	116	116	227	99	0.4361	0.3732	0.5012
+colorectal adenocarcinoma	A3_semantic_prior	A3  Semantic-prior	6	False	124	526	13	111	111	205	79	0.3854	0.3214	0.4535
+colorectal adenocarcinoma	A4_topology_semantic	A4  Topology-semantic	1	True	124	526	12	116	116	216	83	0.3843	0.322	0.4506
+colorectal adenocarcinoma	A5_semantic_final	A5  Semantic-final	5	False	124	526	12	118	118	182	72	0.3956	0.3274	0.4681
+colorectal adenocarcinoma	A6_full_kmad	A6  Full K-MAD	0	False	124	526	12	118	118	154	56	0.3636	0.2918	0.4421
+colorectal adenocarcinoma	A7_full_no_gat	A7  Full, no GAT	1	True	124	526	12	118	118	197	79	0.401	0.3351	0.4707
+melanoma	A0_baseline	A0  Baseline	10	False	1050	-1	38	1050	1037	821	134	0.1632	0.1395	0.1901
+melanoma	A1_node_priority	A1  Node-priority	8	False	613	2540	17	607	607	594	125	0.2104	0.1796	0.245
+melanoma	A2_topology_only	A2  Topology-only	6	False	491	1795	24	479	479	490	97	0.198	0.1651	0.2355
+melanoma	A3_semantic_prior	A3  Semantic-prior	6	False	491	1795	19	477	477	441	97	0.22	0.1838	0.2609
+melanoma	A4_topology_semantic	A4  Topology-semantic	1	True	491	1795	24	479	479	493	107	0.217	0.1829	0.2555
+melanoma	A5_semantic_final	A5  Semantic-final	5	False	491	1795	20	474	474	428	96	0.2243	0.1873	0.2662
+melanoma	A6_full_kmad	A6  Full K-MAD	0	False	491	1795	20	479	479	428	103	0.2407	0.2026	0.2833
+melanoma	A7_full_no_gat	A7  Full, no GAT	1	True	491	1795	23	479	479	516	104	0.2016	0.1692	0.2383

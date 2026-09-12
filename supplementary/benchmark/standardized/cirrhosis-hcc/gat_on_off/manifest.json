@@ -1,0 +1,8 @@
+{
+  "analysis": "GAT ON/OFF RE-EVALUATED under final benchmark",
+  "evaluator": "final_adapted_corepeel",
+  "reference": "C direct disease-specific HCC (MONDO_0007256), OT 26.06",
+  "reference_size": 120,
+  "endpoint": "HCC only",
+  "no_rediscovery": true
+}

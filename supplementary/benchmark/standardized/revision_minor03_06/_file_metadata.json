@@ -1,0 +1,156 @@
+{
+  "STRING_local/9606.protein.links.detailed.v12.0.txt": {
+    "exists": true,
+    "size_bytes": 868510907,
+    "mtime": "2023-08-28 21:39:23",
+    "ctime_inode_change": "2026-08-20 21:04:43",
+    "md5": "f88de149fc6d7c11c7b9319668c3f62a"
+  },
+  "STRING_local/9606.protein.info.v12.0.txt": {
+    "exists": true,
+    "size_bytes": 6257901,
+    "mtime": "2023-05-31 19:47:48",
+    "ctime_inode_change": "2026-08-20 21:04:33",
+    "md5": "8be60606c43cfca37de883131425ca9e"
+  },
+  "STRING_local/build_local_string.py": {
+    "exists": true,
+    "size_bytes": 2392,
+    "mtime": "2026-03-03 14:59:15",
+    "ctime_inode_change": "2026-08-20 21:04:43",
+    "md5": "22edc69c8471a2885df573fe3190c383"
+  },
+  "STRING_local/string_all.py": {
+    "exists": true,
+    "size_bytes": 1951,
+    "mtime": "2026-03-03 15:05:11",
+    "ctime_inode_change": "2026-08-20 21:04:47",
+    "md5": "ee13392249745bcc5cdb8745ea431e5b"
+  },
+  "STRING_local/human_string_all.tsv": {
+    "exists": true,
+    "size_bytes": 225467363,
+    "mtime": "2026-03-03 15:06:14",
+    "ctime_inode_change": "2026-08-20 21:04:46",
+    "md5": "fa51a0902a3bb26330b6bac974b2ce65"
+  },
+  "STRING_local/human_string_high_confidence.tsv": {
+    "exists": true,
+    "size_bytes": 7666118,
+    "mtime": "2026-03-03 14:59:58",
+    "ctime_inode_change": "2026-08-20 21:04:46",
+    "md5": "803ebf3ec4a84843d79440629ba0d464"
+  },
+  "KMAP/resources/string_db/human_string_all.tsv": {
+    "exists": true,
+    "size_bytes": 225467363,
+    "mtime": "2026-04-13 12:56:26",
+    "ctime_inode_change": "2026-08-20 20:59:11",
+    "md5": "fa51a0902a3bb26330b6bac974b2ce65"
+  },
+  "gene_list/GSE63898.txt": {
+    "exists": true,
+    "size_bytes": 3726,
+    "mtime": "2026-04-13 09:58:49",
+    "ctime_inode_change": "2026-08-20 21:06:14",
+    "md5": "e50b401fad323c7c96c467062e747fe6"
+  },
+  "GSE63898_cirrhosis_hcc/GSE63898_PPI.tsv": {
+    "exists": true,
+    "size_bytes": 614261,
+    "mtime": "2026-03-17 13:28:00",
+    "ctime_inode_change": "2026-08-20 20:56:40",
+    "md5": "fa00f0b8ce854d8e3d420968b8fac61a"
+  },
+  "GSE63898_cirrhosis_hcc/GSE63898_PPI_700.tsv": {
+    "exists": true,
+    "size_bytes": 33593,
+    "mtime": "2026-03-17 16:04:15",
+    "ctime_inode_change": "2026-08-20 20:56:40",
+    "md5": "b8c26a5d6a7768f4315c38edd6524ed5"
+  },
+  "runs/GSE63898/node_subnetwork_from_score700_result_main/core_score700_edges.csv": {
+    "exists": true,
+    "size_bytes": 18834,
+    "mtime": "2026-04-19 17:46:52",
+    "ctime_inode_change": "2026-08-20 21:08:15",
+    "md5": "dfb3ff4b9bb285a41e3f1e3745948332"
+  },
+  "runs/GSE63898/DEWR_result_main/dewr_main_reconstructed_edges.csv": {
+    "exists": true,
+    "size_bytes": 114222,
+    "mtime": "2026-04-19 17:57:11",
+    "ctime_inode_change": "2026-08-20 21:07:35",
+    "md5": "ae113f4e6cc1570154de09ad1af0799e"
+  },
+  "KMAP/resources/enrichment_db/GO_Biological_Process_2023.gmt": {
+    "exists": true,
+    "size_bytes": 1373345,
+    "mtime": "2026-04-12 17:02:42",
+    "ctime_inode_change": "2026-08-20 20:57:51",
+    "md5": "03828ee68227c40276e5ad20e1602e51"
+  },
+  "KMAP/resources/enrichment_db/KEGG_2021_Human.gmt": {
+    "exists": true,
+    "size_bytes": 208763,
+    "mtime": "2026-04-12 17:02:48",
+    "ctime_inode_change": "2026-08-20 20:57:51",
+    "md5": "c087e66a8a7d95c0e77e0c2ba945e5ed"
+  },
+  "KMAP/resources/enrichment_db/MSigDB_Hallmark_2020.gmt": {
+    "exists": true,
+    "size_bytes": 44235,
+    "mtime": "2026-04-24 15:28:18",
+    "ctime_inode_change": "2026-08-20 20:57:51",
+    "md5": "a07e950680738a6ce60aedac9b96f8c9"
+  },
+  "KMAP/resources/enrichment_db/Reactome_2022.gmt": {
+    "exists": true,
+    "size_bytes": 754668,
+    "mtime": "2026-04-12 17:02:53",
+    "ctime_inode_change": "2026-08-20 20:57:51",
+    "md5": "02eb0484364b3df14344b61cd31cf663"
+  },
+  "KMAP/resources/enrichment_db/download_enrichment_db.py": {
+    "exists": true,
+    "size_bytes": 1424,
+    "mtime": "2026-04-12 17:02:08",
+    "ctime_inode_change": "2026-08-20 20:57:51",
+    "md5": "802db61db9347ae0ca24b9c62e42c24b"
+  },
+  "KMAP/resources/enrichment_db/download_hallmarker.py": {
+    "exists": true,
+    "size_bytes": 1160,
+    "mtime": "2026-04-24 15:28:14",
+    "ctime_inode_change": "2026-08-20 20:57:52",
+    "md5": "f6c2329a43565d21d70c7497eb0056bf"
+  },
+  "KMAP_multiagent/resources/enrichment_db/Reactome_2022.gmt": {
+    "exists": true,
+    "size_bytes": 754668,
+    "mtime": "2026-05-07 10:38:56",
+    "ctime_inode_change": "2026-08-20 21:00:52",
+    "md5": "02eb0484364b3df14344b61cd31cf663"
+  },
+  "runs/GSE63898/DEWR_result_main/leiden/run_module_enrichment_validation.py": {
+    "exists": true,
+    "size_bytes": 12225,
+    "mtime": "2026-04-20 13:34:14",
+    "ctime_inode_change": "2026-08-20 21:07:35",
+    "md5": "cf6adf2d9e66ec225e85094390d71813"
+  },
+  "bib-kmad/benchmark/_run_final_benchmark.py": {
+    "exists": true,
+    "size_bytes": 10662,
+    "mtime": "2026-09-01 16:43:24",
+    "ctime_inode_change": "2026-09-01 16:43:24",
+    "md5": "8513da4cf11813e67b88cfcd0bb7c586"
+  },
+  "bib-kmad/benchmark/_run_reactome_full_universe.py": {
+    "exists": true,
+    "size_bytes": 8140,
+    "mtime": "2026-09-01 15:51:21",
+    "ctime_inode_change": "2026-09-01 15:51:21",
+    "md5": "e3c15e817dd1d91056bb038dc4d82852"
+  }
+}

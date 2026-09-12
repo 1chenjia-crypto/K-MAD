@@ -1,0 +1,48 @@
+{
+  "benchmark": "adapted Core&Peel pathway-recovery benchmark (FINAL frozen)",
+  "faithful": [
+    "Reactome ORA",
+    "full Reactome annotated universe",
+    "BH FDR<0.05",
+    "minGSSize=10",
+    "maxGSSize=500",
+    "per-module ORA + per-module BH",
+    "pathway-level evaluation",
+    "full-pathway disease support >=2",
+    "absolute supported count"
+  ],
+  "adaptations": {
+    "A1": "module-wise enrichment + method-level unique-pathway aggregation (methods are alternative partitions of the same network)",
+    "A2": "high-confidence Open Targets instead of DisGeNET (reproducibility, reduce literature circularity)"
+  },
+  "supplementary_metric": "supported_fraction = supported/significant (normalizes pathway yield across methods)",
+  "primary_background": "full Reactome annotated universe",
+  "sensitivity_backgrounds": [
+    "DE candidate",
+    "PPI-eligible"
+  ],
+  "reference_sets": {
+    "disease_specific": {
+      "HCC": 142,
+      "Cirrhosis": 240,
+      "colorectal_adenoma": 106,
+      "colorectal_adenocarcinoma": 52,
+      "melanocytic_nevus": 49,
+      "melanoma": 419
+    },
+    "pan_cancer_ge1": {
+      "HCC": 842,
+      "Cirrhosis": 240,
+      "colorectal_adenoma": 506,
+      "colorectal_adenocarcinoma": 800,
+      "melanocytic_nevus": 292,
+      "melanoma": 1124
+    }
+  },
+  "note": "supersedes earlier DE-background/full-grid-BH numbers (e.g. HCC 113/151), which were intermediate",
+  "software": {
+    "python": "3.6.8",
+    "numpy": "1.16.6",
+    "pandas": "0.24.1"
+  }
+}

@@ -1,0 +1,11 @@
+{
+ "scenario": "CRC",
+ "branch": "notext",
+ "candidate_rows": 73646,
+ "candidate_undirected": 36823,
+ "ge700_rows": 762,
+ "ge700_undirected": 381,
+ "ge700_nodes": 275,
+ "dewr_edges": 96,
+ "dewr_nodes": 66
+}

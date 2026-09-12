@@ -1,0 +1,57 @@
+{
+  "method": "mcode",
+  "algorithm": "Cytoscape MCODE plugin",
+  "implementation": "Cytoscape MCODE plugin; user reported default/recommended settings",
+  "parameter_status": "reported_default_recommended_settings; exact plugin version and parameters require manual verification",
+  "input_file": "${KMAD_PROJECT_ROOT}/GSE63898_cirrhosis_hcc/GSE63898_PPI_700.tsv",
+  "input_sha256": "f9930e121c33e608f05caecd1e2cf0e267e3fc169b75f36d9bab854e8e5f0953",
+  "input_graph_nodes": 352,
+  "input_graph_edges": 1070,
+  "edge_weight": "combined_score / 1000 for evaluator metrics; Cytoscape MCODE edge-weight usage unresolved",
+  "raw_mcode_dir": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/cirrhosis-hcc/mcode",
+  "raw_module_files": [
+    {
+      "file": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/cirrhosis-hcc/mcode/module1",
+      "sha256": "b327d192462a8fb5c23e5715010a598c0a6b83a1cad7ec4b1e5ec9569f1961f4",
+      "num_genes": 20
+    },
+    {
+      "file": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/cirrhosis-hcc/mcode/module2",
+      "sha256": "f63dd4139fe218fed6c111324aba45888bb36d03e85da14bb066f1ad05327ce5",
+      "num_genes": 14
+    },
+    {
+      "file": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/cirrhosis-hcc/mcode/module3",
+      "sha256": "635321668dd34fc0a973dec0f644ffb265782f2370849406f60fe93599cfd043",
+      "num_genes": 12
+    },
+    {
+      "file": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/cirrhosis-hcc/mcode/module4",
+      "sha256": "81497a5f7c841d7ed0887a64ab5565c6e6d1d58601c01583a6c65c789b001778",
+      "num_genes": 7
+    },
+    {
+      "file": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/cirrhosis-hcc/mcode/module5",
+      "sha256": "73ebcec512f12f449f13f93fdaaa54c24b8e20af27b9ed2a598e35f261831c39",
+      "num_genes": 6
+    },
+    {
+      "file": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/cirrhosis-hcc/mcode/module6",
+      "sha256": "bfdb9ba2131de839955278f4056000434a8ac05cc26c16aebd9084146b269507",
+      "num_genes": 5
+    },
+    {
+      "file": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/cirrhosis-hcc/mcode/module7",
+      "sha256": "914904d3b9c590cc55c7db789c4f81666a7cafd9900820c8ebb5590b7690a326",
+      "num_genes": 5
+    }
+  ],
+  "min_module_size": 3,
+  "valid_modules": 7,
+  "unresolved_manual_verification": [
+    "Cytoscape version",
+    "MCODE plugin version",
+    "exact MCODE parameters",
+    "whether MCODE used weighted or unweighted network in Cytoscape"
+  ]
+}

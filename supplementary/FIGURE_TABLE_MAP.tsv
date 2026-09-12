@@ -1,0 +1,21 @@
+output	shows	script	source_statistics	status
+Figure 1	K-MAD framework schematic	main_analysis/figures/make_figures.py	drawn programmatically; no data input	reproduces from a clean clone
+Figure 2a	Supported-pathway fraction, 6 methods x 3 scenarios, Wilson 95% CI	main_analysis/figures/make_figures.py	main_analysis/supplementary_tables/S3_benchmark_counts.tsv	reproduces from a clean clone
+Figure 2b	BH-adjusted Fisher P, K-MAD vs 5 baselines	main_analysis/figures/make_figures.py	main_analysis/supplementary_tables/S3_benchmark_statistics.tsv	reproduces from a clean clone
+Figure 2 (upstream)	the benchmark that generates the Figure 2 counts	benchmark/run_frozen_evaluation.py	requires Reactome, Open Targets 26.06, six method partitions	needs licence-bound data - see docs/RESOURCES.md
+Figure 3a-c	Ablation arms A0-A7, three scenarios	main_analysis/figures/make_figures.py	main_analysis/supplementary_tables/S4_ablation_counts.tsv, S4_ablation_statistics.tsv, S4_arm_definitions.tsv	reproduces from a clean clone
+Figure 3 (upstream)	arm configurations and per-arm partitions	main_analysis/code/arms_config.py, main_analysis/code/run_main_analysis.py	requires the frozen scenario bundles	needs licence-bound data - see docs/RESOURCES.md
+Figure 4a	Volcano plot of differentially expressed genes	figures/figure4_final_v4/	GSE63898 limma contrast	needs the GEO expression matrix
+Figure 4b	Network reduction cascade 605/543/19,557/352/1,070/213/864/195/752	figures/figure4_final_v4/	frozen run manifest	numbers verified against the frozen manifest
+Figure 4c-e	12-module partition, annotations, module expression	figures/figure4_final_v4/	module membership + GO/KEGG/Hallmark ORA	built on the frozen GAT partition; needs the GEO expression matrix
+Figure 5a-d	Cell-cycle axis: Venn, functional distinction, expression, correlation	figures/figure5_cellcycle/build_final_figure5.py	cell-cycle (28) and checkpoint (6) modules	built on the frozen GAT partition; module membership verified identical
+Figure 6a-c	Degree- and strength-matched null comparisons, module adjacency	figures/figure6_network/build_figure6_panels.py	10,000 permutations, seed 42, on W_final	built on the frozen GAT partition
+Figure 7a-f	External replication in GSE25097, Hedges' g forest	figures/figure7_external_replication/build_figure7.py	GSE25097 module-expression scores	built on the frozen GAT partition; needs the GEO expression matrix
+Figure 8a-b	Multivariable Cox forest (12 modules), cell-cycle Kaplan-Meier	figures/figure8_final_audit/run_final_audit.R	TCGA-LIHC, 339 complete cases, 114 events	built on the frozen GAT partition; published P values use the all-12-module BH family
+Supplementary text-mining figure	STRING text-mining channel sensitivity	textmining_sensitivity/code/	textmining_sensitivity/v2_floor/	reproduces; needs the STRING detailed file
+Table S1	Core method parameters	main_analysis/code/run_main_analysis.py	main_analysis/supplementary_tables/S1_core_parameters.tsv	included
+Table S2	Frozen primary protocol	main_analysis/code/run_main_analysis.py	main_analysis/supplementary_tables/S2_protocol.tsv	included
+Table S3	Benchmark counts and significance	main_analysis/code/stats_main.py	main_analysis/supplementary_tables/S3_benchmark_counts.tsv, S3_benchmark_statistics.tsv	included
+Table S4	Ablation counts, significance and arm definitions	main_analysis/code/stats_main.py	main_analysis/supplementary_tables/S4_ablation_counts.tsv, S4_ablation_statistics.tsv, S4_arm_definitions.tsv	included
+Table S5 (seed/resolution)	GAT seed, Leiden seed and resolution sensitivity	main_analysis/code/run_sensitivity.py	main_analysis/supplementary_tables/S5_gat_seed.tsv, S5_leiden_seed.tsv, S5_resolution.tsv	included
+Table S5 (text mining)	STRING text-mining branch results and partition agreement	main_analysis/code/run_sensitivity.py	main_analysis/supplementary_tables/S5_string_branches.tsv, S5_string_statistics.tsv, S5_string_partition_agreement.tsv, S5_string_module_mapping.tsv	included

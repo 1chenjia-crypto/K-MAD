@@ -1,13 +1,16 @@
-numpy>=1.23
-pandas>=1.5
-scipy>=1.10
-scikit-learn>=1.2
-networkx>=2.8
-pydantic>=1.10,<3
-spacy>=3.5
-transformers>=4.35
-torch>=2.1
-torch-geometric>=2.4
-python-igraph>=0.10
-leidenalg>=0.10
-gseapy>=1.1
+# Core: enough to run E-Agent, the smoke example and the test suite.
+numpy==1.26.4
+scipy==1.11.4
+pandas==2.2.3
+
+# Module detection (M-Agent). igraph 0.11.6 is the version used for the frozen
+# partitions; 0.11.9 also reproduces them.
+python-igraph==0.11.6
+leidenalg==0.10.2
+networkx==3.6.1
+
+# Theme generation only. Skip with --no-themes if you do not need auto-naming.
+# transformers 5.x needs the slow BertTokenizer for a vocab.txt-only checkpoint;
+# the code requests it explicitly.
+torch==2.6.0
+transformers==5.16.1

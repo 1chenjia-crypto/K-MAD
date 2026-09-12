@@ -1,0 +1,9 @@
+{
+  "method": "louvain",
+  "algorithm": "Louvain multilevel modularity optimization",
+  "implementation": "igraph.Graph.community_multilevel",
+  "input_file_sha256": "bba0790172d42d26ae73aaf07ff3e6565d34021488f3938df0353b759a8f765c",
+  "weights": "combined_score / 1000",
+  "min_module_size": 3,
+  "seed": "not_exposed_by_igraph_community_multilevel"
+}

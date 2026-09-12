@@ -1,0 +1,25 @@
+{
+  "protocol": "Standardized Benchmark Protocol v2",
+  "methods": [
+    "K-MAD",
+    "PPI-Leiden",
+    "Louvain",
+    "MCL",
+    "ClusterONE",
+    "MCODE"
+  ],
+  "reactome": "Reactome_2022",
+  "background": "${KMAD_PROJECT_ROOT}/multi-disease/melanoma/ppi/GSE3189_candidate_ppi_edges_score700.tsv",
+  "background_genes": 1092,
+  "fdr": 0.05,
+  "min_module_size": 3,
+  "support_rule": "module \u2229 Reactome \u2229 Open Targets >= 2",
+  "bootstrap_B": 2000,
+  "bootstrap_seed": 42,
+  "keywords": [
+    "melanocytic nevus",
+    "melanoma",
+    "nevus to melanoma progression"
+  ],
+  "kmad_run": "${KMAD_PROJECT_ROOT}/runs/melanocytic_nevus_melanoma_nevus_to_melanoma_progression_20260829_133601"
+}

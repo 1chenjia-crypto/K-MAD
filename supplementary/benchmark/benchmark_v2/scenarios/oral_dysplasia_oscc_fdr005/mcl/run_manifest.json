@@ -1,0 +1,16 @@
+{
+  "method": "mcl",
+  "algorithm": "Markov Cluster Algorithm",
+  "implementation": "local numpy implementation in run_hcc_new_baselines.py",
+  "input_file_sha256": "c58103943d6f4ab260ff26587de3142e77410d737b6702df7ecc31aed7921a12",
+  "weights": "combined_score / 1000",
+  "self_loop_weight": 1.0,
+  "inflation": 2.0,
+  "expansion": 2,
+  "max_iter": 100,
+  "prune_threshold": 1e-06,
+  "convergence_tol": 1e-06,
+  "converged": true,
+  "iterations": 17,
+  "min_module_size": 3
+}

@@ -1,0 +1,162 @@
+protocol:
+  name: "Held-out HCC disease-relevance benchmark protocol"
+  version: "1.1"
+  freeze_date: "2026-08-21"
+  status: "frozen_pre_execution_amendment_after_resource_access_audit"
+  benchmark_executed: false
+  supersedes: "does_not_overwrite_v1.0"
+  reason_for_amendment:
+    - "DisGeNET requires logged-in/API export and is access-limited for full database download."
+    - "Open Targets is the public reproducible fallback."
+    - "Open Targets overall association scores aggregate literature and expression evidence, so primary analysis restricts evidence categories before scoring."
+
+primary_resource:
+  name: "Open Targets Platform"
+  release: "26.06"
+  release_date: "2026-06-24"
+  use_mode: "public data download or reproducible static export"
+  overall_association_score_used: false
+  required_before_scoring:
+    - disease_dataset_or_entity_export
+    - target_dataset_or_entity_export
+    - evidence_or_association_dataset_with_source_type_fields
+    - final_derived_hcc_evidence_table
+    - sha256_checksums
+    - extraction_command_or_query
+
+disease_resolution:
+  primary_concept: "hepatocellular carcinoma"
+  resolve_from: "Open Targets 26.06 disease dataset"
+  candidate_crossrefs_to_verify:
+    - "EFO:0000182"
+    - "DOID:684"
+    - "UMLS_CUI:C2239176"
+    - "MESH:D006528"
+    - "NCI:C3099"
+  primary_rule:
+    - "Use only entity directly corresponding to hepatocellular carcinoma."
+    - "No parent/child ontology propagation in primary analysis."
+    - "No generic liver cancer/liver neoplasm/carcinoma entities in primary analysis."
+  unresolved_before_download:
+    - "Actual Open Targets 26.06 disease ID, possibly Mondo due to EFO 3.88 alignment."
+
+evidence_inclusion:
+  direct_evidence_only: true
+  primary_included_categories:
+    - genetic_association
+    - somatic_mutation
+  primary_excluded_categories:
+    - europe_pmc_literature
+    - text_mining_literature_cooccurrence
+    - expression_atlas
+    - rna_expression
+    - differential_expression
+    - known_drug
+    - clinical_precedence
+    - pathway_enrichment
+    - unclassified_or_ambiguous_sources
+  supported_gene_definition: "At least one qualifying direct evidence record for resolved HCC entity in included categories."
+  score_threshold:
+    primary: "none"
+    reason: "Avoid arbitrary overall association score threshold and preserve evidence-source independence."
+
+evidence_source_mapping:
+  required_file: "heldout_opentargets_evidence_source_mapping_v1_1.csv"
+  required_columns:
+    - raw_datasource_id
+    - raw_datatype_id
+    - raw_evidence_fields
+    - include_primary
+    - primary_category
+    - exclusion_reason
+  ambiguous_source_rule: "exclude from primary benchmark; optional sensitivity only if prespecified"
+
+fixed_inputs:
+  module_file:
+    path: "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/hcc_benchmark_v1/benchmark_all_modules.csv"
+    rule: "fixed before held-out scoring"
+  primary_gene_universe:
+    name: "GSE63898 candidate PPI genes"
+    graph_nodes: 352
+    graph_edges: 1070
+    source: "${KMAD_PROJECT_ROOT}/GSE63898_cirrhosis_hcc/GSE63898_PPI_700.tsv"
+
+module_collections:
+  - Leiden
+  - Louvain
+  - MCODE
+  - MCL
+  - ClusterONE
+  - K-MAD
+
+module_level_statistics:
+  test: "one-sided Fisher exact enrichment"
+  background: "352 candidate PPI genes"
+  multiple_testing: "BH-FDR across all modules from all methods"
+  positive_module_rule:
+    fdr: "< 0.05"
+    minimum_overlap: 2
+  metrics:
+    - module_size_in_background
+    - heldout_hcc_gene_overlap
+    - overlap_fraction
+    - odds_ratio
+    - fisher_exact_p
+    - bh_fdr
+    - overlap_genes
+
+method_level_metrics:
+  - num_modules
+  - num_evaluable_modules
+  - disease_relevant_module_count
+  - disease_relevant_module_rate
+  - median_odds_ratio
+  - median_overlap_fraction
+  - median_minus_log10_fdr
+  - unique_heldout_hcc_genes_captured
+  - fraction_of_heldout_hcc_genes_captured
+  - module_level_odds_ratio_distribution
+
+pairwise_comparison:
+  primary_comparisons:
+    - "K-MAD_vs_Leiden"
+    - "K-MAD_vs_Louvain"
+    - "K-MAD_vs_MCODE"
+    - "K-MAD_vs_MCL"
+    - "K-MAD_vs_ClusterONE"
+  continuous_metrics_test: "Mann-Whitney U, two-sided"
+  rate_test: "Fisher exact or bootstrap proportion CI"
+  multiple_testing: "BH-FDR within held-out benchmark"
+  composite_score: "not computed"
+
+forbidden_after_scoring:
+  - opentargets_release_change
+  - disease_entity_change
+  - direct_only_rule_change
+  - evidence_category_change
+  - overall_score_threshold_introduction
+  - background_gene_universe_change
+  - overlap_minimum_change
+  - fdr_threshold_change
+  - module_collection_change
+  - composite_score_introduction
+
+planned_outputs:
+  output_dir: "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/heldout_disease_relevance_v1_1"
+  files:
+    - opentargets_26_06_resource_manifest.json
+    - opentargets_hcc_disease_entity_v1_1.csv
+    - heldout_opentargets_evidence_source_mapping_v1_1.csv
+    - opentargets_hcc_qualifying_evidence_v1_1.csv
+    - opentargets_hcc_supported_genes_v1_1.csv
+    - heldout_module_relevance_metrics_v1_1.csv
+    - heldout_method_summary_v1_1.csv
+    - heldout_pairwise_statistics_v1_1.csv
+    - heldout_disease_relevance_notes_v1_1.md
+
+manual_checkpoint_before_scoring:
+  - "Open Targets 26.06 files frozen with SHA256 checksums."
+  - "Disease entity directly corresponds to hepatocellular carcinoma."
+  - "Evidence source/type mapping excludes literature and expression."
+  - "Qualifying evidence categories limited to genetic association and somatic mutation."
+  - "Final held-out HCC-supported gene set size reviewed within 352-gene background."

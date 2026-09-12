@@ -1,0 +1,230 @@
+{
+  "generated": "2026-09-03T18:30:38+08:00",
+  "task": "BIB-26-1116 Reviewer 2 Minor Comment 9 — module-score correlation audit",
+  "manuscript_modified": false,
+  "modules_redefined": false,
+  "module_membership_changed": false,
+  "module_pairs_reselected_after_seeing_results": false,
+  "random_seed": 42,
+  "primary_cohort": {
+    "dataset": "GSE63898",
+    "n_total": 396,
+    "n_cirrhosis": 168,
+    "n_hcc": 228,
+    "expression_file": "${KMAD_PROJECT_ROOT}/LIHC/data/geo/process/GSE63898_processed/GSE63898_gene_expression_with_symbols.csv",
+    "expression_sha256": "242c267dfae511eb5b11f20fe965f780daa57fc9b7cb542978c3cb875be38f17",
+    "sample_info_file": "${KMAD_PROJECT_ROOT}/LIHC/data/geo/process/GSE63898_processed/GSE63898_sample_info.csv",
+    "sample_info_sha256": "8f5b479790929de9943fd7f794eaba62e1f63b9144b9dd52bfcf757d7edd40fa"
+  },
+  "frozen_partition": {
+    "file": "${KMAD_PROJECT_ROOT}/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A6/source_partitions/A6_full_kmad/all_modules.csv",
+    "sha256": "1f680ca72832c8169d0bccc425a9eeab08fd4a8522989dc428f08026d2238dd1",
+    "method": "K-MAD (A6_full_kmad)",
+    "leiden_resolution": 1.5,
+    "seed": 42,
+    "n_modules": 12,
+    "module_ids": [
+      "seed42_r1_5_module_01",
+      "seed42_r1_5_module_02",
+      "seed42_r1_5_module_03",
+      "seed42_r1_5_module_04",
+      "seed42_r1_5_module_05",
+      "seed42_r1_5_module_06",
+      "seed42_r1_5_module_07",
+      "seed42_r1_5_module_08",
+      "seed42_r1_5_module_09",
+      "seed42_r1_5_module_10",
+      "seed42_r1_5_module_11",
+      "seed42_r1_5_module_12"
+    ]
+  },
+  "focus_pair": {
+    "module_a": "seed42_r1_5_module_03",
+    "module_a_label": "Cell-cycle execution",
+    "module_b": "seed42_r1_5_module_11",
+    "module_b_label": "Checkpoint-brake",
+    "mapping_source": "bib-kmad/benchmark/revision_c5/representative_module_selection_audit.md and cellcycle_sublayer_annotation.md (frozen)"
+  },
+  "module_score_definition": {
+    "reproduced_from": [
+      "runs/GSE63898_verify/cell_cycle/enrich_express/enrich_express.py",
+      "runs/GSE25097/code/module_score_validation.R"
+    ],
+    "gene_symbol_handling": "upper-case + strip; duplicate symbols collapsed by mean",
+    "gene_level_normalization": "gene-wise (row) z-score across all samples of the dataset; zero-variance genes given sd=1",
+    "formula": "module score = unweighted mean of gene-wise z-scores over detected module genes",
+    "missing_genes": "genes absent from the expression matrix are dropped (intersect); no imputation",
+    "sign_alignment": "none applied in the manuscript definition; none applied here",
+    "note_ddof": "the frozen python uses np.nanstd (ddof=0), the frozen R uses scale() (ddof=1); this is a single global constant factor sqrt(n/(n-1)) common to every gene and therefore leaves all correlations exactly unchanged",
+    "reproduction_check": {
+      "target": "KG_Module11 column of runs/GSE63898_verify/cell_cycle/enrich_express/module_scores_GSE63898.csv",
+      "pearson_r": 1.0,
+      "max_abs_diff": 9.992007221626409e-16
+    }
+  },
+  "statistics": {
+    "primary_method": "Pearson product-moment correlation",
+    "secondary_method": "Spearman rank correlation (sensitivity only; primary method NOT switched)",
+    "ci_method": "Fisher z transformation, 95%",
+    "adjusted_analysis": "module_a ~ disease_status and module_b ~ disease_status fitted by OLS; Pearson correlation of the two residual vectors (equivalent to the partial correlation given disease status). Association only — not a causal effect.",
+    "adjusted_inference_df": "df = n - 2 - 1 = 393; Fisher z SE uses 1/sqrt(n - 1 - 3)",
+    "multiple_testing": "Benjamini-Hochberg FDR applied independently within each analysis family",
+    "family_definition": "all C(12,2) = 66 unordered module pairs of the 12 frozen modules",
+    "families": {
+      "overall": 66,
+      "cirrhosis": 66,
+      "hcc": 66,
+      "disease_adjusted": 66
+    },
+    "group_difference_test": "Fisher r-to-z two-sample test, HCC vs cirrhosis (supplementary; does not replace within-group correlations)"
+  },
+  "focus_pair_results": {
+    "Overall (all samples)": {
+      "n": 396,
+      "pearson_r": -0.5828542350332276,
+      "ci95": [
+        -0.6443880461355268,
+        -0.5138208968173132
+      ],
+      "p_raw": 2.1028885047878673e-37,
+      "p_bh_fdr": 3.751098413945925e-37,
+      "spearman_rho": -0.6387142154575117
+    },
+    "Cirrhosis only": {
+      "n": 168,
+      "pearson_r": -0.026053030329180372,
+      "ci95": [
+        -0.17676553601190276,
+        0.12585321063516927
+      ],
+      "p_raw": 0.7374579328571913,
+      "p_bh_fdr": 0.7725749772789623,
+      "spearman_rho": -0.02075814558541413
+    },
+    "HCC only": {
+      "n": 228,
+      "pearson_r": -0.24240854782678525,
+      "ci95": [
+        -0.36096559320861143,
+        -0.11614071894298372
+      ],
+      "p_raw": 0.00021950663890789874,
+      "p_bh_fdr": 0.00032194307039825145,
+      "spearman_rho": -0.275166881480484
+    },
+    "Disease-status adjusted (residual/partial)": {
+      "n": 396,
+      "pearson_r": -0.20997072322514457,
+      "ci95": [
+        -0.3023770936289674,
+        -0.11365439078002301
+      ],
+      "p_raw": 2.5895648287281173e-05,
+      "p_bh_fdr": 4.069316159429898e-05,
+      "spearman_rho": -0.21614409567730364
+    }
+  },
+  "focus_pair_group_difference": {
+    "r_hcc": -0.24240854782678525,
+    "r_cirrhosis": -0.026053030329180372,
+    "delta_r": -0.21635551749760487,
+    "z_statistic": -2.1588795268170644,
+    "p_raw": 0.030859514588034518,
+    "p_bh_fdr": 0.05091819907025695
+  },
+  "disease_group_mixing_diagnostics": {
+    "eta2_disease_status": {
+      "seed42_r1_5_module_03": 0.46647664691728274,
+      "seed42_r1_5_module_11": 0.4775957048048559
+    },
+    "focus_pair_covariance_total": -0.25244221269755845,
+    "focus_pair_covariance_between_group": -0.20443120158118136,
+    "focus_pair_covariance_within_group": -0.04801101111637709,
+    "focus_pair_fraction_covariance_between_group": 0.8098138556014906,
+    "focus_pair_sign_reversal_overall_vs_adjusted": false,
+    "n_pairs_sign_reversed_overall_vs_adjusted": 7,
+    "pairs_sign_reversed": [
+      {
+        "module_a": "seed42_r1_5_module_01",
+        "module_b": "seed42_r1_5_module_02",
+        "r_overall": 0.4594162678014198,
+        "r_adjusted": -0.03905676421630259
+      },
+      {
+        "module_a": "seed42_r1_5_module_01",
+        "module_b": "seed42_r1_5_module_04",
+        "r_overall": 0.44381328309118334,
+        "r_adjusted": -0.03201435616874103
+      },
+      {
+        "module_a": "seed42_r1_5_module_01",
+        "module_b": "seed42_r1_5_module_05",
+        "r_overall": 0.39845298759895253,
+        "r_adjusted": -0.07457721976063338
+      },
+      {
+        "module_a": "seed42_r1_5_module_01",
+        "module_b": "seed42_r1_5_module_08",
+        "r_overall": 0.13367415484841497,
+        "r_adjusted": -0.399151840469379
+      },
+      {
+        "module_a": "seed42_r1_5_module_07",
+        "module_b": "seed42_r1_5_module_08",
+        "r_overall": 0.4301434859445346,
+        "r_adjusted": -0.09064057789567088
+      },
+      {
+        "module_a": "seed42_r1_5_module_08",
+        "module_b": "seed42_r1_5_module_09",
+        "r_overall": 0.34060150132788664,
+        "r_adjusted": -0.13485934569192068
+      },
+      {
+        "module_a": "seed42_r1_5_module_08",
+        "module_b": "seed42_r1_5_module_10",
+        "r_overall": 0.28356914470452294,
+        "r_adjusted": -0.03574585587354836
+      }
+    ],
+    "mean_abs_r_overall": 0.5811102858574038,
+    "mean_abs_r_adjusted": 0.30709507862579827,
+    "n_fdr_sig_by_family": {
+      "overall": 66,
+      "cirrhosis": 44,
+      "hcc": 54,
+      "adjusted": 56
+    }
+  },
+  "external_sensitivity": {
+    "cohort": "GSE25097",
+    "status": "exploratory / external sensitivity only",
+    "scores_file": "${KMAD_PROJECT_ROOT}/runs/GSE25097/result/module_score_validation_final/GSE25097_module_scores.csv",
+    "scores_sha256": "792b2f2de7ddea25b9a81e7fce24ccf021bbe84c155627ddd0ca7929f387736e",
+    "reprocessed": false,
+    "module_scores_redefined": false,
+    "not_network_preservation": true
+  },
+  "outputs": [
+    "cellcycle_checkpoint_correlation_summary.tsv",
+    "correlation_all_pairs_cirrhosis.tsv",
+    "correlation_all_pairs_disease_adjusted.tsv",
+    "correlation_all_pairs_hcc.tsv",
+    "correlation_all_pairs_overall.tsv",
+    "correlation_audit.md",
+    "correlation_group_difference.tsv",
+    "correlation_manifest.json",
+    "correlation_spearman_sensitivity.tsv",
+    "external_sensitivity_gse25097_exploratory.tsv",
+    "module_score_gene_coverage.tsv",
+    "module_score_reproduction_check.tsv",
+    "module_scores_gse63898.tsv",
+    "simpson_diagnostics.tsv"
+  ],
+  "software": {
+    "python": "3.6.8",
+    "numpy": "1.16.6",
+    "pandas": "0.24.1",
+    "scipy": "1.5.4"
+  }
+}

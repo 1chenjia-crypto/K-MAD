@@ -1,0 +1,20 @@
+{
+  "analysis": "A0-A6 component ablation RE-EVALUATED under final benchmark",
+  "evaluator": "final_adapted_corepeel (full Reactome universe, module-wise ReactomePA ORA, per-module BH FDR<0.05, minGSSize=10, maxGSSize=500, method-level unique pathway aggregation, full-pathway OT>=2 support)",
+  "reference": "C direct disease-specific, HCC (MONDO_0007256), OT release 26.06",
+  "reference_size": 120,
+  "endpoint": "HCC only (ablation was performed on the HCC network; CRC/melanoma have no ablation variants)",
+  "no_rediscovery": true,
+  "frozen_memberships": true,
+  "variant_order": [
+    "A0_original_ppi_leiden",
+    "A1_node_priority_only",
+    "A2_topology_only_dewr",
+    "A3_semantic_prior_only",
+    "A4_topology_semantic_no_propagation",
+    "A5_semantic_propagation_only",
+    "A6_full_kmad"
+  ],
+  "A0": "original PPI-Leiden",
+  "A6": "full K-MAD"
+}

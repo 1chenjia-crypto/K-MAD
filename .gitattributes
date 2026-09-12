@@ -1,3 +1,6 @@
-KMAD/resources/literature_db/Tumor.pubmed.abstract.txt filter=lfs diff=lfs merge=lfs -text
-KMAD/resources/string_db/human_string_all.tsv filter=lfs diff=lfs merge=lfs -text
-KMAD/resources/models/biobert-model/pytorch_model.bin filter=lfs diff=lfs merge=lfs -text
+* text=auto eol=lf
+*.gmt text
+*.tsv text
+*.csv text
+*.png binary
+*.bin binary

@@ -1,0 +1,77 @@
+[
+ {
+  "scenario": "HCC",
+  "build": "v2_floor/runs",
+  "stage1_candidate_edges_identical": true,
+  "stage1_scores_differing": 7324,
+  "stage1_max_score_diff": 1,
+  "stage2_ge700_edges": [
+   1070,
+   1070
+  ],
+  "stage2_only_published": 0,
+  "stage2_only_recombined": 0,
+  "stage2_identical": true,
+  "stage3_core_edges": [
+   864,
+   864
+  ],
+  "stage3_identical": true,
+  "stage4_dewr_edges": [
+   752,
+   752
+  ],
+  "stage4_identical": true,
+  "first_stage_that_differs": "score values (edge set unchanged)"
+ },
+ {
+  "scenario": "CRC",
+  "build": "v2_floor/runs",
+  "stage1_candidate_edges_identical": true,
+  "stage1_scores_differing": 12846,
+  "stage1_max_score_diff": 2,
+  "stage2_ge700_edges": [
+   1532,
+   1531
+  ],
+  "stage2_only_published": 1,
+  "stage2_only_recombined": 0,
+  "stage2_identical": false,
+  "stage3_core_edges": [
+   1239,
+   1238
+  ],
+  "stage3_identical": false,
+  "stage4_dewr_edges": [
+   526,
+   526
+  ],
+  "stage4_identical": true,
+  "first_stage_that_differs": "score values (edge set unchanged)"
+ },
+ {
+  "scenario": "MEL",
+  "build": "v2_floor/runs",
+  "stage1_candidate_edges_identical": true,
+  "stage1_scores_differing": 31490,
+  "stage1_max_score_diff": 2,
+  "stage2_ge700_edges": [
+   3299,
+   3300
+  ],
+  "stage2_only_published": 1,
+  "stage2_only_recombined": 2,
+  "stage2_identical": false,
+  "stage3_core_edges": [
+   2540,
+   2540
+  ],
+  "stage3_identical": false,
+  "stage4_dewr_edges": [
+   1795,
+   1797
+  ],
+  "stage4_identical": false,
+  "first_stage_that_differs": "score values (edge set unchanged)"
+ }
+]

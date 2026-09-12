@@ -1,0 +1,57 @@
+{
+  "purpose": "HCC six-method unified benchmark",
+  "common_ppi": "${KMAD_PROJECT_ROOT}/GSE63898_cirrhosis_hcc/GSE63898_PPI_700.tsv",
+  "common_ppi_sha256": "f9930e121c33e608f05caecd1e2cf0e267e3fc169b75f36d9bab854e8e5f0953",
+  "common_graph_nodes": 352,
+  "common_graph_edges": 1070,
+  "module_sources": {
+    "Leiden": {
+      "path": "${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation/A0_original_ppi_leiden/all_modules.csv",
+      "resolution": 1.5
+    },
+    "K-MAD": {
+      "path": "${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation/A6_full_kmad/all_modules.csv",
+      "resolution": 1.5
+    },
+    "Louvain": {
+      "path": "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/louvain/all_modules.csv"
+    },
+    "MCL": {
+      "path": "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/mcl/all_modules.csv"
+    },
+    "ClusterONE": {
+      "path": "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/clusterone/all_modules.csv"
+    },
+    "MCODE": {
+      "path": "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/mcode/all_modules.csv"
+    }
+  },
+  "gmt_files": [
+    {
+      "path": "${KMAD_PROJECT_ROOT}/KMAP/resources/enrichment_db/GO_Biological_Process_2023.gmt",
+      "sha256": "12eadb9953fc179025146542548f3835d6eeb0d397f528602b7c610d0368e4cb"
+    },
+    {
+      "path": "${KMAD_PROJECT_ROOT}/KMAP/resources/enrichment_db/KEGG_2021_Human.gmt",
+      "sha256": "e4eb0c3803fbe0180d89ca4b39060279c0fc7420f292f2c0f420127e0aa96e19"
+    },
+    {
+      "path": "${KMAD_PROJECT_ROOT}/KMAP/resources/enrichment_db/Reactome_2022.gmt",
+      "sha256": "0c7ab7349dfce2fb45358cf42f7bd9c3b7bd729379e16f14009aae6a33a77864"
+    },
+    {
+      "path": "${KMAD_PROJECT_ROOT}/KMAP/resources/enrichment_db/MSigDB_Hallmark_2020.gmt",
+      "sha256": "4275592957a1587652092bb398cf77216fde5b8daa2aedaa0e016f7d10bbdb81"
+    }
+  ],
+  "functional_resource_note": "GO/KEGG/Reactome/Hallmark used as common functional characterization, not fully independent validation.",
+  "degree_null_permutations": 200,
+  "random_seed": 20260821,
+  "statistics": {
+    "mann_whitney": "scipy.stats.mannwhitneyu two-sided method=auto",
+    "fisher_exact": "scipy.stats.fisher_exact two-sided",
+    "hypergeometric_enrichment": "scipy.stats.hypergeom.sf",
+    "multiple_testing": "BH-FDR",
+    "composite_score": "not computed"
+  }
+}

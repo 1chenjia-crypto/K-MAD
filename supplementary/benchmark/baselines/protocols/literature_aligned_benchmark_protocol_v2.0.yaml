@@ -1,0 +1,233 @@
+protocol:
+  name: "Literature-aligned K-MAD HCC disease-module benchmark"
+  version: "2.0"
+  freeze_date: "2026-08-21"
+  status: "design_frozen_before_disgenet_scoring"
+  supersedes_as_primary_benchmark:
+    - "hcc_benchmark_protocol_v1.0 topology/functional median-rank framing"
+    - "heldout_disease_relevance_protocol_v1.1 Open Targets primary fallback framing"
+  literature_basis:
+    - framework: "DREAM Disease Module Identification Challenge"
+      adopted_rules:
+        - "native module granularity is allowed"
+        - "valid module size range is 3-100 genes"
+        - "disease evidence, not topology alone, is the primary biological benchmark"
+    - framework: "Core&Peel"
+      adopted_rules:
+        - "cancer/DEG network modules are evaluated by disease evidence"
+        - "supplementary top-k control uses outcome-independent ranking"
+        - "disease-associated module counts are reported"
+    - framework: "GNN4DM"
+      adopted_rules:
+        - "relevant-module rate handles different module counts"
+        - "redundancy and native granularity are interpreted explicitly"
+
+fixed_discovery_context:
+  discovery_dataset: "GSE63898 HCC vs cirrhosis"
+  candidate_ppi:
+    path: "${KMAD_PROJECT_ROOT}/GSE63898_cirrhosis_hcc/GSE63898_PPI_700.tsv"
+    nodes: 352
+    edges: 1070
+    edge_weight: "combined_score / 1000"
+  primary_background:
+    name: "GSE63898 candidate PPI genes"
+    size: 352
+    rule: "Use network genes, not all human genes, as enrichment background."
+  fixed_module_file:
+    path: "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/hcc_benchmark_v1/benchmark_all_modules.csv"
+    rule: "Fixed before disease-evidence scoring; no rediscovery or retuning."
+
+methods:
+  - name: "Leiden"
+    native_module_count: 18
+    overlapping: false
+  - name: "Louvain"
+    native_module_count: 16
+    overlapping: false
+  - name: "MCODE"
+    native_module_count: 7
+    overlapping: false
+    note: "Standardized from user-provided Cytoscape MCODE output."
+  - name: "MCL"
+    native_module_count: 45
+    overlapping: false
+  - name: "ClusterONE"
+    native_module_count: 60
+    overlapping: true
+  - name: "K-MAD"
+    native_module_count: 12
+    overlapping: false
+
+module_validity:
+  min_genes: 3
+  max_genes: 100
+  count_after_background_intersection: true
+  excluded_modules_recorded: true
+  forbidden:
+    - "post_hoc_module_merging"
+    - "post_hoc_module_splitting"
+    - "disease_evidence_based_selection"
+    - "parameter_tuning_after_disease_evidence_inspection"
+
+primary_disease_evidence:
+  resource: "DisGeNET"
+  evidence_mode: "curated HCC disease-associated gene set"
+  disease_concept: "hepatocellular carcinoma"
+  broad_entities_excluded_from_primary:
+    - "generic liver cancer"
+    - "liver neoplasm"
+    - "generic carcinoma"
+    - "parent/child ontology propagation"
+  required_before_scoring:
+    - "frozen_disgenet_hcc_export"
+    - "disease_query_or_identifier"
+    - "export_date"
+    - "disgenet_version_if_available"
+    - "source_url_or_access_route"
+    - "sha256_checksum"
+    - "raw_gene_table"
+    - "normalized_official_symbol_table"
+    - "intersection_with_352_gene_background"
+  fallback_policy:
+    primary_blocked_without_disgenet: true
+    opentargets_allowed_as: "supplementary_fallback_only"
+
+module_level_test:
+  test: "one-sided Fisher exact / hypergeometric over-representation"
+  background: "352 candidate PPI genes"
+  multiple_testing: "BH-FDR across all valid modules from all six methods"
+  disease_associated_module_rule:
+    bh_fdr: "< 0.05"
+    minimum_overlap: 2
+  output_columns:
+    - method
+    - module_id
+    - module_size
+    - valid_module
+    - dropped_reason
+    - hcc_gene_overlap_n
+    - hcc_gene_overlap_fraction
+    - hcc_overlap_genes
+    - odds_ratio
+    - fisher_p
+    - bh_fdr
+    - disease_associated_module
+
+primary_method_metrics:
+  metric_a:
+    name: "disease_associated_module_count"
+    symbol: "N_HCC"
+    definition: "Number of valid modules with BH-FDR < 0.05 and overlap >= 2."
+  metric_b:
+    name: "disease_associated_module_fraction"
+    symbol: "R_HCC"
+    definition: "N_HCC divided by valid module count."
+  no_composite_score: true
+  output_columns:
+    - method
+    - native_module_count
+    - valid_module_count
+    - dropped_module_count
+    - median_module_size
+    - unique_gene_coverage
+    - overlapping_method
+    - disease_associated_module_count
+    - disease_associated_module_fraction
+    - unique_disgenet_hcc_genes_captured
+    - fraction_disgenet_hcc_genes_captured_in_background
+    - median_odds_ratio
+    - median_minus_log10_fdr
+
+secondary_expression_replication:
+  dataset: "GSE25097"
+  purpose: "independent expression replication, not method ranking"
+  existing_output_dir: "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/gse25097_external_v1"
+  metrics:
+    - direction_concordance
+    - replicated_module_count
+    - replicated_module_fraction
+    - signed_module_score_or_effect_size
+    - validation_fdr
+  forbidden:
+    - "module_selection"
+    - "parameter_tuning"
+    - "primary_winner_decision"
+
+secondary_structural_characterization:
+  existing_output_dir: "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/hcc_benchmark_v1"
+  metrics:
+    - conductance
+    - internal_density
+    - weighted_density
+    - degree_matched_density_enrichment
+    - gene_coverage
+    - module_size_distribution
+    - clusterone_overlap_statistics
+  role: "secondary characterization only"
+
+supplementary_topk_sensitivity:
+  k_reference_method: "K-MAD"
+  k: 12
+  ranking_rule:
+    preferred: "CRank"
+    must_be_outcome_independent: true
+    freeze_before_disgenet_scoring: true
+    forbidden_inputs:
+      - "DisGeNET"
+      - "Open Targets"
+      - "GSE25097"
+      - "pathway enrichment"
+      - "manual biological interpretation"
+    fallback_if_crank_unavailable: "declare and freeze an intrinsic topology-only ranking before disease scoring"
+  method_rules:
+    Leiden: "top 12 of 18"
+    Louvain: "top 12 of 16"
+    MCODE: "all 7 modules because native count is below 12"
+    MCL: "top 12 of 45"
+    ClusterONE: "top 12 of 60"
+    K-MAD: "all 12 modules"
+  metrics:
+    - "N_HCC"
+    - "R_HCC"
+  label: "supplementary_topk_only"
+
+supplementary_ablation:
+  role: "component attribution, separate from six-method benchmark"
+  frozen_dir: "${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation"
+
+supplementary_robustness:
+  planned:
+    - "resolution_sensitivity"
+    - "seed_sensitivity"
+    - "jaccard_ari_nmi_for_non_overlapping_methods"
+    - "overlap_aware_best_match_jaccard_for_clusterone"
+    - "module_size_vs_robustness"
+    - "degree_preserving_rewiring_negative_control"
+
+planned_outputs:
+  output_dir: "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/disgenet_hcc_disease_relevance_v2"
+  files:
+    - "disgenet_hcc_resource_manifest_v2.json"
+    - "disgenet_hcc_raw_export_v2.csv"
+    - "disgenet_hcc_supported_genes_v2.csv"
+    - "disgenet_hcc_supported_genes_in_352_background_v2.csv"
+    - "module_disease_relevance_v2.csv"
+    - "method_disease_relevance_summary_v2.csv"
+    - "topk_crank_sensitivity_module_relevance_v2.csv"
+    - "topk_crank_sensitivity_method_summary_v2.csv"
+    - "structural_characterization_secondary_v2.csv"
+    - "gse25097_replication_secondary_v2.csv"
+    - "benchmark_notes_v2.md"
+
+locked_after_scoring_starts:
+  - "disgenet_export"
+  - "hcc_disease_concept"
+  - "352_gene_background"
+  - "valid_module_size_range"
+  - "minimum_overlap_2"
+  - "fisher_or_hypergeometric_test"
+  - "bh_fdr_threshold"
+  - "all_method_fdr_scope"
+  - "fixed_module_collections"
+  - "primary_count_and_rate_metrics"
+  - "no_composite_score"

@@ -1,0 +1,291 @@
+{
+  "generated": "2026-09-03T19:36:49+08:00",
+  "audit_type": "read-only reproducibility / documentation recovery",
+  "analysis_rerun": false,
+  "manuscript_modified": false,
+  "response_letter_modified": false,
+  "database_version_changed": false,
+  "resources_redownloaded": false,
+  "current_database_versions_substituted_for_frozen": false,
+  "evidence_grades": {
+    "A": "recovered directly from a frozen file, frozen code constant, or frozen manifest",
+    "B": "recomputed read-only from frozen files during this audit",
+    "C": "inferred from filesystem metadata (mtime/ctime); indicative only, NOT a formal access date",
+    "NR": "not recoverable from frozen records"
+  },
+  "task": "BIB-26-1116 Reviewer 2 Minor Comment 6 - enrichment resource and procedure audit",
+  "critical_structural_finding": "three distinct enrichment engines with three different backgrounds exist in the frozen records; they must not be described as one procedure",
+  "engines": {
+    "E1_internal_characterization": {
+      "engine": "gseapy.enrichr() - Enrichr web API",
+      "code": "runs/GSE63898/DEWR_result_main/leiden/run_module_enrichment_validation.py",
+      "config": "runs/GSE63898/DEWR_result_main/leiden/resolution_1_5/module_validation_step1/step1_enrichment_config.json",
+      "call": "gp.enrichr(gene_list=genes, gene_sets=lib_name, organism='Human', outdir=None, cutoff=1.0)",
+      "libraries": [
+        "GO_Biological_Process_2023",
+        "KEGG_2021_Human",
+        "MSigDB_Hallmark_2020",
+        "Reactome_2022"
+      ],
+      "local_gmt_used": false,
+      "background": "Enrichr internal background (~20k genes); no background argument supplied",
+      "method": "ORA",
+      "test": "Fisher exact (server-side)",
+      "minGSSize": null,
+      "maxGSSize": null,
+      "min_overlap": "none explicit; Enrichr returns overlap>=1 only",
+      "module_inclusion": "modules with <3 genes skipped",
+      "correction": "BH (server-side)",
+      "correction_scope": "per module x per library; NOT across modules, NOT pooled across libraries, NOT global",
+      "significance_cutoff": 0.05,
+      "query_cutoff": 1.0,
+      "top_n_terms_kept": 10,
+      "reported_gene_counts": "Enrichr Overlap column formatted k/K; module size as Num_Genes",
+      "enrichment_ratio": "Enrichr 'Odds Ratio' and 'Combined Score' retained in tables, but figures plot -log10(Adjusted_P_value); no fold-enrichment/gene-ratio statistic underlies the published internal figures",
+      "gseapy_version": "not recoverable from frozen records",
+      "grade": "A"
+    },
+    "E2_revision_c5_internal_quantitative": {
+      "engine": "local GMT + scipy.stats.hypergeom",
+      "outputs": "bib-kmad/benchmark/revision_c5/enrichment_specificity_size_matched.tsv",
+      "background": "605-gene DE candidate universe",
+      "background_verification": {
+        "module": "seed42_r1_5_module_01",
+        "database": "KEGG",
+        "term": "Metabolism of xenobiotics by cytochrome P450",
+        "M": 605,
+        "K": 18,
+        "N": 30,
+        "x": 15,
+        "recomputed_raw_p": 3.443699e-19,
+        "file_reported_adjusted_p": 9.57348316772e-17,
+        "ratio": 278.000000000024,
+        "grade": "B - exact match"
+      },
+      "test": "one-sided hypergeometric",
+      "correction": "BH",
+      "correction_scope": "not recoverable from frozen records",
+      "correction_scope_note": "observed BH factor 278 matches no term-eligibility rule reconstructible from the frozen GMTs (overlap>=1 pooled=141; |term inter bg|>=1=3068, >=3=1143, >=5=596, >=10=183)",
+      "generating_script": "not recoverable from frozen records",
+      "divergence_from_E1": "same module, same term, same overlap 15: E1 adjusted P = 6.76e-28 (Enrichr background) vs E2 adjusted P = 9.57e-17 (605 background); backgrounds differ ~33x; the numbers are not interchangeable"
+    },
+    "E3_external_reactome_benchmark": {
+      "engine": "local GMT + scipy.stats.hypergeom",
+      "code": [
+        "bib-kmad/benchmark/_run_final_benchmark.py",
+        "bib-kmad/benchmark/_run_reactome_full_universe.py"
+      ],
+      "outputs": "bib-kmad/benchmark/final_adapted_corepeel/",
+      "gmt": "KMAP/resources/enrichment_db/Reactome_2022.gmt",
+      "gmt_terms": 1816,
+      "background": "full Reactome-annotated human universe",
+      "universe_size": 10488,
+      "method": "module-wise ORA",
+      "test": "hypergeom.sf(ov-1, NU, |P inter U|, |M|)",
+      "minGSSize": 10,
+      "maxGSSize": 500,
+      "min_overlap": 1,
+      "correction": "BH",
+      "correction_scope": "per module",
+      "significance": "padj < 0.05",
+      "aggregation": "method-level union/deduplication of significant pathways across the method's modules",
+      "formal_metric": "unique_supported_pathways (absolute count, primary); supported_fraction (supplementary)",
+      "support_rule": "full pathway gene set contains >=2 Open Targets high-confidence reference genes",
+      "sensitivity_backgrounds": [
+        "DE candidate",
+        "PPI-eligible"
+      ],
+      "software": {
+        "python": "3.6.8",
+        "numpy": "1.16.6",
+        "pandas": "0.24.1"
+      },
+      "grade": "A"
+    }
+  },
+  "resources": {
+    "provenance": "ALL FOUR libraries are Enrichr gene-set libraries, not primary-source downloads from GO/KEGG/Reactome/MSigDB",
+    "download_code": {
+      "GO_BP_KEGG_Reactome": "KMAP/resources/enrichment_db/download_enrichment_db.py -> gseapy.get_library(name=lib, organism='Human')",
+      "Hallmark": "KMAP/resources/enrichment_db/download_hallmarker.py -> https://maayanlab.cloud/Enrichr/geneSetLibrary?mode=text&libraryName=MSigDB_Hallmark_2020"
+    },
+    "byte_identical_across_resource_trees": [
+      "KMAP/",
+      "KMAP_multiagent/",
+      "kmad_github/KMAD/"
+    ],
+    "libraries": {
+      "GO_Biological_Process_2023": {
+        "terms": 5406,
+        "file": "KMAP/resources/enrichment_db/GO_Biological_Process_2023.gmt",
+        "md5": "03828ee68227c40276e5ad20e1602e51",
+        "earliest_mtime_download": "2026-04-12 17:02:42",
+        "access_date_grade": "C",
+        "underlying_primary_release": "not recoverable from frozen records"
+      },
+      "KEGG_2021_Human": {
+        "terms": 320,
+        "file": "KMAP/resources/enrichment_db/KEGG_2021_Human.gmt",
+        "md5": "c087e66a8a7d95c0e77e0c2ba945e5ed",
+        "earliest_mtime_download": "2026-04-12 17:02:48",
+        "access_date_grade": "C",
+        "underlying_primary_release": "not recoverable from frozen records"
+      },
+      "MSigDB_Hallmark_2020": {
+        "terms": 49,
+        "file": "KMAP/resources/enrichment_db/MSigDB_Hallmark_2020.gmt",
+        "md5": "a07e950680738a6ce60aedac9b96f8c9",
+        "earliest_mtime_download": "2026-04-24 15:28:18",
+        "access_date_grade": "C",
+        "underlying_primary_release": "not recoverable from frozen records",
+        "note": "downloaded by a separate script; empty GMT description field vs 'NA' in the other three"
+      },
+      "Reactome_2022": {
+        "terms": 1816,
+        "file": "KMAP/resources/enrichment_db/Reactome_2022.gmt",
+        "md5": "02eb0484364b3df14344b61cd31cf663",
+        "earliest_mtime_download": "2026-04-12 17:02:53",
+        "access_date_grade": "C",
+        "underlying_primary_release": "not recoverable from frozen records"
+      }
+    },
+    "organism": "Human",
+    "gene_identifier_type": "gene symbols, upper-cased and de-duplicated at GMT write time",
+    "declared_default_background_in_manifest": "human_gene_universe.txt",
+    "declared_default_background_file_exists": false,
+    "declared_default_background_note": "KMAP*/resources/enrichment_db/enrichment_manifest.json declares default_background=human_gene_universe.txt, but that file does not exist anywhere in the workspace; no engine actually used it"
+  },
+  "redundant_term_handling": {
+    "formal_redundancy_reduction_implemented": false,
+    "grade": "A (exhaustive search)",
+    "searched_and_absent": [
+      "clusterProfiler::simplify",
+      "GOSemSim",
+      "rrvgo",
+      "REVIGO",
+      "semantic-similarity term clustering",
+      "GO parent/child pruning",
+      "gofilter",
+      "greedy set cover"
+    ],
+    "false_positives_excluded": [
+      "igraph Graph.simplify(combine_edges=max) - network multi-edge collapse",
+      "stringr::str_split(..., simplify=TRUE) - unrelated"
+    ],
+    "what_exists_instead": {
+      "visual_representative_summarization": "TOP_N_TERMS_TO_KEEP=10 per library per module; hand-written display themes (THEME_ORDER) in figure scripts; applied AFTER enrichment, changes no P value",
+      "post_hoc_redundancy_measurement_not_filtering": [
+        "bib-kmad/benchmark/revision_c5/functional_sublayer_term_redundancy.tsv (between-module Jaccard)",
+        "bib-kmad/new_baseline/scripts/run_functional_resolution_evaluator.py (between-module Unique_Term_Ratio, token Jaccard)"
+      ],
+      "benchmark_dedup": "method-level union of significant pathways across modules - deduplication of repeated hits, NOT semantic redundancy reduction between distinct related pathways"
+    }
+  },
+  "frozen_convention_confirmation_section_C": {
+    "full_reactome_annotated_universe": {
+      "confirmed": true,
+      "universe_size": 10488
+    },
+    "minGSSize_10": {
+      "confirmed": true
+    },
+    "maxGSSize_500": {
+      "confirmed": true
+    },
+    "module_wise_ORA": {
+      "confirmed": true
+    },
+    "BH_separately_per_module": {
+      "confirmed": true
+    },
+    "method_level_union_deduplication": {
+      "confirmed": true
+    },
+    "unique_pathway_level_formal_metric": {
+      "confirmed": true,
+      "primary": "unique_supported_pathways (absolute count)",
+      "supplementary": "supported_fraction"
+    }
+  },
+  "historical_conventions_flagged_and_excluded": [
+    {
+      "name": "DE-candidate-background full-grid-BH evaluator (historical v2 pair-level convention)",
+      "code": "bib-kmad/benchmark/_pathway_level_evaluator.py",
+      "background": "scenario DE candidate universe",
+      "bh_scope": "every (module x eligible pathway) pair within a method",
+      "min_size": 3,
+      "max_size": 100,
+      "produced": [
+        "HCC 113/151",
+        "Cirrhosis 69/151"
+      ],
+      "status": "EXCLUDED - superseded; final_adapted_corepeel/manifest.json states it verbatim",
+      "do_not_cite": true
+    },
+    {
+      "name": "reactome_full_universe controlled intermediate",
+      "status": "EXCLUDED as a formal result - universe swapped to 10488 while deliberately keeping full-grid BH to isolate one variable"
+    },
+    {
+      "name": "E1 Enrichr-Reactome results in module_validation_step1",
+      "status": "internal characterization only; must not be mixed with E3 benchmark numbers"
+    }
+  ],
+  "not_recoverable": [
+    "GO release underlying GO_Biological_Process_2023",
+    "KEGG release underlying KEGG_2021_Human",
+    "MSigDB version underlying MSigDB_Hallmark_2020",
+    "Reactome release underlying Reactome_2022",
+    "Enrichr snapshot date (as opposed to local file mtime)",
+    "gseapy version used for the Enrichr queries (requirements.txt records only gseapy>=1.1)",
+    "BH family definition for the revision_c5 internal specificity analysis",
+    "generating scripts for revision_c4/ and revision_c5/ (manifests and outputs only)"
+  ],
+  "file_metadata": {
+    "KMAP/resources/enrichment_db/GO_Biological_Process_2023.gmt": {
+      "size_bytes": 1373345,
+      "mtime": "2026-04-12 17:02:42",
+      "md5": "03828ee68227c40276e5ad20e1602e51"
+    },
+    "KMAP/resources/enrichment_db/KEGG_2021_Human.gmt": {
+      "size_bytes": 208763,
+      "mtime": "2026-04-12 17:02:48",
+      "md5": "c087e66a8a7d95c0e77e0c2ba945e5ed"
+    },
+    "KMAP/resources/enrichment_db/MSigDB_Hallmark_2020.gmt": {
+      "size_bytes": 44235,
+      "mtime": "2026-04-24 15:28:18",
+      "md5": "a07e950680738a6ce60aedac9b96f8c9"
+    },
+    "KMAP/resources/enrichment_db/Reactome_2022.gmt": {
+      "size_bytes": 754668,
+      "mtime": "2026-04-12 17:02:53",
+      "md5": "02eb0484364b3df14344b61cd31cf663"
+    },
+    "KMAP/resources/enrichment_db/download_enrichment_db.py": {
+      "size_bytes": 1424,
+      "mtime": "2026-04-12 17:02:08",
+      "md5": "802db61db9347ae0ca24b9c62e42c24b"
+    },
+    "KMAP/resources/enrichment_db/download_hallmarker.py": {
+      "size_bytes": 1160,
+      "mtime": "2026-04-24 15:28:14",
+      "md5": "f6c2329a43565d21d70c7497eb0056bf"
+    },
+    "runs/GSE63898/DEWR_result_main/leiden/run_module_enrichment_validation.py": {
+      "size_bytes": 12225,
+      "mtime": "2026-04-20 13:34:14",
+      "md5": "cf6adf2d9e66ec225e85094390d71813"
+    },
+    "bib-kmad/benchmark/_run_final_benchmark.py": {
+      "size_bytes": 10662,
+      "mtime": "2026-09-01 16:43:24",
+      "md5": "8513da4cf11813e67b88cfcd0bb7c586"
+    },
+    "bib-kmad/benchmark/_run_reactome_full_universe.py": {
+      "size_bytes": 8140,
+      "mtime": "2026-09-01 15:51:21",
+      "md5": "e3c15e817dd1d91056bb038dc4d82852"
+    }
+  }
+}

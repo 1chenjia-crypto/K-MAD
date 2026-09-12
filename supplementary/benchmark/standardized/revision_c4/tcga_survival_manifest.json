@@ -1,0 +1,32 @@
+{
+  "generated": "2026-09-02T13:29:35+0800",
+  "random_seed": 42,
+  "R_version": "R version 3.6.2 (2019-12-12)",
+  "survival_version": "3.1.8",
+  "inputs": {
+    "source_script": "${KMAD_PROJECT_ROOT}/runs/TCGA_LIHC_verify/code/TCGA_LIHC_OS_validation_1.R",
+    "legacy_source_script": "${KMAD_PROJECT_ROOT}/runs/TCGA_LIHC_verify/code/TCGA_LIHC_OS_validation.R",
+    "source_output": "${KMAD_PROJECT_ROOT}/runs/TCGA_LIHC_verify/result_1/OS_validation_final_labels",
+    "legacy_output": "${KMAD_PROJECT_ROOT}/runs/TCGA_LIHC_verify/result/OS_validation",
+    "expr_rds": "${KMAD_PROJECT_ROOT}/LIHC/data/TCGA-LIHC/TCGA_LIHC_expression_final.rds",
+    "group_rds": "${KMAD_PROJECT_ROOT}/LIHC/data/TCGA-LIHC/TCGA_LIHC_group.rds",
+    "clinical": "${KMAD_PROJECT_ROOT}/LIHC/data/TCGA-LIHC/LIHC_clinicalMatrix",
+    "module_dir": "${KMAD_PROJECT_ROOT}/runs/TCGA_LIHC_verify/module",
+    "prior_module_scores": "${KMAD_PROJECT_ROOT}/runs/TCGA_LIHC_verify/result_1/OS_validation_final_labels/TCGA_LIHC_module_scores_with_clinical.csv",
+    "prior_module_summary": "${KMAD_PROJECT_ROOT}/runs/TCGA_LIHC_verify/result_1/OS_validation_final_labels/TCGA_LIHC_module_OS_validation_summary_for_manuscript.csv"
+  },
+  "no_module_discovery_rerun": true,
+  "no_module_redefinition": true,
+  "cohort": {
+    "primary_tumor_OS_n": 365,
+    "death_events": 130,
+    "unique_patients": 365
+  },
+  "OS_definition": "OS_time=days_to_death else days_to_last_followup; OS_status=DECEASED",
+  "score_definition": "gene-wise z-score across all matched TCGA samples; module score=mean detected module genes; no sign alignment",
+  "main_model": "module_score + age + sex + stage + grade",
+  "secondary_model": "module_score + age + sex + stage",
+  "multiple_testing": "BH-FDR across all 12 modules for module Cox; BH-FDR across selected genes for exploratory gene family",
+  "KM_cutoff": "prespecified median split",
+  "tumor_purity": "no reliable frozen source found; not included"
+}

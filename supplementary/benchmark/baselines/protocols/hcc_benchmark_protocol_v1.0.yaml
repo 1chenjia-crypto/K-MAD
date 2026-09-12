@@ -1,0 +1,274 @@
+protocol:
+  name: "HCC controlled benchmark protocol"
+  version: "1.0"
+  freeze_date: "2026-08-21"
+  status: "frozen_protocol_evaluator_not_executed"
+  scope: "cirrhosis-HCC module-discovery benchmark for reviewer-response analyses"
+  benchmark_type: "end-to-end workflow benchmark"
+  rule: "Do not retrospectively tune methods after viewing benchmark scores."
+
+common_starting_point:
+  dataset: "GSE63898 HCC vs cirrhosis"
+  candidate_genes: 605
+  ppi_source_description: "STRING-derived candidate PPI, score > 700"
+  input_ppi:
+    path: "${KMAD_PROJECT_ROOT}/GSE63898_cirrhosis_hcc/GSE63898_PPI_700.tsv"
+    graph_nodes: 352
+    graph_edges: 1070
+    edge_weight: "combined_score / 1000"
+    sha256: "f9930e121c33e608f05caecd1e2cf0e267e3fc169b75f36d9bab854e8e5f0953"
+
+fairness_rule:
+  conventional_baselines:
+    methods: ["Leiden", "Louvain", "MCODE", "MCL", "ClusterONE"]
+    start_graph_nodes: 352
+    start_graph_edges: 1070
+    description: "Run directly on the common candidate PPI."
+  kmad:
+    starts_from_same_candidate_ppi: true
+    final_graph_nodes: 195
+    final_graph_edges: 752
+    included_components: ["node-priority filtering", "DEWR topology-semantic reconstruction", "weighted Leiden"]
+    description: "K-MAD graph reduction and reweighting are method-internal steps."
+  matched_graph_comparison:
+    source_protocol: "${KMAD_PROJECT_ROOT}/bib-kmad/protocols/ablation_protocol_v1.0.yaml"
+    description: "A0-A6 ablation handles matched-graph/component attribution separately."
+
+method_sources:
+  Leiden:
+    status: "available_standardized"
+    source_dir: "${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation/A0_original_ppi_leiden"
+    graph_nodes: 352
+    graph_edges: 1070
+    valid_modules_primary_r1_5: 18
+    implementation: "leidenalg.find_partition"
+    objective: "RBConfigurationVertexPartition"
+    resolutions_available: [0.6, 0.8, 1.0, 1.2, 1.5, 1.8, 2.0, 2.2, 2.5]
+    primary_resolution_pending_review: 1.5
+    seed: 42
+    min_module_size: 3
+    files:
+      all_modules:
+        path: "${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation/A0_original_ppi_leiden/all_modules.csv"
+        sha256: "050c487d973b1922562bc04556f7664a5c5102a17b5ef0a673bf3e73094bfe23"
+      gene_membership:
+        path: "${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation/A0_original_ppi_leiden/gene_membership.csv"
+        sha256: "de77cb3515f81cc6c165ff4f158a03a28619e1f3f717adabbe474a59dcaf6bb8"
+      aggregate_metrics:
+        path: "${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation/A0_original_ppi_leiden/aggregate_metrics.csv"
+        sha256: "4e8bcf74f4a6144fa0bb410d393b044c02432e9fc45fc6e9404c853be04f7faf"
+  Louvain:
+    status: "available_standardized"
+    source_dir: "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/louvain"
+    graph_nodes: 352
+    graph_edges: 1070
+    valid_modules: 16
+    assigned_genes: 338
+    unique_gene_coverage: 0.9602272727272728
+    implementation: "igraph.Graph.community_multilevel"
+    seed: "not_exposed_by_igraph_community_multilevel"
+    min_module_size: 3
+    files:
+      all_modules_sha256: "41c076075352282d018dfcc3f3386de3f85cc2983c0b5d1f4fba902247207e2e"
+      gene_membership_sha256: "8c06640d2a456b5add24a46084d637f4f40821bf445dff12a782fdb26a896029"
+      aggregate_metrics_sha256: "9d456ff411c43dc482392b982f5adb376b8acbb51c256a395d9cf57d394942e1"
+      run_manifest_sha256: "0387140ca6ce71057be6c74999479a488f0e95402e7636b6a754da8ee8cf47f1"
+  MCODE:
+    status: "available_standardized_with_manual_parameter_verification"
+    raw_module_dir: "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/cirrhosis-hcc/mcode"
+    standardized_source_dir: "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/mcode"
+    graph_nodes: 352
+    graph_edges: 1070
+    valid_modules: 7
+    assigned_genes: 69
+    unique_gene_coverage: 0.19602272727272727
+    implementation: "Cytoscape MCODE plugin"
+    parameter_status: "user_reported_default_recommended_settings; exact plugin version and parameters require manual verification"
+    evaluator_edge_weight: "combined_score / 1000"
+    cytoscape_mcode_edge_weight_usage: "unresolved_manual_verification"
+    min_module_size: 3
+    raw_module_files:
+      module1:
+        path: "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/cirrhosis-hcc/mcode/module1"
+        sha256: "b327d192462a8fb5c23e5715010a598c0a6b83a1cad7ec4b1e5ec9569f1961f4"
+        num_genes: 20
+      module2:
+        path: "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/cirrhosis-hcc/mcode/module2"
+        sha256: "f63dd4139fe218fed6c111324aba45888bb36d03e85da14bb066f1ad05327ce5"
+        num_genes: 14
+      module3:
+        path: "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/cirrhosis-hcc/mcode/module3"
+        sha256: "635321668dd34fc0a973dec0f644ffb265782f2370849406f60fe93599cfd043"
+        num_genes: 12
+      module4:
+        path: "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/cirrhosis-hcc/mcode/module4"
+        sha256: "81497a5f7c841d7ed0887a64ab5565c6e6d1d58601c01583a6c65c789b001778"
+        num_genes: 7
+      module5:
+        path: "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/cirrhosis-hcc/mcode/module5"
+        sha256: "73ebcec512f12f449f13f93fdaaa54c24b8e20af27b9ed2a598e35f261831c39"
+        num_genes: 6
+      module6:
+        path: "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/cirrhosis-hcc/mcode/module6"
+        sha256: "bfdb9ba2131de839955278f4056000434a8ac05cc26c16aebd9084146b269507"
+        num_genes: 5
+      module7:
+        path: "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/cirrhosis-hcc/mcode/module7"
+        sha256: "914904d3b9c590cc55c7db789c4f81666a7cafd9900820c8ebb5590b7690a326"
+        num_genes: 5
+    files:
+      all_modules_sha256: "732db8362687fdc1d536af0868926d3150f9a6b5deb20c12ff603cd6225dbdff"
+      gene_membership_sha256: "f04874698acb3bfd98ae1d6392f9d773431b0848ea603877a7fdbbb6cf22aebc"
+      aggregate_metrics_sha256: "1379e64afbdb4b33216ec3bb8829b09137479da3950bf5ec2e0cff4a452ed44a"
+      input_edges_sha256: "a59dbdd2ea8268eed06621b71e0cc1813431c48e73151faed5c8838c81d4bf1a"
+      run_manifest_sha256: "a45edd77c6d4449311c8bd47722739fbca16fc2a4b3fc342e1eb9ca2adc06607"
+    unresolved_manual_verification:
+      - "Cytoscape version"
+      - "MCODE plugin version"
+      - "exact MCODE parameters"
+      - "whether MCODE used weighted or unweighted network in Cytoscape"
+  MCL:
+    status: "available_standardized"
+    source_dir: "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/mcl"
+    graph_nodes: 352
+    graph_edges: 1070
+    valid_modules: 45
+    assigned_genes: 293
+    unique_gene_coverage: 0.8323863636363636
+    implementation: "local numpy Markov clustering implementation"
+    self_loop_weight: 1.0
+    expansion: 2
+    inflation: 2.0
+    max_iter: 100
+    prune_threshold: 0.000001
+    convergence_tol: 0.000001
+    converged: true
+    iterations: 16
+    min_module_size: 3
+    files:
+      all_modules_sha256: "43befd4f35bb2286eff10ab0dd890e1623a4139788b7769cd84bc156f8e13603"
+      gene_membership_sha256: "6ff2e9026c01cac8733ae710e9d3bac6981627f4d495abac0b09110d54f5211a"
+      aggregate_metrics_sha256: "8f87ff95b12c842355da88a698494cdeada7b70653f5665fe4c273c94d11fd57"
+      run_manifest_sha256: "2abdf00a625e39a5ff87fd3be2e210563771ef806ad958cbcd842efd6e45e6e9"
+  ClusterONE:
+    status: "available_standardized"
+    source_dir: "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/clusterone"
+    graph_nodes: 352
+    graph_edges: 1070
+    valid_modules: 60
+    assigned_genes_unique: 320
+    assigned_membership_rows: 410
+    multi_module_genes: 80
+    unique_gene_coverage: 0.9090909090909092
+    implementation: "official cluster_one-1.0.jar"
+    jar:
+      path: "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/tools/cluster_one-1.0.jar"
+      sha256: "3344c954df388f5cfe9795e0db375ae7189334a1eacb5bd3121507b33765a16b"
+    input_format: "edge_list"
+    output_format: "csv"
+    min_module_size: 3
+    min_density: "ClusterONE_default_auto"
+    max_overlap: "ClusterONE_default"
+    penalty: "ClusterONE_default"
+    overlap_handling: "preserve_overlapping_modules"
+    files:
+      all_modules_sha256: "5e5f64d21c56cc68a005929381f902b6bbee98fe32e866aa767f5e774f795542"
+      gene_membership_sha256: "a6f441d5928bba9b2d38f15cb30310e6f619e90b7aadd8fec2b8b6cd01fa4ea7"
+      aggregate_metrics_sha256: "c5d0700214bdbb46c44fa8b28f68bc86a4009072cc152f82b070ad4c43cda006"
+      run_manifest_sha256: "7ca7cffeb29f1c664d59334bbd2c7104a2de89464d1b2d902108fac2c157bb22"
+      raw_output_sha256: "02b33b3d4ba4eed4e6be84a7c2889a2351983155538c9be139767e223a237f20"
+  K-MAD:
+    status: "available_standardized"
+    source_dir: "${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation/A6_full_kmad"
+    start_graph_nodes: 352
+    start_graph_edges: 1070
+    final_graph_nodes: 195
+    final_graph_edges: 752
+    valid_modules_primary_r1_5: 12
+    edge_weight: "W_final"
+    implementation: "K-MAD node-priority + DEWR + Leiden"
+    leiden_objective: "RBConfigurationVertexPartition"
+    resolutions_available: [0.6, 0.8, 1.0, 1.2, 1.5, 1.8, 2.0, 2.2, 2.5]
+    primary_resolution_pending_review: 1.5
+    seed: 42
+    min_module_size: 3
+    dewr_protocol: "${KMAD_PROJECT_ROOT}/bib-kmad/protocols/ablation_protocol_v1.0.yaml"
+    files:
+      all_modules:
+        path: "${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation/A6_full_kmad/all_modules.csv"
+        sha256: "6d466c7ece25943d4f6a7730acaab0d7d7921c4a12dae91a1f193f9a85f43192"
+      gene_membership:
+        path: "${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation/A6_full_kmad/gene_membership.csv"
+        sha256: "e26d8b038da4e4c5635da606a5f1c1128fc38eaf729ffb130efb9c9838d73fb4"
+      aggregate_metrics:
+        path: "${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation/A6_full_kmad/aggregate_metrics.csv"
+        sha256: "1c66b10f25bdb3b83799f8b8c40c090bab19452b5c600a64dccef40c85d3a733"
+
+standard_output_contract:
+  required_files:
+    - "input_edges.csv"
+    - "all_modules.csv"
+    - "gene_membership.csv"
+    - "aggregate_metrics.csv"
+    - "run_manifest.json"
+  clusterone_overlap_allowed: true
+  mcode_standardization_required_before_evaluator: false
+
+benchmark_metrics:
+  coverage_granularity:
+    primary: ["unique_gene_coverage"]
+    auxiliary: ["valid_module_count", "median_module_size", "unassigned_genes", "overlapping_membership_count"]
+  topology:
+    primary: ["conductance", "degree_matched_density_enrichment"]
+    auxiliary: ["internal_density", "weighted_density", "mean_edge_weight", "modularity_where_applicable"]
+  functional_coherence:
+    primary: ["functional_module_rate", "functional_specificity"]
+    auxiliary: ["best_adjusted_p_value", "nonredundant_enriched_term_count"]
+    circularity_note: "GO/KEGG/Reactome/Hallmark can be common characterization but not fully independent validation without resource audit."
+  robustness:
+    status: "planned_not_executed"
+    planned_metrics: ["seed_stability", "resolution_or_parameter_sensitivity", "overlap_aware_best_match_jaccard_for_clusterone"]
+
+statistical_rules:
+  module_level_continuous_metrics:
+    metrics: ["conductance", "density_enrichment", "functional_specificity"]
+    overall_test: "Kruskal-Wallis where appropriate"
+    pairwise_test: "K-MAD vs each baseline using Wilcoxon/Mann-Whitney"
+    correction: "BH-FDR"
+  functional_module_rate:
+    reporting: "proportions with confidence intervals"
+    candidate_tests: ["Fisher exact", "bootstrap CI"]
+  composite_score:
+    allowed: false
+    alternative: "per-metric ranks and median rank as descriptive summaries"
+  interpretation_rule: "Do not claim universal superiority; align claims to observed metric-specific evidence."
+
+global_new_baseline_outputs:
+  runner:
+    path: "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/scripts/run_hcc_new_baselines.py"
+    sha256: "2a89dfee2a7c4028d23ae5510aaa63d17e627b29134365daae8bf1ef9bc8c76e"
+  aggregate_metrics:
+    path: "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/new_baseline_aggregate_metrics.csv"
+    sha256: "9e10bbdd9cf754f2add7b7e195af6106d93a3ef5ab8023685d38ea4587db633b"
+  all_modules:
+    path: "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/new_baseline_all_modules.csv"
+    sha256: "45bf2d1c4010f458c8c8823ac273e0a038ff68390c30be42ee71488024688498"
+  run_manifest:
+    path: "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/new_baseline_run_manifest.json"
+    sha256: "3281241c39fcb7aced3fc85af70df14b15fefff91b6956f90b76c0dd3014b550"
+
+prepared_not_executed:
+  unified_evaluator:
+    status: "not_executed"
+    planned_output_dir: "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/hcc_benchmark_v1"
+    planned_outputs:
+      - "benchmark_all_modules.csv"
+      - "benchmark_module_metrics.csv"
+      - "benchmark_method_summary.csv"
+      - "benchmark_pairwise_statistics.csv"
+      - "benchmark_manifest.json"
+    manual_review_required:
+      - "Manually verify Cytoscape version, MCODE plugin version, and exact default parameter values."
+      - "Confirm Leiden and K-MAD primary resolution 1.5."
+      - "Confirm degree-matched null settings: permutations, seed, degree bins, weighted-strength matching."
+      - "Audit enrichment resources before functional benchmark execution."

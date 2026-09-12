@@ -1,0 +1,12 @@
+{
+  "EXPR_FILE": "${KMAD_PROJECT_ROOT}/LIHC/data/geo/process/GSE25097_processed/GSE25097_gene_expression_with_symbols.csv",
+  "META_FILE": "${KMAD_PROJECT_ROOT}/LIHC/data/geo/process/GSE25097_processed/GSE25097_sample_info.csv",
+  "GROUP_ORDER": [
+    "healthy",
+    "cirrhosis",
+    "non_tumor",
+    "tumor"
+  ],
+  "core19_vs_module11_spearman_r": -0.5295962453990013,
+  "core19_vs_module11_spearman_p": 1.3626395409760564e-41
+}

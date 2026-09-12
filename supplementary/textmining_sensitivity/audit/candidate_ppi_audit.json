@@ -1,0 +1,86 @@
+{
+ "HCC": {
+  "full_published": {
+   "rows": 39114,
+   "nodes": 543,
+   "rows_ge700": 2140,
+   "undirected_edges": 19557,
+   "undirected_edges_ge700": 1070,
+   "sha256": "a1039a3d65b3b51721f14b9a2d7b7f0b2417c14a41e2894d3fac58568794a4f3",
+   "matches_frozen_candidate_ppi": true,
+   "frozen_sha256": "a1039a3d65b3b51721f14b9a2d7b7f0b2417c14a41e2894d3fac58568794a4f3"
+  },
+  "full_recombined": {
+   "rows": 39114,
+   "nodes": 543,
+   "rows_ge700": 2140,
+   "undirected_edges": 19557,
+   "undirected_edges_ge700": 1070,
+   "sha256": "7aebee87af39524239216041c92242073d45a844bb9c9385e8431d84f4c4cb0b"
+  },
+  "notext": {
+   "rows": 39114,
+   "nodes": 543,
+   "rows_ge700": 1140,
+   "undirected_edges": 19557,
+   "undirected_edges_ge700": 570,
+   "sha256": "bf9082cfcf651a6a50b60469dcf7d65d421573d1c7eee8a3693cef1ea9f5d22f"
+  }
+ },
+ "CRC": {
+  "full_published": {
+   "rows": 73646,
+   "nodes": 821,
+   "rows_ge700": 3064,
+   "undirected_edges": 36823,
+   "undirected_edges_ge700": 1532,
+   "sha256": "e5eef147c1fe888208a95914b8116c522bdc53c1b960be84e815911ddda31211",
+   "matches_frozen_candidate_ppi": true,
+   "frozen_sha256": "e5eef147c1fe888208a95914b8116c522bdc53c1b960be84e815911ddda31211"
+  },
+  "full_recombined": {
+   "rows": 73646,
+   "nodes": 821,
+   "rows_ge700": 3070,
+   "undirected_edges": 36823,
+   "undirected_edges_ge700": 1535,
+   "sha256": "62539178ba9f2dada7e23e43283ca3beeb076a2a266b2ba37b956ca7bc52b95f"
+  },
+  "notext": {
+   "rows": 73646,
+   "nodes": 821,
+   "rows_ge700": 764,
+   "undirected_edges": 36823,
+   "undirected_edges_ge700": 382,
+   "sha256": "46c37f655a81b2b7cf8b2a4da8636901b3331d6d786d4ec3bb664f4eba248878"
+  }
+ },
+ "MEL": {
+  "full_published": {
+   "rows": 171104,
+   "nodes": 1549,
+   "rows_ge700": 6598,
+   "undirected_edges": 85552,
+   "undirected_edges_ge700": 3299,
+   "sha256": "0680d06f00059be4baee761e6e34ca9670d77e885dd0726a5242bdd1838b688e",
+   "matches_frozen_candidate_ppi": true,
+   "frozen_sha256": "0680d06f00059be4baee761e6e34ca9670d77e885dd0726a5242bdd1838b688e"
+  },
+  "full_recombined": {
+   "rows": 171104,
+   "nodes": 1549,
+   "rows_ge700": 6618,
+   "undirected_edges": 85552,
+   "undirected_edges_ge700": 3309,
+   "sha256": "7234a3d5298abbd39572ddcce0816419cdd38237645329e1a7db0451fbc5f8c9"
+  },
+  "notext": {
+   "rows": 171104,
+   "nodes": 1549,
+   "rows_ge700": 2924,
+   "undirected_edges": 85552,
+   "undirected_edges_ge700": 1462,
+   "sha256": "a49026a8a4f588fde290751fbdf57c9bb8839a5ec15787f82a67a63ce034e29e"
+  }
+ }
+}

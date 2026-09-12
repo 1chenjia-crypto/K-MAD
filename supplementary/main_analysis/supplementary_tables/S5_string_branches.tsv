@@ -1,0 +1,10 @@
+scenario	branch	component_check_max_abs_diff	gat_backend	dewr_nodes	dewr_edges	modules	genes_assigned	genes_unassigned	threshold_removed_unique_pairs	significant_pathways	supported_pathways	supported_fraction	wilson_low	wilson_high	branch_role
+HCC	full_published	1.1920928955078125e-07	torch_fallback	195	752	12	193	2	43244	258	109	0.4225	0.3638	0.4835	CONTROL - frozen main-analysis network, published combined_score
+HCC	full_recombined	1.788139343261719e-07	torch_fallback	195	752	12	193	2	43244	258	109	0.4225	0.3638	0.4835	PRIMARY COMPARATOR - same reconstruction as the no-text branch
+HCC	notext	1.1920928955078125e-07	torch_fallback	116	401	11	110	6	48866	245	101	0.4122	0.3524	0.4748	TREATMENT - six non-text-mining channels
+colorectal adenocarcinoma	full_published	0.0	torch_fallback	124	526	12	118	6	12818	154	56	0.3636	0.2918	0.4421	CONTROL - frozen main-analysis network, published combined_score
+colorectal adenocarcinoma	full_recombined	0.0	torch_fallback	124	526	12	118	6	12818	154	56	0.3636	0.2918	0.4421	PRIMARY COMPARATOR - same reconstruction as the no-text branch
+colorectal adenocarcinoma	notext	0.0	torch_fallback	66	96	10	52	14	15812	162	54	0.3333	0.2653	0.409	TREATMENT - six non-text-mining channels
+melanoma	full_published	5.960464477539065e-08	torch_fallback	491	1795	20	479	12	183623	428	103	0.2407	0.2026	0.2833	CONTROL - frozen main-analysis network, published combined_score
+melanoma	full_recombined	0.0	torch_fallback	491	1797	20	479	12	179599	437	101	0.2311	0.194	0.2729	PRIMARY COMPARATOR - same reconstruction as the no-text branch
+melanoma	notext	0.0	torch_fallback	323	728	28	285	38	207134	502	120	0.239	0.2038	0.2782	TREATMENT - six non-text-mining channels

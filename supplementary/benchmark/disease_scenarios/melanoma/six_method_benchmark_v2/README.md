@@ -1,0 +1,1 @@
+GSE3189 nevus to melanoma six-method Standardized Benchmark Protocol v2. MCODE membership is read from manual module CSV files; overlapping membership is preserved.

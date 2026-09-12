@@ -1,0 +1,103 @@
+{
+ "A1_scale": {
+  "neighborhood": {
+   "min": 0,
+   "max": 357,
+   "zero_fraction": 0.9603028828024315
+  },
+  "fusion": {
+   "min": 0,
+   "max": 900,
+   "zero_fraction": 0.9955709653175364
+  },
+  "cooccurence": {
+   "min": 0,
+   "max": 537,
+   "zero_fraction": 0.9842228489951882
+  },
+  "coexpression": {
+   "min": 0,
+   "max": 999,
+   "zero_fraction": 0.3059828204841797
+  },
+  "experimental": {
+   "min": 0,
+   "max": 999,
+   "zero_fraction": 0.573628892010764
+  },
+  "database": {
+   "min": 0,
+   "max": 984,
+   "zero_fraction": 0.944195737872541
+  },
+  "textmining": {
+   "min": 0,
+   "max": 999,
+   "zero_fraction": 0.1298465579285889
+  },
+  "combined_score": {
+   "min": 150,
+   "max": 999
+  }
+ },
+ "A1_note": "all channels and combined_score are integers on 0-1000; the formula divides by 1000 before the prior correction and multiplies back after",
+ "A2_rounding": {
+  "round_half_even (numpy)": {
+   "exact": 0.5034206794054334,
+   "within_1": 0.9990940113758224,
+   "max_abs": 2,
+   "mean_abs": 0.4974853092187441
+  },
+  "round_half_up": {
+   "exact": 0.5034206794054334,
+   "within_1": 0.9990940113758224,
+   "max_abs": 2,
+   "mean_abs": 0.4974853092187441
+  },
+  "floor": {
+   "exact": 0.8328316103557722,
+   "within_1": 0.9999852720342762,
+   "max_abs": 2,
+   "mean_abs": 0.16718311760995155
+  },
+  "ceil": {
+   "exact": 0.13260622873376535,
+   "within_1": 0.9286577340339374,
+   "max_abs": 3,
+   "mean_abs": 0.9387361830537402
+  }
+ },
+ "A2_best_rule": "floor",
+ "A2_note": "STRING publishes rounded integers; no rounding rule reproduces them exactly because the published value is computed in a different internal precision. The residual is +-1-2 units for every rule.",
+ "A3_threshold_band": {
+  "edges_within_5_units_of_700": 20166,
+  "residual_nonzero_in_band": 9398,
+  "published_ge700": 473860,
+  "recombined_all_ge700": 474720,
+  "disagree_on_700_status": 860,
+  "published_ge700_recombined_lt700": 0,
+  "published_lt700_recombined_ge700": 860
+ },
+ "A4_gained_edges": {
+  "n": 18,
+  "textmining_all_zero": true,
+  "textmining_values": [
+   0
+  ],
+  "published_scores": [
+   699
+  ],
+  "recombined_notext_scores": [
+   700
+  ],
+  "recombined_all_scores": [
+   700
+  ],
+  "interpretation": "every gained edge carries zero text-mining evidence, so the six-channel and seven-channel reconstructions are identical for it; the edge moves across the threshold only because the reconstruction sits 1 unit above the published value. These are reconstruction rounding artefacts at the boundary, not evidence gained by removing a channel."
+ },
+ "A5_monotonicity": {
+  "recombined_notext_gt_recombined_all": 0,
+  "max_excess": 0,
+  "note": "on identical reconstruction, dropping a non-negative channel can never raise the score; any excess would indicate a formula error"
+ }
+}

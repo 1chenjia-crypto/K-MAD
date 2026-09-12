@@ -1,169 +1,155 @@
 # K-MAD
 
-Knowledge-guided multi-agent framework for disease-context functional module discovery in PPI networks.
+A knowledge-guided multi-agent framework for functional module discovery in
+cancer protein–protein interaction networks.
 
-This repository is intended to serve as the public code companion for the K-MAD manuscript. It includes the multi-agent source code, bundled resources used by the current implementation, lightweight example inputs, and publication-oriented documentation.
+K-MAD couples disease-context literature evidence with a high-confidence PPI
+network: **K-Agent** derives semantic evidence, **node-priority selection**
+extracts a topology-supported core subnetwork, **DEWR-Agent** reweights the
+existing edges, **M-Agent** performs weighted Leiden community detection, and
+**E-Agent** characterizes, names and evaluates the resulting modules. **MACP** is
+an optional parameter-review interface and is not part of the chain.
 
-## Framework Overview
+The pipeline is a single forward pass. Nothing re-clusters on its own output.
 
-K-MAD is organized as a protocol-driven multi-agent workflow:
+## Quick start
 
-1. `TaskResolver` prepares the run directory, input metadata, and local resource bindings.
-2. `K-Agent` extracts disease-context semantic knowledge from literature and produces `W_semantic`, `intent_vec`, and `S_semantic_init`.
-3. `NodePriority-Agent` computes manuscript-style node-priority scores and selects a core topology-supported PPI subnetwork.
-4. `DEWR-Agent` reconstructs topology-semantic edge weights on the retained core PPI edges.
-5. `M-Agent` performs weighted Leiden module discovery.
-6. `E-Agent` evaluates modules by topology, enrichment, semantic alignment, and evidence support.
-7. `MACP-Agent` converts diagnostics into accept-or-adjust feedback decisions.
-
-The default code path follows the conservative main-analysis setting described in the manuscript:
-
-- DEWR does not add semantic-only edges.
-- M-Agent starts from Leiden resolution `1.5`.
-- MACP only escalates upstream adjustment when E-Agent criteria are not satisfied.
-
-## Repository Layout
-
-```text
-repository-root/
-  KMAD/
-    agents/
-    config/
-    protocol/
-    resources/
-    rules/
-    schemas/
-    state/
-    tools/
-    workflows/
-    run_kmad_multiagent.py
-  examples/
-  scripts/
-  requirements.txt
-  CITATION.cff
-  LICENSE
-  .gitignore
-  README.md
-```
-
-## Included vs Excluded
-
-Included in this public version:
-
-- multi-agent source code
-- protocol and message definitions
-- bundled concept dictionaries
-- bundled enrichment gene sets and manifests
-- bundled literature, STRING, BioBERT, and gene-alias resources used by the current release
-- GitHub-facing documentation
-- small example inputs
-- citation and license metadata
-- resource-setup scripts
-
-Excluded from this public version:
-
-- private run outputs under `runs/`
-- transient caches such as `__pycache__`, `.pyc`, and temporary logs
-
-Important GitHub upload note:
-
-- Three bundled resource files are larger than GitHub's regular 100 MiB per-file limit, so they are configured for Git LFS in `.gitattributes`:
-  - `KMAD/resources/literature_db/Tumor.pubmed.abstract.txt`
-  - `KMAD/resources/string_db/human_string_all.tsv`
-  - `KMAD/resources/models/biobert-model/pytorch_model.bin`
-- Before pushing, run `git lfs install` and make sure Git LFS is available in your environment.
-
-## Environment
-
-Recommended:
-
-- Python `3.9` to `3.11`
-- Windows, Linux, or WSL
-- CUDA is optional
-
-Install dependencies:
+No downloads needed for this — the smoke example ships its own toy gene-set
+libraries.
 
 ```bash
 pip install -r requirements.txt
+python tests/test_e_agent.py                    # 30 checks
+
+python -m kmad.e_agent.run \
+    --modules examples/smoke/modules.csv \
+    --edges   examples/smoke/edges.csv \
+    --resource-dir examples/smoke/resources \
+    --no-themes --out out/smoke
 ```
 
-Some environments may require separate installation for PyTorch and PyTorch Geometric. If `torch-geometric` installation is platform-specific on your machine, install `torch` first and then follow the official PyG wheel instructions.
+```
+  modules   : 4, genes 27, graph 27 nodes
+  qualifies : True  (4/4 modules, 5/5 criteria)
+  action    : ACCEPT
+  rules     : R6
+```
 
-## Resource Setup
+Then try `examples/smoke/modules_oversplit.csv`, a deliberately shattered version
+of the same network: it is rejected with `ADJUST_RESOLUTION_DOWN` and an advice
+table naming the parameter and the direction. Those two runs are the contract.
 
-The current repository already includes the resource files used by the present release.
+`docs/TUTORIAL.md` walks from here to your own data.
 
-See:
+## What E-Agent gives you
 
-- `KMAD/resources/README.md`
-- `scripts/prepare_resources.py`
-- `scripts/download_public_resources.py`
-- `docs/BIB_code_release_notes.md`
+Four outputs, per run:
 
-Included resource paths:
+1. **Module definitions and names** — membership, size, internal edges, weighted
+   density, conductance, plus an automatic name derived from the significant
+   terms (BioBERT-embedded, clustered, mean-centred cosine) with secondary
+   themes and an annotation-confidence label.
+2. **Module evaluation** — significant terms, best adjusted p, database breadth,
+   whether each module qualifies, and which of rules R1–R6 fired. The partition
+   verdict uses five *absolute* criteria, so it does not move when the partition
+   is rescaled.
+3. **Parameter advice** — for every triggered rule: the affected modules, what it
+   means, which parameter to inspect, and in which direction. Advisory only.
+4. **A report** — `E_AGENT_REPORT.md`, plus `partition_verdict.json` and a
+   `run_manifest.json` recording input checksums, backgrounds, every threshold
+   and the environment.
 
-- `KMAD/resources/literature_db/Tumor.pubmed.abstract.txt`
-- `KMAD/resources/string_db/human_string_all.tsv`
-- `KMAD/resources/models/biobert-model/`
-- `KMAD/resources/mygene_local/gene_alias_map.pkl`
+Enrichment uses three databases — GO Biological Process, KEGG and MSigDB
+Hallmark — with the complete gene union of each collection as that database's
+background, hypergeometric testing, and Benjamini–Hochberg correction within each
+module × database at FDR < 0.05. **Reactome is deliberately excluded** and
+reserved for the standardized pathway-recovery benchmark, so that internal
+characterization and external evaluation do not share an annotation source.
 
-## Run
+`docs/E_AGENT.md` is the full reference, including why there is no score-based
+acceptance test.
 
-Example:
+## Repository layout
+
+```
+kmad/              THE FRAMEWORK
+  agents/          K-Agent, node-priority, DEWR-Agent, M-Agent, E-Agent, MACP
+                   as run for the manuscript
+  e_agent/         the packaged E-Agent: config, enrichment, themes, topology,
+                   evaluate, report, run
+pipeline/          run_kmad.sh - the five-stage chain
+examples/smoke/    synthetic fixture (accept + reject) with toy libraries
+resources/         resource_manifest.tsv only - no third-party payloads
+scripts/           download_resources.py (fetch and verify)
+tests/             self-contained test suite
+docs/              INSTALL, RESOURCES, TUTORIAL, OUTPUT_SCHEMA, E_AGENT,
+                   TROUBLESHOOTING, REPRODUCTION
+
+supplementary/     MANUSCRIPT REPRODUCTION CODE - not part of the framework
+  main_analysis/   supplementary_tables/ (S1-S5) and figures/make_figures.py,
+                   which regenerates Figures 1-3 from committed data
+  benchmark/ ablation_sensitivity/ downstream/ textmining_sensitivity/ figures/
+  FIGURE_TABLE_MAP.tsv   every figure and table -> script -> source statistics
+  check_map.py     verifies every path in that map exists (run in CI)
+```
+
+`kmad/` is the tool. `supplementary/` is the code behind this paper's figures and
+tables, kept separate; nothing in `kmad/` imports from it. See
+`supplementary/README.md`.
+
+### Which E-Agent is which
+
+There are two, and they are not interchangeable:
+
+- **`kmad/agents/e_agent/e_agent_characterization/`** is the **canonical**
+  E-Agent — the code that produced the module characterization reported in the
+  manuscript. It asserts the frozen partition (`frozen_guard.py`) and reads the
+  original working-tree layout through `KMAD_PROJECT_ROOT`, so it needs the
+  frozen run directories and the BioBERT checkpoint and will not run from a clean
+  clone. This is the one to cite.
+- **`kmad/e_agent/`** is the **packaged** E-Agent used by the quick start, the
+  tutorial and the test suite. Same enrichment rules and the same three
+  databases, but it takes any partition plus an edge list and runs offline, which
+  is what makes the smoke example and CI possible.
+
+Both are committed. `kmad/agents/` keeps its historical `from tools.…` imports so
+the audited sources stay byte-identical to what produced the results; importing
+`kmad.agents` installs a finder that maps those names onto their current
+locations.
+
+## Third-party resources
+
+None are redistributed here; each carries its own terms.
+`resources/resource_manifest.tsv` records provenance, version, licence status and
+SHA-256 for every file, and
 
 ```bash
-python KMAD/run_kmad_multiagent.py \
-  --keywords HCC hepatocellular_carcinoma liver_cancer cirrhosis \
-  --gene-list examples/demo_candidate_genes.txt \
-  --mode run
+python scripts/download_resources.py --verify-only --dest resources
 ```
 
-Validation-only mode:
+reports any mismatch rather than using the file silently. See
+`docs/RESOURCES.md`.
 
-```bash
-python KMAD/run_kmad_multiagent.py \
-  --keywords HCC hepatocellular_carcinoma liver_cancer cirrhosis \
-  --gene-list examples/demo_candidate_genes.txt \
-  --mode dry-run
-```
+## Reproduction
 
-Typical outputs:
+`docs/REPRODUCTION.md` maps outputs to scripts and states plainly what this
+repository reproduces today and what remains a release task. In short: E-Agent
+reproduces from a clean clone, including the significant-term counts reported for
+the cell-cycle and checkpoint modules; the full figure and benchmark pipeline
+does not yet, because its data dependencies are large and licence-bound.
 
-- per-agent output folders
-- inter-agent JSON message logs
-- `kmad_framework_manifest.json`
-- `run_summary.json`
+## Requirements
 
-## Manuscript Mapping
-
-- Overview: `KMAD/workflows/kmad_orchestrator.py`
-- K-Agent: `KMAD/workflows/kagent_workflow.py`, `KMAD/agents/k_agent.py`
-- Node-priority: `KMAD/agents/node_priority_agent.py`
-- DEWR-Agent: `KMAD/agents/dewr_agent.py`
-- M-Agent: `KMAD/agents/m_agent.py`
-- E-Agent: `KMAD/agents/e_agent.py`
-- MACP: `KMAD/agents/macp_agent.py`
+Python ≥ 3.9 (tested on 3.11.5). `numpy`, `scipy`, `pandas` for the core;
+`python-igraph` 0.11.6 and `leidenalg` 0.10.2 for module detection — those exact
+versions produced the frozen partitions; `torch` and `transformers` only for
+automatic naming, which `--no-themes` skips. No GPU is required anywhere.
 
 ## Citation
 
-This repository now includes:
+See `CITATION.cff`.
 
-- `CITATION.cff`
-- `LICENSE`
+## Licence
 
-The manuscript metadata currently follows the draft title and author list from the local manuscript file:
-
-- Title: `K-MAD: A knowledge-guided multi-agent framework for functional module discovery in cancer protein-protein interaction networks`
-
-Update the placeholder GitHub URL and the final journal or preprint citation once the manuscript is publicly available.
-
-## Release Notes
-
-This folder is intended as a public-release workspace. Before pushing publicly, you may still want to:
-
-- confirm Git LFS is enabled for the large bundled resource files
-- remove any fresh `runs/` outputs produced after your final check
-- pin exact package versions after one clean environment test
-- replace the placeholder GitHub URL in `CITATION.cff`
-- replace the draft manuscript citation with the final journal or preprint citation
-- replace local absolute assumptions with fully portable path handling where needed
+MIT, see `LICENSE`. The licence covers this source code, not the third-party
+resources it consumes.

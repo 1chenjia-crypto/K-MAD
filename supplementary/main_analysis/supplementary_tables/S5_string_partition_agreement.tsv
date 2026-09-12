@@ -1,0 +1,7 @@
+scenario	comparator	comparator_role	full_network_genes	notext_network_genes	common_network_genes	full_only_network_genes	notext_only_network_genes	full_assigned	notext_assigned	assigned_in_both	assigned_in_both_pct_of_common	scope1_common_network_ARI	scope1_common_network_NMI	scope1_unassigned_handling	scope2_assigned_both_ARI	scope2_assigned_both_NMI
+HCC	full_recombined	PRIMARY	195	116	110	85	6	193	110	103	93.6	0.6271	0.779	singleton label per gene, not merged	0.6626	0.8075
+HCC	full_published	CONTROL	195	116	110	85	6	193	110	103	93.6	0.6271	0.779	singleton label per gene, not merged	0.6626	0.8075
+colorectal adenocarcinoma	full_recombined	PRIMARY	124	66	65	59	1	118	52	52	80.0	0.4344	0.7582	singleton label per gene, not merged	0.5026	0.7544
+colorectal adenocarcinoma	full_published	CONTROL	124	66	65	59	1	118	52	52	80.0	0.4344	0.7582	singleton label per gene, not merged	0.5026	0.7544
+melanoma	full_recombined	PRIMARY	491	323	319	172	4	479	285	283	88.7	0.4342	0.7254	singleton label per gene, not merged	0.4688	0.7187
+melanoma	full_published	CONTROL	491	323	319	172	4	479	285	283	88.7	0.429	0.7255	singleton label per gene, not merged	0.4669	0.7201

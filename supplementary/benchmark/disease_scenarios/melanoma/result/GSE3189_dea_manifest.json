@@ -1,0 +1,19 @@
+{
+  "dataset": "GSE3189",
+  "platform": "GPL96",
+  "contrast": "Melanoma - Nevus",
+  "selected_samples": [18, 45],
+  "excluded_groups": ["Normal", "other non-Nevus/Melanoma samples"],
+  "input": "${KMAD_PROJECT_ROOT}/multi-disease/melanoma/GSE3189_series_matrix.txt.gz",
+  "annotation": "${KMAD_PROJECT_ROOT}/multi-disease/melanoma/GPL96_annotation.tsv",
+  "preprocessing": {
+    "source": "GEO Series Matrix processed expression",
+    "additional_log2_applied": true,
+    "expression_range": [0.1, 158864.8],
+    "note": "No additional RMA/GC-RMA/quantile normalization"
+  },
+  "probe_to_gene": "first symbol before ///; trim; mean aggregation",
+  "method": "limma lmFit -> contrasts.fit -> eBayes -> topTable; BH",
+  "threshold": "adj.P.Val < 0.001 & abs(logFC) > 1",
+  "outputs": "${KMAD_PROJECT_ROOT}/multi-disease/melanoma/result"
+}

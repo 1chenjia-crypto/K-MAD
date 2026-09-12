@@ -1,0 +1,29 @@
+{
+  "protocol": "Standardized Benchmark Protocol v2",
+  "disease_references": [
+    "HCC",
+    "cirrhosis",
+    "colorectal_adenoma",
+    "colorectal_adenocarcinoma",
+    "Barrett_esophagus",
+    "esophageal_adenocarcinoma"
+  ],
+  "methods": [
+    "K-MAD",
+    "PPI-Leiden",
+    "Louvain",
+    "MCL",
+    "ClusterONE",
+    "MCODE"
+  ],
+  "reactome": "Reactome_2022",
+  "background": "scenario candidate PPI node universe",
+  "support_rule": "module AND pathway AND OT >= 2",
+  "fdr": 0.05,
+  "bootstrap_B": 2000,
+  "bootstrap_seed": 42,
+  "macp_action": "diagnostic only; no rerun or tuning",
+  "barrett_mcode_membership": "34 Cytoscape-exported module files; overlapping membership retained",
+  "reactome_eagent_status": "original E-Agent loaded Reactome; benchmark uses full frozen partition; held-out audit required",
+  "status": "completed"
+}

@@ -1,0 +1,35 @@
+# GSE3189 Candidate PPI Network
+
+This directory contains the initial high-confidence candidate PPI network for
+GSE3189 adenocarcinoma vs adenoma DEGs.
+
+## Inputs
+
+- DEG file: `${KMAD_PROJECT_ROOT}/multi-disease/melanoma/result/GSE3189_melanoma_vs_nevus_gene_level_sig.csv`
+- STRING background: `${KMAD_PROJECT_ROOT}/KMAP_multiagent/resources/string_db/human_string_all.tsv`
+- HCC reference candidate PPI: `${KMAD_PROJECT_ROOT}/GSE63898_cirrhosis_hcc/GSE63898_PPI_700.tsv`
+
+## Rules
+
+- STRING v12.0 human gene-symbol background.
+- DEG symbol standardization follows the HCC DEA convention: keep the first symbol before `///`; STRING edge genes then follow HCC DEWR normalization: `str(x).strip().upper()`.
+- Keep only DEG-DEG STRING edges with `combined_score >= 700`.
+- Remove self-loops.
+- Collapse duplicate undirected edges by sorted gene pair.
+- Preserve `combined_score`; add `weight = combined_score / 1000.0`.
+- Do not run K-MAD, DEWR, Leiden, MCODE, or benchmarks.
+
+## Key Statistics
+
+- DEG rows: 1706
+- Unique non-empty DEG symbols: 1701
+- STRING-mapped DEG genes: 1579
+- PPI-covered DEG genes: 1092
+- Isolated/unconnected DEG genes: 609
+- Retained score700 undirected edges: 3345
+- Connected components among PPI-covered genes: 31
+- Largest connected component: 1019 nodes / 3296 edges
+- Density among PPI-covered genes: 0.005615
+
+See `network_summary.tsv` and `GSE3189_vs_GSE63898_ppi_rule_consistency.tsv`
+for full audit details.

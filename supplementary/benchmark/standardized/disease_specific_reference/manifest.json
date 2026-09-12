@@ -1,0 +1,22 @@
+{
+  "experiment": "disease-specific (germline/clinical) OT reference, option B",
+  "changed_vs_pan": "OT reference only: dropped pan-cancer somatic sources (CGC/intogen/evaSomatic/cancerBiomarkers), kept germline/clinical",
+  "background": "full Reactome-annotated universe",
+  "support_rule": "full pathway contains >=2 disease-specific reference genes",
+  "reference_sizes_specific": {
+    "HCC": 142,
+    "Cirrhosis": 240,
+    "colorectal_adenoma": 106,
+    "colorectal_adenocarcinoma": 52,
+    "melanocytic_nevus": 49,
+    "melanoma": 419
+  },
+  "reference_sizes_pan": {
+    "HCC": 842,
+    "Cirrhosis": 240,
+    "colorectal_adenoma": 506,
+    "colorectal_adenocarcinoma": 800,
+    "melanocytic_nevus": 292,
+    "melanoma": 1124
+  }
+}

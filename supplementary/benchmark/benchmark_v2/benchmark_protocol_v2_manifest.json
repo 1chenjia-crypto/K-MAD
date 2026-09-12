@@ -1,0 +1,75 @@
+{
+  "protocol": "Standardized Benchmark Protocol v2",
+  "version": "2.0",
+  "status": "BLOCKED_IMPLEMENTATION_AUDIT",
+  "created_at": "2026-08-28",
+  "primary_reference": "Open Targets local associated-target TSV high-confidence reference",
+  "primary_pathway_resource": "Reactome_2022.gmt",
+  "background_rule": "Each scenario uses the high-confidence candidate-PPI node universe shared by all six methods in that scenario",
+  "disease_supported_rule": "n_disease_genes = |module intersection Reactome pathway intersection Open Targets high-confidence disease reference| >= 2",
+  "primary_unit": "significant module-Reactome pathway association",
+  "primary_metric": "supported significant module-pathway associations / all significant module-pathway associations",
+  "secondary_metrics": [
+    "unique significant pathways",
+    "unique supported pathways",
+    "unique-pathway supported fraction",
+    "fraction of modules with >=1 supported pathway",
+    "unique OT disease genes recovered",
+    "disease-gene coverage"
+  ],
+  "enrichment": {
+    "test": "hypergeometric over-representation",
+    "fdr": "BH-FDR",
+    "cutoff": "FDR < 0.05",
+    "minimum_module_size": 3,
+    "maximum_module_size": 100
+  },
+  "uncertainty": {
+    "wilson_ci": "95%",
+    "bootstrap": "module-level percentile 95% CI",
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 42
+  },
+  "scenarios": [
+    "cirrhosis",
+    "hepatocellular carcinoma",
+    "colorectal adenoma",
+    "colorectal adenocarcinoma"
+  ],
+  "methods": [
+    "K-MAD",
+    "PPI-Leiden",
+    "MCODE",
+    "Louvain",
+    "MCL",
+    "ClusterONE"
+  ],
+  "fixed_settings": {
+    "K-MAD_resolution": 1.5,
+    "Leiden_resolution": 1.5,
+    "minimum_module_size": 3,
+    "ppi_weight": "combined_score / 1000",
+    "string_threshold": 700
+  },
+  "implementation_audit": {
+    "hcc_candidate_ppi_nodes": 352,
+    "hcc_candidate_ppi_edges": 1070,
+    "crc_candidate_ppi_nodes": 457,
+    "crc_candidate_ppi_edges": 1532,
+    "reactome_2022_available": true,
+    "open_targets_four_input_tables_schema_compatible": true,
+    "mcode_reproducible_runner": false,
+    "mcode_version_and_parameters_frozen": false,
+    "louvain_explicit_seed_supported_by_current_runner": false
+  },
+  "blocking_reasons": [
+    "MCODE Cytoscape/plugin version and exact parameters are unresolved; no reproducible MCODE runner is available in the current environment.",
+    "Current igraph community_multilevel Louvain implementation does not expose an explicit seed."
+  ],
+  "legacy_policy": "Retain DisGeNET HCC benchmark v1 as legacy/sensitivity only; do not mix its summaries into v2 primary benchmark.",
+  "execution": {
+    "benchmark_started": false,
+    "upstream_kmad_modified": false,
+    "hcc_results_modified": false
+  }
+}

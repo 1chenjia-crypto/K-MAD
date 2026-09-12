@@ -1,0 +1,34 @@
+{
+  "run_id": "string_textmining_sensitivity",
+  "message_id": "fe489c54-944d-42e9-add0-3cd579f7e9fa",
+  "sender": "DEWR-Agent",
+  "receiver": "M-Agent",
+  "task_type": "dewr",
+  "status": "completed",
+  "inputs": {
+    "kagent_output_dir": "${KMAD_PROJECT_ROOT}/runs/GSE63898_HCC_vs_Cirrhosis/20260413_144755/KAgent_output",
+    "ppi_file": "${KMAD_PROJECT_ROOT}/bib-kmad/final-KMAD/string_textmining_sensitivity/runs/HCC/full_recombined/NodePriority_output/core_score700_edges.csv",
+    "output_dir": "${KMAD_PROJECT_ROOT}/bib-kmad/final-KMAD/string_textmining_sensitivity/runs/HCC/full_recombined/DEWR_output",
+    "gat_epochs": 10,
+    "gat_hidden": 128,
+    "gat_out": 64,
+    "gat_heads": 2,
+    "gat_dropout": 0.2,
+    "gat_neg_ratio": 2
+  },
+  "outputs": {
+    "output_dir": "${KMAD_PROJECT_ROOT}/bib-kmad/final-KMAD/string_textmining_sensitivity/runs/HCC/full_recombined/DEWR_output",
+    "num_genes": 195,
+    "num_nodes": 195,
+    "num_edges": 752,
+    "density": 0.03975680676711604,
+    "reconstructed_edge_file": "${KMAD_PROJECT_ROOT}/bib-kmad/final-KMAD/string_textmining_sensitivity/runs/HCC/full_recombined/DEWR_output/dewr_main_reconstructed_edges.csv",
+    "compat_reconstructed_edge_file": "${KMAD_PROJECT_ROOT}/bib-kmad/final-KMAD/string_textmining_sensitivity/runs/HCC/full_recombined/DEWR_output/dewr_reconstructed_edges.csv",
+    "threshold_summary_file": "${KMAD_PROJECT_ROOT}/bib-kmad/final-KMAD/string_textmining_sensitivity/runs/HCC/full_recombined/DEWR_output/threshold_summary_main.csv",
+    "dewr_frame_file": "${KMAD_PROJECT_ROOT}/bib-kmad/final-KMAD/string_textmining_sensitivity/runs/HCC/full_recombined/DEWR_output/DEWR_Frame.json",
+    "config_file": "${KMAD_PROJECT_ROOT}/bib-kmad/final-KMAD/string_textmining_sensitivity/runs/HCC/full_recombined/DEWR_output/dewr_main_config.json",
+    "w_final_mean": 0.6668469309806824,
+    "w_final_std": 0.2570611834526062
+  },
+  "timestamp": "2026-09-11 17:25:14"
+}

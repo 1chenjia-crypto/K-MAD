@@ -1,0 +1,123 @@
+{
+  "generated": "2026-09-03T18:53:04+08:00",
+  "task": "BIB-26-1116 Reviewer 2 Minor Comment 10 — degree-/strength-matched null for module topology enrichment",
+  "manuscript_modified": false,
+  "response_letter_modified": false,
+  "module_discovery_rerun": false,
+  "modules_redefined": false,
+  "modules_reselected": false,
+  "benchmark_driven_parameter_tuning": false,
+  "analysis_type": "topology-matched network characterization of the reconstructed DEWR graph",
+  "independent_external_validation": false,
+  "concern_2_consistency_statement": "This is a topology-matched network-characterization analysis on the reconstructed DEWR graph, not an independent external validation.",
+  "frozen_network": {
+    "path": "${KMAD_PROJECT_ROOT}/runs/PPI_verify/module/dewr_main_reconstructed_edges.csv",
+    "sha256": "af36888b7a0b8c662b8ccc23f1d44d3c8cc34c7fbf954be1f067d77e8e7203f7",
+    "n_nodes": 195,
+    "n_edges": 752,
+    "weight_column": "W_final",
+    "undirected": true,
+    "self_loops": "excluded (gene1 == gene2 rows dropped, as in the original script)",
+    "duplicate_pairs": "collapsed to one undirected edge keeping the maximum weight (original rule)"
+  },
+  "frozen_module_membership": {
+    "path": "${KMAD_PROJECT_ROOT}/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A6/source_partitions/A6_full_kmad/all_modules.csv",
+    "sha256": "1f680ca72832c8169d0bccc425a9eeab08fd4a8522989dc428f08026d2238dd1",
+    "method": "A6_full_kmad",
+    "leiden_resolution": 1.5,
+    "partition_seed": 42,
+    "n_modules": 12,
+    "n_assigned_genes": 191,
+    "genes_absent_from_network": 0,
+    "modules_analysed": "all 12 retained modules (not only the 5 representative modules)"
+  },
+  "original_metric_audit": {
+    "original_script": "${KMAD_PROJECT_ROOT}/runs/PPI_verify/code/ppi_module_structure_analysis.py",
+    "original_script_sha256": "9d2f34a5e33eac204067ac1ed8064326b3bb420686b27546432ff134aa99823e",
+    "historical_results": "${KMAD_PROJECT_ROOT}/runs/PPI_verify/module/ppi_module_structure_results/permutation_results.csv",
+    "historical_results_sha256": "5e593995fbacddb066f0ce56084f5c4d619ae307bbb601ab4d77abf7eeff4491",
+    "primary_metric_in_manuscript": "WeightedDensity",
+    "pair_density_formula": "D_pair(M) = 2 * E_M / (|M| * (|M| - 1))",
+    "weighted_density_formula": "D_w(M) = 2 * sum(internal edge weights) / (|M| * (|M| - 1)) = sum of internal edge weights / number of possible undirected pairs",
+    "original_null": "size-matched only; random.sample(sorted(G.nodes()), |M|) without replacement",
+    "original_background": "all nodes of the reconstructed DEWR network (195 nodes)",
+    "original_n_permutations": 1000,
+    "original_seed": 42,
+    "original_empirical_p": "(1 + #(null >= observed)) / (1 + B), one-sided",
+    "original_modules_covered": 5,
+    "reproduction": {
+      "internal_edge_counts_exact": true,
+      "max_abs_diff_weighted_density": 5.551115123125783e-17,
+      "max_abs_diff_pair_density": 1.3877787807814457e-17,
+      "reproduced": true
+    }
+  },
+  "degree_definition": "degree_i = number of distinct undirected neighbours in the frozen DEWR graph (self-loops excluded)",
+  "strength_definition": "strength_i = sum_j w_ij over incident edges, w = W_final",
+  "matching_algorithm": {
+    "type": "size-preserving, stratified quantile-bin composition matching",
+    "eligible_universe": "all 195 nodes of the frozen DEWR network (identical to the original background)",
+    "binning": "10 quantile strata of the matching statistic over the eligible universe; tied quantile edges are collapsed, so the effective number of strata can be smaller on a heavily tied statistic",
+    "n_strata_effective_degree": 8,
+    "n_strata_effective_strength": 10,
+    "per_permutation_rule": "for each stratum, draw without replacement exactly the number of nodes the observed module contributes to that stratum; the union reproduces the module size and its stratum composition exactly",
+    "sampling": "without replacement within each random set",
+    "fallback_rule": "if a stratum cannot supply the required count, it is merged with the nearest adjacent stratum by bin index and the event is logged in this manifest; never applied silently",
+    "fallback_events_degree": [],
+    "fallback_events_strength": [],
+    "n_bins_chosen_a_priori": true,
+    "n_bins_selection_note": "10 quantile strata fixed before any null density was computed; feasibility for all 12 modules was checked on the degree/strength distributions only, never on density or P values"
+  },
+  "permutations": 10000,
+  "random_seed": 42,
+  "rng": "numpy.random.RandomState(42) (legacy Mersenne-Twister, required by the pinned numpy 1.16.6), one stream per null model, modules consumed in ascending module-id order; fully deterministic",
+  "empirical_p_formula": "P = (1 + #(null_density >= observed_density)) / (B + 1), one-sided, B = 10000",
+  "p_floor": 9.999000099990002e-05,
+  "bh_testing_family": {
+    "definition": "all 12 frozen modules",
+    "families": [
+      "degree_matched (12 modules)",
+      "strength_matched (12 modules)",
+      "size_matched_only reproduction (12 modules)"
+    ],
+    "note": "degree-matched and strength-matched are corrected as independent 12-test families"
+  },
+  "primary_vs_sensitivity": {
+    "primary": "degree-matched null, WeightedDensity (the manuscript's primary density metric)",
+    "complementary_sensitivity": "strength-matched null, WeightedDensity",
+    "supplementary_metric": "unweighted pair density under both nulls",
+    "reference": "size-matched-only null reproduced at B=10000 for like-for-like comparison",
+    "selection_rule": "primary fixed a priori; NOT chosen on the basis of which null gave better results"
+  },
+  "matching_quality": {
+    "criterion": "|observed module mean - mean of random-set means| / observed module mean <= 0.10",
+    "degree_modules_failing": [],
+    "strength_modules_failing": [
+      "seed42_r1_5_module_10"
+    ],
+    "max_abs_rel_diff_degree": 0.06808750000000008,
+    "max_abs_rel_diff_strength": 0.127893011989304
+  },
+  "outputs": [
+    "_run_minor10_matched_null.py",
+    "degree_matched_density_null_all_modules.tsv",
+    "degree_matching_diagnostics.tsv",
+    "density_null_manifest.json",
+    "density_null_summary.md",
+    "null_distributions",
+    "null_model_comparison_all_modules.tsv",
+    "original_density_metric_audit.md",
+    "original_density_reproduction_check.tsv",
+    "size_matched_null_reproduction_all_modules.tsv",
+    "strength_matched_density_null_all_modules.tsv",
+    "strength_matching_diagnostics.tsv"
+  ],
+  "null_distributions": "null_distributions/<null_model>_<module>.npz (float32 weighted_density, pair_density)",
+  "software": {
+    "python": "3.6.8",
+    "numpy": "1.16.6",
+    "pandas": "0.24.1",
+    "networkx": "2.2",
+    "platform": "Linux-3.10.0-1160.el7.x86_64-x86_64-with-centos-7.9.2009-Core"
+  }
+}

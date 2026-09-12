@@ -1,0 +1,256 @@
+{
+  "generated": "2026-09-03T19:36:49+08:00",
+  "audit_type": "read-only reproducibility / documentation recovery",
+  "analysis_rerun": false,
+  "manuscript_modified": false,
+  "response_letter_modified": false,
+  "database_version_changed": false,
+  "resources_redownloaded": false,
+  "current_database_versions_substituted_for_frozen": false,
+  "evidence_grades": {
+    "A": "recovered directly from a frozen file, frozen code constant, or frozen manifest",
+    "B": "recomputed read-only from frozen files during this audit",
+    "C": "inferred from filesystem metadata (mtime/ctime); indicative only, NOT a formal access date",
+    "NR": "not recoverable from frozen records"
+  },
+  "task": "BIB-26-1116 Reviewer 2 Minor Comment 3 - STRING resource audit",
+  "release": {
+    "value": "STRING v12.0",
+    "grade": "A",
+    "evidence": [
+      "STRING_local/9606.protein.links.detailed.v12.0.txt",
+      "STRING_local/9606.protein.info.v12.0.txt",
+      "referenced by absolute path in STRING_local/build_local_string.py and string_all.py"
+    ]
+  },
+  "access_date": {
+    "value": "not recoverable from frozen records",
+    "grade": "NR",
+    "no_download_script_or_log_found": true,
+    "filesystem_metadata_only": {
+      "9606.protein.info.v12.0.txt_mtime": "2023-05-31 19:47:48",
+      "9606.protein.links.detailed.v12.0.txt_mtime": "2023-08-28 21:39:23",
+      "interpretation": "almost certainly upstream STRING server file dates preserved through gunzip (builders read .txt.gz; only .txt remain). Evidence about STRING file generation, NOT about download.",
+      "grade": "C"
+    },
+    "defensible_dated_statement": {
+      "local_derivative_build_date": "2026-03-03",
+      "evidence": [
+        "STRING_local/human_string_high_confidence.tsv mtime 2026-03-03 14:59:58",
+        "STRING_local/human_string_all.tsv mtime 2026-03-03 15:06:14",
+        "STRING_local/build_local_string.py mtime 2026-03-03 14:59:15"
+      ],
+      "grade": "C"
+    }
+  },
+  "species": {
+    "organism": "Homo sapiens",
+    "taxonomy_id": 9606,
+    "grade": "A",
+    "evidence": "9606.* filename prefix; no other species file present or referenced"
+  },
+  "interaction_type": {
+    "value": "full STRING functional association network (links.detailed)",
+    "physical_only_subset_used": false,
+    "grade": "A",
+    "evidence": "no 9606.protein.physical.links* file exists in the workspace and none is referenced by any script",
+    "limitation": "links.full was never downloaded, so direct vs transferred/interolog evidence cannot be distinguished; 'experimental' means STRING detailed experimental evidence, not direct experimental evidence"
+  },
+  "combined_score": {
+    "scale": "integer 0-1000 (STRING native)",
+    "observed_range_in_candidate_subnetwork": [
+      150,
+      999
+    ],
+    "threshold": 700,
+    "inclusive": true,
+    "grade": "A",
+    "exact_filters": [
+      "PPI/extract_ppi_threshold.py: SCORE_THRESHOLD = 700; keep iff g1 in genes and g2 in genes and float(score) >= 700",
+      "KMAP_multiagent/agents/node_priority_agent.py: weight = combined_score/1000.0; score_threshold = 0.70; ppi_df = ppi_df[ppi_df['weight'] >= score_threshold]",
+      "STRING_local/build_local_string.py: chunk[chunk['combined_score'] >= 700] when writing human_string_high_confidence.tsv"
+    ],
+    "where_applied_in_frozen_pipeline": "downstream, inside the node-priority stage; the pipeline consumed the unfiltered human_string_all.tsv"
+  },
+  "evidence_channels": {
+    "retained": [
+      "neighborhood",
+      "fusion",
+      "cooccurence",
+      "coexpression",
+      "experimental",
+      "database",
+      "textmining"
+    ],
+    "excluded": [],
+    "channel_level_filter_applied": false,
+    "grade": "A",
+    "file_header": "protein1 protein2 neighborhood fusion cooccurence coexpression experimental database textmining combined_score",
+    "textmining_included": true,
+    "composition_of_frozen_752_edges": {
+      "textmining": 751,
+      "coexpression": 706,
+      "database": 363,
+      "experimental": 345,
+      "cooccurence": 72,
+      "neighborhood": 29,
+      "fusion": 6,
+      "experimental_or_database": 528,
+      "textmining_only": 9
+    },
+    "composition_source": "bib-kmad/benchmark-dataset/string_channel_audit/core752_channel_composition.tsv"
+  },
+  "identifier_mapping": {
+    "input_identifier_type": "HGNC-style gene symbols",
+    "string_identifier_type": "STRING protein IDs 9606.ENSP*",
+    "mapping_file": "STRING_local/9606.protein.info.v12.0.txt (#string_protein_id -> preferred_name)",
+    "alias_file_used": false,
+    "alias_file_present": false,
+    "mapping_cardinality": "19699 proteins -> 19699 unique preferred_name (strictly 1:1)",
+    "unmapped_string_ids": "dropped silently via pandas dropna",
+    "duplicate_handling_build_time": "both orientations of each pair retained, as STRING distributes them; no dedup",
+    "duplicate_handling_downstream": "undirected canonicalisation (u=min, v=max) + drop_duplicates(keep='first') after sorting by descending weight (max weight kept); self-loops gene1==gene2 dropped first",
+    "matching_mode": "exact, case-sensitive",
+    "candidate_genes": 605,
+    "mapped": 543,
+    "unmapped": 62,
+    "additional_recovered_case_insensitively": 0,
+    "unmapped_examples": [
+      "GPR128",
+      "FAM150B",
+      "MT1JP",
+      "TMEM27",
+      "C8orf4",
+      "C14orf68",
+      "IGJ",
+      "SPG20",
+      "RDBP",
+      "BRP44L"
+    ],
+    "limitation": "no alias resolution; the 62 losses are legacy symbol drift (IGJ->JCHAIN, SPG20->SPART, BRP44L->MPC1), ~10% of the candidate universe",
+    "grade": "A for rules, B for counts"
+  },
+  "network_stage_counts": {
+    "S0_candidate_genes": {
+      "nodes": 605
+    },
+    "S2_mapped_to_string_symbol_space": {
+      "nodes": 543
+    },
+    "S3_within_candidate_no_filter": {
+      "nodes": 543,
+      "stored_rows": 39114,
+      "undirected_edges": 19557,
+      "self_loops": 0
+    },
+    "S4_combined_score_ge_700": {
+      "nodes": 352,
+      "stored_rows": 2140,
+      "undirected_edges": 1070,
+      "self_loops": 0
+    },
+    "S5_node_priority_core": {
+      "nodes": 213,
+      "undirected_edges": 864,
+      "self_loops": 0,
+      "high_confidence_seeds": 43,
+      "secondary_seed_pool": 45,
+      "final_seed_nodes": 88,
+      "params": {
+        "min_neighbor_support": 2,
+        "min_edge_weight": 0.7,
+        "min_neighbor_priority": 0.4,
+        "min_neighbor_topology": 0.3,
+        "final_knowledge_weight": 0.6,
+        "final_topology_weight": 0.4
+      }
+    },
+    "S6_dewr_final_manuscript_network": {
+      "nodes": 195,
+      "undirected_edges": 752,
+      "self_loops": 0,
+      "params": {
+        "TOPK": 15,
+        "THRESHOLD": 0.6,
+        "TOM_WEIGHT": 0.35,
+        "EDGE_BETWEENNESS_WEIGHT": 0.4,
+        "ETA_PRIOR_SEMANTIC": 0.6,
+        "ETA_GAT_SEMANTIC": 0.4,
+        "LOW_EVIDENCE_PENALTY": 0.05
+      },
+      "md5": "ae113f4e6cc1570154de09ad1af0799e",
+      "identical_to": "runs/PPI_verify/module/dewr_main_reconstructed_edges.csv"
+    },
+    "directed_to_undirected_conversion": "STRING stores each interaction twice; S3/S4 stored rows are exactly 2x the undirected edge count (verified read-only). S5/S6 files are already undirected.",
+    "NOT_the_manuscript_network": {
+      "path": "runs/GSE63898_HCC_vs_Cirrhosis/20260413_144755/DEWR_output/",
+      "dewr_num_genes": 368,
+      "dewr_num_edges": 12382,
+      "magent_nodes": 367,
+      "magent_modules": 24,
+      "note": "separate full-agent pipeline run; supplies K-Agent semantic matrices; must not be confused with 195/752"
+    }
+  },
+  "file_metadata": {
+    "STRING_local/9606.protein.links.detailed.v12.0.txt": {
+      "size_bytes": 868510907,
+      "mtime": "2023-08-28 21:39:23",
+      "md5": "f88de149fc6d7c11c7b9319668c3f62a"
+    },
+    "STRING_local/9606.protein.info.v12.0.txt": {
+      "size_bytes": 6257901,
+      "mtime": "2023-05-31 19:47:48",
+      "md5": "8be60606c43cfca37de883131425ca9e"
+    },
+    "STRING_local/build_local_string.py": {
+      "size_bytes": 2392,
+      "mtime": "2026-03-03 14:59:15",
+      "md5": "22edc69c8471a2885df573fe3190c383"
+    },
+    "STRING_local/string_all.py": {
+      "size_bytes": 1951,
+      "mtime": "2026-03-03 15:05:11",
+      "md5": "ee13392249745bcc5cdb8745ea431e5b"
+    },
+    "STRING_local/human_string_all.tsv": {
+      "size_bytes": 225467363,
+      "mtime": "2026-03-03 15:06:14",
+      "md5": "fa51a0902a3bb26330b6bac974b2ce65"
+    },
+    "STRING_local/human_string_high_confidence.tsv": {
+      "size_bytes": 7666118,
+      "mtime": "2026-03-03 14:59:58",
+      "md5": "803ebf3ec4a84843d79440629ba0d464"
+    },
+    "KMAP/resources/string_db/human_string_all.tsv": {
+      "size_bytes": 225467363,
+      "mtime": "2026-04-13 12:56:26",
+      "md5": "fa51a0902a3bb26330b6bac974b2ce65"
+    },
+    "gene_list/GSE63898.txt": {
+      "size_bytes": 3726,
+      "mtime": "2026-04-13 09:58:49",
+      "md5": "e50b401fad323c7c96c467062e747fe6"
+    },
+    "GSE63898_cirrhosis_hcc/GSE63898_PPI.tsv": {
+      "size_bytes": 614261,
+      "mtime": "2026-03-17 13:28:00",
+      "md5": "fa00f0b8ce854d8e3d420968b8fac61a"
+    },
+    "GSE63898_cirrhosis_hcc/GSE63898_PPI_700.tsv": {
+      "size_bytes": 33593,
+      "mtime": "2026-03-17 16:04:15",
+      "md5": "b8c26a5d6a7768f4315c38edd6524ed5"
+    },
+    "runs/GSE63898/node_subnetwork_from_score700_result_main/core_score700_edges.csv": {
+      "size_bytes": 18834,
+      "mtime": "2026-04-19 17:46:52",
+      "md5": "dfb3ff4b9bb285a41e3f1e3745948332"
+    },
+    "runs/GSE63898/DEWR_result_main/dewr_main_reconstructed_edges.csv": {
+      "size_bytes": 114222,
+      "mtime": "2026-04-19 17:57:11",
+      "md5": "ae113f4e6cc1570154de09ad1af0799e"
+    }
+  }
+}

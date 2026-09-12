@@ -1,0 +1,47 @@
+{
+  "analysis": "GSE25097_external_validation_v1",
+  "bootstrap": 1000,
+  "discovery_expression": "${KMAD_PROJECT_ROOT}/LIHC/data/geo/process/GSE63898_processed/GSE63898_gene_expression_with_symbols.csv",
+  "discovery_sample_info": "${KMAD_PROJECT_ROOT}/LIHC/data/geo/process/GSE63898_processed/GSE63898_sample_info.csv",
+  "input_sha256": {
+    "discovery_expression": "242c267dfae511eb5b11f20fe965f780daa57fc9b7cb542978c3cb875be38f17",
+    "discovery_sample_info": "8f5b479790929de9943fd7f794eaba62e1f63b9144b9dd52bfcf757d7edd40fa",
+    "module_file": "121cebd12c95951b38e8c509123ed883c4784462b7a957c371b4ec2ebe9c7f5d",
+    "validation_expression": "bb27fa46f3463d3e580c1380b52399d039ae09fffcbecee36ce3c49f733d8bf2",
+    "validation_sample_info": "c96cb154248382d2e1faad061e1d8840f1681912b12f0699cf3afe564af6d127"
+  },
+  "module_count_by_method": {
+    "ClusterONE": 60,
+    "K-MAD": 12,
+    "Leiden": 18,
+    "Louvain": 16,
+    "MCL": 45,
+    "MCODE": 7
+  },
+  "module_file": "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/hcc_benchmark_v1/benchmark_all_modules.csv",
+  "output_dir": "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/gse25097_external_v1",
+  "package_versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.11.5",
+    "scipy": "1.11.4"
+  },
+  "primary_validation_contrast": "GSE25097_tumor_vs_cirrhosis",
+  "replication_rule": "direction concordant with GSE63898 and GSE25097 tumor-vs-cirrhosis BH-FDR < 0.05",
+  "sample_count_by_dataset_group": {
+    "GSE25097": {
+      "cirrhosis": 40,
+      "healthy": 6,
+      "non_tumor": 243,
+      "tumor": 268
+    },
+    "GSE63898": {
+      "HCC": 228,
+      "cirrhosis": 168
+    }
+  },
+  "secondary_validation_contrast": "GSE25097_tumor_vs_all_non_tumor",
+  "seed": 20260821,
+  "validation_expression": "${KMAD_PROJECT_ROOT}/runs/GSE25097/GSE25097_gene_expression_with_symbols.csv",
+  "validation_sample_info": "${KMAD_PROJECT_ROOT}/runs/GSE25097/GSE25097_sample_info.csv"
+}

@@ -1,0 +1,28 @@
+{
+  "created_at": "2026-08-29T12:57:31",
+  "deg_file": "${KMAD_PROJECT_ROOT}/multi-disease/melanoma/result/GSE3189_melanoma_vs_nevus_gene_level_sig.csv",
+  "edge_cleanup": {
+    "self_loops": "removed",
+    "undirected_duplicates": "collapsed using sorted gene pair; max combined_score retained if scores differ",
+    "weight": "combined_score / 1000.0"
+  },
+  "gene_normalization": "DEG symbols: first token before ///, then str(x).strip().upper(); STRING edge genes: str(x).strip().upper(); matches GSE63898 DEA plus DEWR normalization",
+  "hcc_reference_dewr_code": "${KMAD_PROJECT_ROOT}/DWER/dewr_v1.py",
+  "hcc_reference_extract_code": "${KMAD_PROJECT_ROOT}/PPI/extract_ppi_threshold.py",
+  "hcc_reference_freeze_file": "${KMAD_PROJECT_ROOT}/revision_reference_freeze/FULL_KMAD_REFERENCE_FREEZE.md",
+  "hcc_reference_ppi_file": "${KMAD_PROJECT_ROOT}/GSE63898_cirrhosis_hcc/GSE63898_PPI_700.tsv",
+  "outputs": {
+    "edges": "${KMAD_PROJECT_ROOT}/multi-disease/melanoma/ppi/GSE3189_candidate_ppi_edges_score700.tsv",
+    "network_summary": "${KMAD_PROJECT_ROOT}/multi-disease/melanoma/ppi/network_summary.tsv",
+    "nodes": "${KMAD_PROJECT_ROOT}/multi-disease/melanoma/ppi/GSE3189_candidate_ppi_nodes.tsv"
+  },
+  "score_threshold": 700,
+  "software": {
+    "platform": "Linux-3.10.0-1160.el7.x86_64-x86_64-with-glibc2.17",
+    "python": "3.11.5 (main, Sep 11 2023, 13:54:46) [GCC 11.2.0]"
+  },
+  "string_file": "${KMAD_PROJECT_ROOT}/KMAP_multiagent/resources/string_db/human_string_all.tsv",
+  "string_file_sha256": "03dc0939e7dbac1a6c03ca456cb3745f6d472dac6c6a3a8416370c4e46f1f013",
+  "string_release": "STRING v12.0, human/9606, gene symbols from preferred_name via local project resource",
+  "task": "GSE3189 adenocarcinoma vs adenoma candidate high-confidence PPI network"
+}

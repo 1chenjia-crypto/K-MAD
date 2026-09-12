@@ -1,0 +1,25 @@
+{
+  "method": "clusterone",
+  "algorithm": "ClusterONE",
+  "implementation": "official cluster_one-1.0.jar",
+  "jar_path": "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/tools/cluster_one-1.0.jar",
+  "jar_sha256": "3344c954df388f5cfe9795e0db375ae7189334a1eacb5bd3121507b33765a16b",
+  "input_file_sha256": "7d88fea06452f544e40cfc57c74cb085f6047905feba6c216d1f182a7ef723a9",
+  "weights": "combined_score / 1000",
+  "command": [
+    "java",
+    "-jar",
+    "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/tools/cluster_one-1.0.jar",
+    "-f",
+    "edge_list",
+    "-F",
+    "csv",
+    "-s",
+    "3",
+    "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark-v2/scenarios/barrett_esophagus_eac/clusterone/clusterone_input_edge_list.txt"
+  ],
+  "min_module_size": 3,
+  "min_density": "ClusterONE_default_auto",
+  "max_overlap": "ClusterONE_default",
+  "penalty": "ClusterONE_default"
+}

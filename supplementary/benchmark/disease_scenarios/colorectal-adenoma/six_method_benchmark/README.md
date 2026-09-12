@@ -1,0 +1,1 @@
+Benchmark paused after rule audit. HCC formal v1 uses DisGeNET and a 352-gene PPI background; the Open Targets variant uses Reactome plus an OT reference and a 605-gene background. MCODE exact parameters and Louvain seed are unresolved. No CRC six-method benchmark was run.

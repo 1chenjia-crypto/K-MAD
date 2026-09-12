@@ -1,0 +1,212 @@
+{
+  "candidate_ppi_score700_audit": {
+    "edge_file": "${KMAD_PROJECT_ROOT}/multi-disease/OSCC/ppi_fdr005/GSE30784_candidate_ppi_edges_score700.tsv",
+    "largest_component_edges": 959,
+    "largest_component_nodes": 264,
+    "network_summary_file": "${KMAD_PROJECT_ROOT}/multi-disease/OSCC/ppi_fdr005/network_summary.tsv",
+    "ppi_covered_genes": 311,
+    "string_mapped_genes": 551,
+    "unique_deg_symbols": 595,
+    "unique_undirected_edges": 1009
+  },
+  "caveats": [
+    "dry_run_summary reports dewr_agent_mode=placeholder due orchestrator summary label logic, but DEWR-Agent ran real and produced DEWR_Frame.json plus reconstructed edge files.",
+    "K-Agent internal n_abstracts=8868 while candidate_abstracts.txt has 8864 lines; this is carried from K-Agent internal parsing and recorded without overriding."
+  ],
+  "created_at": "2026-08-31T15:15:44",
+  "dea_input": {
+    "deg_rows": 595,
+    "file": "${KMAD_PROJECT_ROOT}/multi-disease/OSCC/GSE30784_OSCC_vs_Dysplasia_DEA/GSE30784_OSCC_vs_Dysplasia_DEG_FDR0.05_logFC1.csv",
+    "note": "This is not the adj.P.Val < 0.001 strict DEG set; report honestly as FDR0.05 version.",
+    "source": "processed gcRMA expression; probe-to-gene mean aggregation; limma/eBayes/BH from prior DEA output",
+    "threshold_used": "FDR < 0.05 and abs(logFC) > 1",
+    "unique_gene_symbols": 595
+  },
+  "dewr": {
+    "compat_weighted_edge_file": "dewr_reconstructed_edges.csv",
+    "num_edges": 539,
+    "num_nodes": 138,
+    "receiver": "M-Agent",
+    "recommended_resolution_range": [
+      0.6,
+      1.5
+    ],
+    "sender": "DEWR-Agent",
+    "threshold_summary_file": "threshold_summary_main.csv",
+    "version": "main_result_v1",
+    "weighted_edge_file": "dewr_main_reconstructed_edges.csv"
+  },
+  "dry_run_summary": {
+    "created_at": "2026-08-31 15:13:17",
+    "dewr_agent_mode": "placeholder",
+    "e_agent_accept": true,
+    "e_agent_best_resolution": 1.5,
+    "e_agent_mode": "real",
+    "final_decision": "ACCEPT",
+    "m_agent_mode": "real",
+    "message_log": "${KMAD_PROJECT_ROOT}/runs/oral_epithelial_dysplasia_oral_squamous_cell_carcinoma_oral_epithelial_dysplasia_to_oral_squamous_cell_carcinoma_progres_20260831_134114/run_state_messages.jsonl",
+    "run_dir": "${KMAD_PROJECT_ROOT}/runs/oral_epithelial_dysplasia_oral_squamous_cell_carcinoma_oral_epithelial_dysplasia_to_oral_squamous_cell_carcinoma_progres_20260831_134114",
+    "run_id": "f4144827-edb9-4876-987f-3e007f11fb2c",
+    "status": "dry_run_completed",
+    "task_name": "oral_epithelial_dysplasia_oral_squamous_cell_carcinoma_oral_epithelial_dysplasia_to_oral_squamous_cell_carcinoma_progres_20260831_134114"
+  },
+  "eagent": {
+    "accept": true,
+    "action": "ACCEPT",
+    "best_resolution": 1.5,
+    "confidence_accept_threshold": 0.45,
+    "feedback_target": null,
+    "min_accepted_modules": 3,
+    "num_high_confidence_modules": 3,
+    "num_modules_evaluated": 11,
+    "reason": "Found 3 high-confidence modules.",
+    "score_weights": {
+      "enrichment": 0.3,
+      "evidence": 0.2,
+      "semantic": 0.25,
+      "topology": 0.25
+    }
+  },
+  "frozen_inputs": {
+    "kagent_max_docs": 50000,
+    "keywords": [
+      "oral epithelial dysplasia",
+      "oral squamous cell carcinoma",
+      "oral epithelial dysplasia to oral squamous cell carcinoma progression"
+    ],
+    "leiden_resolution_list": [
+      1.5
+    ],
+    "leiden_seed": 42,
+    "macp_feedback_used_for_reparameterization": false,
+    "primary_reporting_resolution": 1.5,
+    "string_release": "STRING v12.0, human/9606, gene symbols from preferred_name via local project resource",
+    "string_threshold_primary_ppi": "combined_score >= 700"
+  },
+  "kagent": {
+    "kg_edges": 2972,
+    "kg_nodes": 5356,
+    "knowledge_frame_file": "${KMAD_PROJECT_ROOT}/runs/oral_epithelial_dysplasia_oral_squamous_cell_carcinoma_oral_epithelial_dysplasia_to_oral_squamous_cell_carcinoma_progres_20260831_134114/KAgent_output/Knowledge_Frame.json",
+    "n_candidate_abstracts_internal": 8868,
+    "n_embeddings": 212,
+    "n_raw_genes": 10577,
+    "n_valid_genes": 212,
+    "workflow_summary_file": "${KMAD_PROJECT_ROOT}/runs/oral_epithelial_dysplasia_oral_squamous_cell_carcinoma_oral_epithelial_dysplasia_to_oral_squamous_cell_carcinoma_progres_20260831_134114/KAgent_output/workflow_summary.json"
+  },
+  "leiden_r1_5_full_partition": {
+    "assigned_genes": 124,
+    "effective_modules_min_size_3": 11,
+    "module_sizes": [
+      20,
+      19,
+      17,
+      17,
+      16,
+      11,
+      8,
+      5,
+      5,
+      3,
+      3
+    ],
+    "module_summary_file": "${KMAD_PROJECT_ROOT}/runs/oral_epithelial_dysplasia_oral_squamous_cell_carcinoma_oral_epithelial_dysplasia_to_oral_squamous_cell_carcinoma_progres_20260831_134114/MAgent_output/multi_resolution_module_summary.csv",
+    "partition_dir": "${KMAD_PROJECT_ROOT}/runs/oral_epithelial_dysplasia_oral_squamous_cell_carcinoma_oral_epithelial_dysplasia_to_oral_squamous_cell_carcinoma_progres_20260831_134114/MAgent_output/resolution_1_5",
+    "total_modules": 11
+  },
+  "literature_audit": {
+    "actual_abstracts_entering_semantic_modeling": 8868,
+    "audit_file": "${KMAD_PROJECT_ROOT}/multi-disease/OSCC/literature_audit_fdr005/literature_audit_summary.json",
+    "candidate_abstract_file_lines": 8864,
+    "cap": {
+      "cap_applied": false,
+      "configured_literature_max_docs": 50000,
+      "temporary_500_cap_used": false
+    },
+    "kagent_ner_total_abstracts_internal": 8868,
+    "kagent_workflow_kept_docs": 8864,
+    "ner_checkpoint": {
+      "is_complete": true,
+      "last_idx": 8867,
+      "processed_count": 8868,
+      "total_abstracts": 8868
+    },
+    "per_keyword_hits": {
+      "oral epithelial dysplasia": 333,
+      "oral epithelial dysplasia to oral squamous cell carcinoma progression": 0,
+      "oral squamous cell carcinoma": 8708
+    },
+    "union_unique_candidate_abstracts_no_cap": 8864
+  },
+  "macp": {
+    "accept": true,
+    "agent": "MACP-Agent",
+    "best_resolution": 1.5,
+    "current_iteration": 1,
+    "decision": "ACCEPT",
+    "eagent_summary": {
+      "action": "ACCEPT",
+      "confidence_accept_threshold": 0.45,
+      "min_accepted_modules": 3,
+      "num_high_confidence_modules": 3,
+      "num_modules_evaluated": 11,
+      "reason": "Found 3 high-confidence modules.",
+      "score_weights": {
+        "enrichment": 0.3,
+        "evidence": 0.2,
+        "semantic": 0.25,
+        "topology": 0.25
+      }
+    },
+    "feedback_message": "Current candidate modules are accepted. Best resolution = 1.5. Reason: Found 3 high-confidence modules.",
+    "feedback_target": null,
+    "next_action": "export_final_modules",
+    "source_files": {
+      "diagnostics_file": "${KMAD_PROJECT_ROOT}/runs/oral_epithelial_dysplasia_oral_squamous_cell_carcinoma_oral_epithelial_dysplasia_to_oral_squamous_cell_carcinoma_progres_20260831_134114/EAgent_output/eagent_diagnostics.json",
+      "eagent_result_file": "${KMAD_PROJECT_ROOT}/runs/oral_epithelial_dysplasia_oral_squamous_cell_carcinoma_oral_epithelial_dysplasia_to_oral_squamous_cell_carcinoma_progres_20260831_134114/EAgent_output/EAgent_Result.json",
+      "enrichment_detail_file": "${KMAD_PROJECT_ROOT}/runs/oral_epithelial_dysplasia_oral_squamous_cell_carcinoma_oral_epithelial_dysplasia_to_oral_squamous_cell_carcinoma_progres_20260831_134114/EAgent_output/module_enrichment_details.csv",
+      "evaluation_summary_file": "${KMAD_PROJECT_ROOT}/runs/oral_epithelial_dysplasia_oral_squamous_cell_carcinoma_oral_epithelial_dysplasia_to_oral_squamous_cell_carcinoma_progres_20260831_134114/EAgent_output/module_evaluation_summary.csv"
+    },
+    "timestamp": "2026-08-31 15:13:17"
+  },
+  "nodepriority": {
+    "kagent_output_dir": "${KMAD_PROJECT_ROOT}/runs/oral_epithelial_dysplasia_oral_squamous_cell_carcinoma_oral_epithelial_dysplasia_to_oral_squamous_cell_carcinoma_progres_20260831_134114/KAgent_output",
+    "num_core_edges": 807,
+    "num_core_nodes": 181,
+    "num_disease_related_genes": 212,
+    "num_final_seed_nodes": 78,
+    "num_high_confidence_seeds": 38,
+    "num_primary_edges": 1009,
+    "num_primary_nodes": 311,
+    "num_secondary_seed_pool": 40,
+    "num_trajectory_genes": 0,
+    "params": {
+      "alpha_wsem": 0.55,
+      "beta_intent": 0.15,
+      "disease_bonus": 0.05,
+      "eta_disease": 0.1,
+      "final_knowledge_weight": 0.6,
+      "final_topology_weight": 0.4,
+      "gamma_lit": 0.2,
+      "high_seed_percent": 0.12,
+      "min_edge_weight": 0.7,
+      "min_neighbor_priority": 0.4,
+      "min_neighbor_support": 2,
+      "min_neighbor_topology": 0.3,
+      "secondary_seed_percent": 0.25,
+      "topo_betweenness_weight": 0.25,
+      "topo_coreness_weight": 0.2,
+      "topo_degree_weight": 0.45,
+      "topo_pagerank_weight": 0.1,
+      "trajectory_bonus": 0.05
+    },
+    "primary_ppi_file": "${KMAD_PROJECT_ROOT}/multi-disease/OSCC/ppi_fdr005/GSE30784_candidate_ppi_edges_score700.tsv"
+  },
+  "run_dir": "${KMAD_PROJECT_ROOT}/runs/oral_epithelial_dysplasia_oral_squamous_cell_carcinoma_oral_epithelial_dysplasia_to_oral_squamous_cell_carcinoma_progres_20260831_134114",
+  "runtime": {
+    "cuda_visible_devices": "3",
+    "gpu_used": "physical GPU 3 at launch; K-Agent reported spaCy GPU available=True",
+    "python": "3.9.19",
+    "python_executable": "${KMAD_PROJECT_ROOT}"
+  },
+  "scenario": "GSE30784 oral epithelial dysplasia to OSCC, 595-gene FDR0.05 exploratory/sensitivity K-MAD run"
+}

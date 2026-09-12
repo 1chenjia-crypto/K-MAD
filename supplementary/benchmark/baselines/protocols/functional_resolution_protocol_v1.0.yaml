@@ -1,0 +1,81 @@
+protocol:
+  name: "Functional-resolution evaluator protocol"
+  version: "1.0"
+  freeze_date: "2026-08-21"
+  status: "completed_initial_run"
+  scope: "secondary functional redundancy and resolution characterization for HCC benchmark"
+  no_rerun_of:
+    - "${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation"
+    - "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/hcc_benchmark_v1"
+
+inputs:
+  module_metrics:
+    path: "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/hcc_benchmark_v1/benchmark_module_metrics.csv"
+    role: "frozen module-level structural and functional metrics"
+  enrichment_detail:
+    path: "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/hcc_benchmark_v1/benchmark_enrichment_detail.csv"
+    role: "frozen module enrichment detail"
+  ablation_aggregate:
+    path: "${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation/ablation_aggregate_metrics.csv"
+    role: "frozen A0-A6 aggregate metrics"
+
+methods:
+  benchmark_methods:
+    - "Leiden"
+    - "Louvain"
+    - "MCODE"
+    - "MCL"
+    - "ClusterONE"
+    - "K-MAD"
+  ablation_variants:
+    A0_original_ppi_leiden:
+      graph_nodes: 352
+      graph_edges: 1070
+      isolates: "original PPI Leiden baseline without node-priority or DEWR"
+    A1_node_priority_only:
+      graph_nodes: 213
+      graph_edges: 864
+      isolates: "node-priority filtering without DEWR"
+    A2_topology_only_dewr:
+      graph_nodes: 195
+      graph_edges: 752
+      isolates: "topological DEWR contribution on matched graph"
+    A3_semantic_prior_only:
+      graph_nodes: 195
+      graph_edges: 752
+      isolates: "semantic-prior edge weighting on matched graph"
+    A4_topology_semantic_no_propagation:
+      graph_nodes: 195
+      graph_edges: 752
+      isolates: "topology plus semantic prior without propagation"
+    A5_semantic_propagation_only:
+      graph_nodes: 195
+      graph_edges: 752
+      isolates: "embedding-derived semantic propagation contribution without topology"
+    A6_full_kmad:
+      graph_nodes: 195
+      graph_edges: 752
+      isolates: "full K-MAD DEWR weighting used for main module partition"
+
+parameters:
+  enrichment_fdr_cutoff: 0.05
+  top_significant_terms_per_module: 10
+  high_redundancy_token_jaccard_threshold: 0.5
+  ablation_resolution_for_main_summary: 1.5
+
+outputs:
+  output_dir: "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/functional_resolution_v1"
+  files:
+    - "functional_resolution_method_summary.csv"
+    - "functional_resolution_module_terms.csv"
+    - "functional_resolution_pairwise_redundancy.csv"
+    - "functional_resolution_top_terms.csv"
+    - "functional_resolution_manifest.json"
+    - "ablation_r1_5_summary.csv"
+
+interpretation:
+  no_composite_score: true
+  caveat: "GO/KEGG/Reactome/Hallmark enrichment is functional characterization, not fully independent disease validation."
+  unresolved:
+    - "Held-out disease-resource evaluator still needs a separate pre-frozen protocol."
+    - "Token Jaccard is lexical and should not be overinterpreted as ontology semantic similarity."

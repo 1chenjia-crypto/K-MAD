@@ -1,0 +1,19 @@
+{
+  "dataset": "GSE85195",
+  "platform": "GPL6480",
+  "contrast": "OSCC - OL",
+  "selected_samples": [15, 34],
+  "excluded_groups": ["Control", "other non-OL/OSCC samples"],
+  "input": "${KMAD_PROJECT_ROOT}/multi-disease/oral-cancer/GSE85195_series_matrix.txt.gz",
+  "annotation": "${KMAD_PROJECT_ROOT}/multi-disease/oral-cancer/GPL6480_annotation.tsv",
+  "preprocessing": {
+    "source": "GEO Series Matrix processed expression",
+    "additional_log2_applied": false,
+    "expression_range": [-9.1765, 8.2939],
+    "note": "No additional RMA/GC-RMA/quantile normalization"
+  },
+  "probe_to_gene": "first symbol before ///; trim; mean aggregation",
+  "method": "limma lmFit -> contrasts.fit -> eBayes -> topTable; BH",
+  "threshold": "adj.P.Val < 0.001 & abs(logFC) > 1",
+  "outputs": "${KMAD_PROJECT_ROOT}/multi-disease/oral-cancer/result"
+}

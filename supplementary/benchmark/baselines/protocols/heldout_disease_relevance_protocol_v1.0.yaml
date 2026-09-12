@@ -1,0 +1,144 @@
+protocol:
+  name: "Held-out HCC disease-relevance benchmark protocol"
+  version: "1.0"
+  freeze_date: "2026-08-21"
+  status: "frozen_before_resource_download_and_execution"
+  benchmark_executed: false
+  scope: "independent disease-gene evidence benchmark for fixed HCC module collections"
+
+fixed_inputs:
+  module_file:
+    path: "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/hcc_benchmark_v1/benchmark_all_modules.csv"
+    rule: "Modules are fixed before opening held-out disease resource."
+  primary_gene_universe:
+    name: "GSE63898 candidate PPI genes"
+    graph_nodes: 352
+    graph_edges: 1070
+    source: "${KMAD_PROJECT_ROOT}/GSE63898_cirrhosis_hcc/GSE63898_PPI_700.tsv"
+  sensitivity_gene_universe:
+    name: "GSE63898 605 DEGs"
+    status: "supplementary sensitivity only"
+
+module_collections:
+  - Leiden
+  - Louvain
+  - MCODE
+  - MCL
+  - ClusterONE
+  - K-MAD
+
+primary_resource:
+  name: "DisGeNET disease-gene associations"
+  status: "candidate_not_downloaded"
+  reason:
+    - "Not detected in local resource audit v1 as used by model construction, evaluation, or interpretation."
+    - "Disease-gene association resource suitable for HCC module relevance."
+  required_before_execution:
+    - release_or_version
+    - access_date
+    - source_url_or_local_path
+    - sha256
+    - license_note
+    - hcc_disease_identifiers
+    - gene_mapping_rule
+
+fallback_resources:
+  open_targets:
+    status: "fallback_if_static_export_available"
+    use_case: "disease-target association evidence"
+  cosmic_cancer_gene_census:
+    status: "secondary_only"
+    use_case: "broad cancer-driver evidence, not primary HCC-specific disease relevance"
+  ctd:
+    status: "secondary_candidate"
+
+disease_concept:
+  primary: "hepatocellular carcinoma"
+  candidate_names_to_verify:
+    - "hepatocellular carcinoma"
+    - "liver hepatocellular carcinoma"
+    - "liver cell carcinoma"
+    - "HCC"
+  exclude_from_primary_unless_sensitivity:
+    - "generic liver cancer"
+    - "liver neoplasm"
+    - "generic carcinoma"
+  unresolved:
+    - "Exact DisGeNET disease identifier(s) for hepatocellular carcinoma."
+
+disease_gene_set_rule:
+  mapping: "official gene symbols"
+  primary_score_rule: "If numerical score is available, retain HCC-associated genes with score > 0."
+  stricter_threshold: "unresolved; may be prespecified after inspecting score distribution and before module scoring"
+  intersect_with_primary_universe: true
+  records_to_report:
+    - number_before_mapping
+    - number_after_mapping
+    - number_in_352_gene_background
+    - disease_identifiers
+    - evidence_score_threshold
+
+module_level_statistics:
+  test: "one-sided Fisher exact enrichment"
+  background: "352 candidate PPI genes"
+  multiple_testing: "BH-FDR across all modules from all methods"
+  positive_module_rule:
+    fdr: "< 0.05"
+    minimum_overlap: 2
+  metrics:
+    - module_size
+    - covered_module_genes
+    - heldout_hcc_gene_overlap
+    - overlap_fraction
+    - odds_ratio
+    - fisher_exact_p
+    - bh_fdr
+    - overlap_genes
+
+method_level_metrics:
+  - num_modules
+  - num_evaluable_modules
+  - heldout_disease_relevant_module_count
+  - heldout_disease_relevant_module_rate
+  - median_overlap_fraction
+  - median_odds_ratio
+  - median_minus_log10_fdr
+  - unique_heldout_disease_genes_captured
+  - fraction_of_heldout_hcc_genes_captured
+
+pairwise_comparison:
+  primary_comparisons:
+    - "K-MAD_vs_Leiden"
+    - "K-MAD_vs_Louvain"
+    - "K-MAD_vs_MCODE"
+    - "K-MAD_vs_MCL"
+    - "K-MAD_vs_ClusterONE"
+  continuous_metrics_test: "Mann-Whitney U, two-sided"
+  rate_test: "Fisher exact or bootstrap proportion CI"
+  multiple_testing: "BH-FDR within held-out benchmark"
+  composite_score: "not computed"
+
+forbidden_after_execution:
+  - module_rediscovery
+  - resolution_tuning
+  - disease_identifier_changes_based_on_results
+  - evidence_threshold_changes_based_on_method_rank
+  - background_gene_universe_changes_based_on_results
+  - composite_score_introduction_after_results
+
+planned_outputs:
+  output_dir: "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/heldout_disease_relevance_v1"
+  files:
+    - "heldout_resource_manifest.json"
+    - "heldout_hcc_disease_identifiers.csv"
+    - "heldout_hcc_gene_set.csv"
+    - "heldout_module_relevance_metrics.csv"
+    - "heldout_method_summary.csv"
+    - "heldout_pairwise_statistics.csv"
+    - "heldout_disease_relevance_notes_v1.md"
+
+manual_verification_required:
+  - "DisGeNET access/license compatibility"
+  - "Specific HCC disease identifiers"
+  - "Official gene symbol mapping"
+  - "Frozen resource checksum"

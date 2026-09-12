@@ -1,0 +1,49 @@
+Stage	Parameter	Definition	Value	Transformation	Scope
+A. K-Agent	Literature source and filtering	Records selected from a precompiled local biomedical abstract corpus using case-insensitive normalized substring matching over title + abstract; OR across scenario-specific disease keywords.	Maximum 50,000 retained corpus records	No date filter; processing stops at retained-record limit	Common rule; disease keywords are scenario-specific
+A. K-Agent	Primary HCC keyword set	Disease-context keyword set used for primary cirrhosis–HCC literature filtering.	HCC; hepatocellular carcinoma; liver cancer; cirrhosis	Case-insensitive title + abstract matching	Scenario-specific input
+A. K-Agent	Biomedical NER	spaCy biomedical NER; retained labels: GENE_OR_GENE_PRODUCT, DISEASE, CELL, TISSUE, ORGAN.	en_ner_bionlp13cg_md	Retain the named biomedical entity labels	Common setting
+A. K-Agent	Pathway/process concept matching	Local pathway_terms.txt and process_terms.txt matched after lowercase normalization using regex word boundaries and re.IGNORECASE; matched terms canonicalized through concept_synonym_map.json when available.	3,218 pathway terms; 24,546 process terms	Word-boundary dictionary matching + synonym canonicalization	Common setting
+A. K-Agent	Gene mention normalization	Raw gene mentions uppercased, mapped using gene_alias_map.pkl; unmapped mentions fall back to uppercase raw symbol; only genes intersecting the K-Agent PPI gene set are retained.	Deterministic alias lookup	Alias lookup with uppercase raw-symbol fallback	Common rule
+A. K-Agent	Heterogeneous knowledge graph	Saved KG with GENE, PATHWAY, PROCESS, CELL, TISSUE, ORGAN nodes; gene–concept edges use associated_with; sentence-local gene–gene relations are added when predefined relation-trigger words occur between two gene mentions.	Frozen HCC KG: 17,642 nodes; 17,476 edges	DISEASE node type supported by code but absent from frozen HCC KG	Common construction rule; realized node types depend on scenario data
+A. K-Agent	Gene embeddings	For each gene, local BioBERT/BERT CLS representations are extracted from retained gene-associated sentences and averaged to obtain the gene embedding.	Embedding dimension = 768; sentence cap per gene = 20; abstract fallback cap = 3 sentences	No L2 normalization of saved gene embeddings	Common setting
+A. K-Agent	Disease-intent vector	q_keyword = mean disease-keyword CLS embedding; sample up to 2,000 candidate abstracts, rank by cosine similarity to q_keyword, retain top 50; q_intent = 0.60×q_keyword + 0.40×q_abstract.	Sample ≤2,000; top-k=50; keyword weight=0.60; abstract weight=0.40	Cosine ranking of sampled abstracts	Common construction rule; disease text is scenario-specific
+A. K-Agent	S_cooccur(i,j)	same_sentence_count(i,j) + 0.30×same_abstract_count(i,j), followed by division by the global maximum.	Same-abstract weight = 0.30	Global-max normalization; diagonal remains 0	Common setting
+A. K-Agent	S_embed(i,j)	Cosine similarity between gene embeddings.	Similarity threshold = 0.50	Diagonal set to 0; similarities ≤0.50 set to 0	Common setting
+A. K-Agent	S_shared_concept(i,j)	0.35×J_disease(i,j) + 0.35×J_pathway(i,j) + 0.30×J_process(i,j), where J is Jaccard similarity between concept sets.	Disease/pathway/process weights = 0.35/0.35/0.30	Final clipping to [0,1]	Common formula; populated concept sets are scenario-dependent
+A. K-Agent	S_prior(i,j)	S_prior = 0.35×S_cooccur + 0.35×S_embed + 0.30×S_shared_concept.	α_co=0.35; α_emb=0.35; α_concept=0.30	Coefficient renormalization only if sum≠1; final clipping to [0,1]	Common setting
+A. K-Agent	W_semantic(g)	(1 + log1p(document_frequency)) × (0.5 + max(0, cosine(gene_embedding, intent_vec))) × (embedding_norm + 1e−6).	Gene-level K-Agent semantic weight	Final min–max normalization to [0,1]	Common setting
+B. NodePriority	Knowledge score K(g)	K_raw(g) = 0.55×W_semantic(g) + 0.15×Intent(g) + 0.20×Literature(g) + 0.10×DiseasePrior(g), with applicable bonuses added before percentile normalization.	Component weights = 0.55/0.15/0.20/0.10; disease-related bonus = +0.05; trajectory-related bonus = +0.05 when applicable	Bonus applied to raw knowledge score before percentile-based normalization	Common rule; trajectory criterion depends on scenario inputs
+B. NodePriority	Topology score T(g)	T(g) = 0.45×Degree(g) + 0.25×Betweenness(g) + 0.20×Coreness(g) + 0.10×PageRank(g).	Weights = 0.45/0.25/0.20/0.10	Normalized component scores	Common setting
+B. NodePriority	P_node(g)	P_node(g) = 0.60×K(g) + 0.40×T(g).	Knowledge/topology weights = 0.60/0.40	Applied after K(g) and T(g) normalization	Common setting
+B. NodePriority	High-priority seeds	Top ceil(n_total×0.12) nodes ranked by P_node(g).	Top 12%	Rank-based selection; not a fixed score threshold	Common setting
+B. NodePriority	Secondary seed pool	Nodes after the high-priority cutoff up to ceil(n_total×0.25) are conditionally retained if P_node≥0.40, T≥0.30, disease-related, or trajectory-related.	Pool extends to top 25%; P_node≥0.40; T≥0.30	Logical OR across inclusion criteria	Common rule; trajectory criterion scenario-dependent
+B. NodePriority	One-hop neighbor expansion	For each one-hop neighbor of the seed set, support_count is computed across six criteria: ≥2 links to seeds; maximum seed-edge weight ≥0.70; P_node≥0.40; T≥0.30; disease-related; trajectory-related. Add node if support_count≥2.	Seed links≥2; max seed-edge≥0.70; P_node≥0.40; T≥0.30; support_count≥2	Boolean support-count rule	Common rule; trajectory criterion scenario-dependent
+B. NodePriority	Core PPI output	Induced subgraph on retained seed and expanded nodes.	No post hoc W_final threshold	Graph induced after NodePriority selection/expansion	Scenario-specific output
+C. DEWR	Semantic-gene alignment	Before DEWR edge reweighting, the NodePriority core PPI is intersected with the K-Agent semantic genes_order; edges with unsupported endpoints are removed and isolated nodes can disappear.	No W_final cutoff is used for this reduction	Pre-reweight alignment/filtering step	Scenario-specific output
+C. DEWR	S_topo(i,j)	S_topo = 0.60×S_TOM + 0.40×S_EB.	TOM/edge-betweenness weights = 0.60/0.40	Normalized topological-overlap and edge-betweenness components	Common setting
+C. DEWR	S_sparse(i,j)	L2-normalized GAT embeddings → cosine → clip [0,1] → zero diagonal → threshold → row-wise top-k → symmetric union.	threshold = 0.60; top-k = 15; gene-identifier tie break	Union retains cosine magnitude; undirected degree may exceed 15	Common setting
+C. DEWR	S_sem(i,j)	S_sem,raw = 0.60 S_prior + 0.40 S_sparse; S_sem is the normalized result.	Prior/sparse weights = 0.60/0.40	1st/99th-percentile clipping and min–max	Common setting
+C. DEWR	S_intent(i,j)	Gene level: max(0, cosine(gene_embedding, intent_vec)); edge level: mean of normalized endpoint gene-intent scores.	Final W_final coefficient = 0.08	Gene scores: 1st–99th percentile clipping + min–max; endpoint means again 1st–99th percentile clipping + min–max	Common setting
+C. DEWR	S_node(i,j)	Gene level: K-Agent W_semantic(g); edge level: mean of normalized endpoint semantic weights.	Final W_final coefficient = 0.10	Gene scores: 1st–99th percentile clipping + min–max; endpoint means again 1st–99th percentile clipping + min–max	Common setting
+C. DEWR	S_shared(i,j)	Pre-normalization score = log1p(number of graph neighbors shared by endpoints i and j in the filtered DEWR input PPI).	Final W_final coefficient = 0.07	1st–99th percentile clipping + min–max normalization	Common setting
+C. DEWR	Low-evidence penalty Ω(i,j)	Ω=0.05 only when the edge has no shared literature sentence and normalized S_topo<0.25; otherwise Ω=0.	Penalty = 0.05; topology cutoff = 0.25	Pairwise shared-literature-sentence criterion; distinct from S_shared graph-neighbor evidence	Common setting
+C. DEWR	W_final(i,j)	W_raw = 0.45 S_topo + 0.30 S_sem + 0.08 S_intent + 0.10 S_node + 0.07 S_shared − Ω; W_final is the normalized result.	Coefficients = 0.45/0.30/0.08/0.10/0.07	After fusion: 1st–99th percentile clipping, min–max normalization, final restriction to [0,1]	Common setting
+C. DEWR	Edge-retention mode	Primary conservative workflow reweights only topology-supported PPI edges and does not add semantic-only links.	Conservative mode	No semantic-only edge insertion	Common setting
+D. GAT	hidden_channels	128		Frozen primary training	All scenarios
+D. GAT	out_channels	64		Frozen primary training	All scenarios
+D. GAT	heads	2		Frozen primary training	All scenarios
+D. GAT	epochs	10		Frozen primary training	All scenarios
+D. GAT	lr	0.001		Frozen primary training	All scenarios
+D. GAT	neg_ratio	2		Frozen primary training	All scenarios
+D. GAT	dropout	0.2		Frozen primary training	All scenarios
+D. GAT	weight_decay	1e-05		Frozen primary training	All scenarios
+D. GAT	backend	torch_fallback.DenseGATConv		Frozen primary training	All scenarios
+D. GAT	device	cpu		Frozen primary training	All scenarios
+D. GAT	optimizer	Adam		Frozen primary training	All scenarios
+D. GAT	scheduler	CosineAnnealingLR		Frozen primary training	All scenarios
+D. GAT	loss	BCEWithLogitsLoss on cosine logits		Frozen primary training	All scenarios
+D. GAT	fixed_epochs	True		Frozen primary training	All scenarios
+D. GAT	early_stopping	False		Frozen primary training	All scenarios
+E. Leiden	Settings	RBConfigurationVertexPartition; n_iterations = 2; minimum module size = 3	resolution = 1.5; seed = 42	Weighted graph	All scenarios
+F. Reproduction	Primary seeds	GAT seed 42; Leiden seed 42	42	Fixed primary run	All scenarios
+F. Reproduction	Sources	configs/PRIMARY_PROTOCOL.json; reference_tables/D1_final_method_parameters.tsv; resources/resource_manifest.tsv		Package-relative paths	All scenarios

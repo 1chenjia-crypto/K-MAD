@@ -1,0 +1,23 @@
+{
+  "experiment": "full Reactome-annotated gene universe (ReactomePA/DOSE default) background",
+  "rationale": "Core&Peel original ORA uses all Reactome-annotated genes as universe, not DE candidate genes",
+  "universe_size": 10488,
+  "eligible_pathways_size_ge3": 1816,
+  "changed_vs_de_primary": "ONLY the ORA universe; all other rules identical to HCC-validated evaluator",
+  "unchanged": [
+    "module membership",
+    "OT ge1 references",
+    "full-grid BH FDR<0.05 within method",
+    "full-pathway OT>=2 support"
+  ],
+  "note_on_full_faithfulness": "ReactomePA also restricts BH to overlap>=1 terms per module (minGSSize=10,maxGSSize=500); here BH scope stays full-grid to isolate the universe as the single changed variable",
+  "metrics": {
+    "unique_supported_pathways": "Core&Peel-style absolute count",
+    "supported_fraction": "our added scale-normalization"
+  },
+  "software": {
+    "python": "3.6.8",
+    "numpy": "1.16.6",
+    "pandas": "0.24.1"
+  }
+}

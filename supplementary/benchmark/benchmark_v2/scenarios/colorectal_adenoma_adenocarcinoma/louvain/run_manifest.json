@@ -1,0 +1,11 @@
+{
+  "method": "louvain",
+  "algorithm": "Louvain multilevel modularity optimization",
+  "implementation": "igraph.Graph.community_multilevel",
+  "input_file_sha256": "f7739ba01a97044372788a12447671efb2ff895da317dfe34c61d7fb197e44af",
+  "weights": "combined_score / 1000",
+  "min_module_size": 3,
+  "seed": 42,
+  "rng_setup": "igraph.set_random_number_generator(random.Random(42))",
+  "python_igraph_version": "0.11.9"
+}

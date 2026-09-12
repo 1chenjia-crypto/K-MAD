@@ -1,0 +1,26 @@
+{
+  "protocol": "Standardized Benchmark Protocol v2 Stage 1",
+  "scenarios": [
+    "HCC",
+    "cirrhosis",
+    "colorectal_adenoma",
+    "colorectal_adenocarcinoma"
+  ],
+  "methods": [
+    "K-MAD",
+    "PPI-Leiden",
+    "Louvain",
+    "MCL",
+    "ClusterONE"
+  ],
+  "MCODE": "pending_reproducible_rerun",
+  "reactome": "Reactome_2022",
+  "support_rule": "module AND pathway AND OT >= 2",
+  "background": "candidate PPI node universe",
+  "fdr": 0.05,
+  "bootstrap": {
+    "B": 2000,
+    "seed": 42
+  },
+  "no_parameter_tuning": true
+}

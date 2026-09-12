@@ -1,0 +1,32 @@
+{
+  "generated": "2026-09-02T13:43:55+0800",
+  "random_seed": 42,
+  "R_version": "R version 3.6.2 (2019-12-12)",
+  "survival_version": "3.1.8",
+  "inputs": {
+    "score_file": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/revision_c4/tcga_module_scores_with_clinical_enhanced.tsv",
+    "main_multivariable_table": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/revision_c4/tcga_multivariable_cox_all_modules.tsv",
+    "ph_diagnostics_table": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/revision_c4/tcga_ph_diagnostics_all_modules.tsv",
+    "source_script": "${KMAD_PROJECT_ROOT}/runs/TCGA_LIHC_verify/code/TCGA_LIHC_OS_validation_1.R",
+    "clinical_file": "${KMAD_PROJECT_ROOT}/LIHC/data/TCGA-LIHC/LIHC_clinicalMatrix",
+    "expression_rds": "${KMAD_PROJECT_ROOT}/LIHC/data/TCGA-LIHC/TCGA_LIHC_expression_final.rds",
+    "group_rds": "${KMAD_PROJECT_ROOT}/LIHC/data/TCGA-LIHC/TCGA_LIHC_group.rds",
+    "module_dir": "${KMAD_PROJECT_ROOT}/runs/TCGA_LIHC_verify/module"
+  },
+  "cohort": {
+    "complete_case_n": 339,
+    "events": 114,
+    "unique_patients": 339
+  },
+  "module": "Cell_cycle_execution_module",
+  "covariates": "age + sex + stage + grade",
+  "score_scaling": "per 1 SD increase using the same complete-case cohort",
+  "main_formula": "Surv(OS_time, OS_status) ~ cell_cycle_score_z + age + sex + stage + grade",
+  "time_varying_formula": "Surv(OS_time, OS_status) ~ cell_cycle_score_z + age + sex + stage + grade + tt(cell_cycle_score_z), tt=function(x,t,...) x*log(t)",
+  "piecewise_formula": "Surv(tstart, OS_time, OS_status) ~ cell_cycle_score_z * period_label + age + sex + stage + grade",
+  "piecewise_cutoff": "predefined 3 years / 1095 days",
+  "no_model_selection": true,
+  "no_cutoff_optimization": true,
+  "no_module_discovery_rerun": true,
+  "no_module_redefinition": true
+}

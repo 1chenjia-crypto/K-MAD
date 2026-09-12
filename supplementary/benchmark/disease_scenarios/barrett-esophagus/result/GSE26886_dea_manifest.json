@@ -1,0 +1,31 @@
+{
+  "dataset": "GSE26886",
+  "platform": "GPL570",
+  "groups": {
+    "Barrett": 20,
+    "EAC": 21
+  },
+  "excluded": {
+    "esophageal_squamous_epithelium": 19,
+    "esophageal_squamous_cell_carcinoma": 9
+  },
+  "contrast": "EAC - Barrett",
+  "probe_level_matrix": "54675 x 41",
+  "gene_level_matrix": "22189 x 41",
+  "expression_range": [
+    -12.223917,
+    14.076228
+  ],
+  "additional_log2_applied": false,
+  "method": "limma eBayes; BH",
+  "deg_cutoff": {
+    "adj.P.Val": "<0.001",
+    "abs_logFC": ">1"
+  },
+  "outputs": [
+    "GSE26886_eac_vs_barrett_gene_level_all.csv",
+    "GSE26886_eac_vs_barrett_gene_level_sig.csv",
+    "GSE26886_eac_vs_barrett_gene_level_up.csv",
+    "GSE26886_eac_vs_barrett_gene_level_down.csv"
+  ]
+}

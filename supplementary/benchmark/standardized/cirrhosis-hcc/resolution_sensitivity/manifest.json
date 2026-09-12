@@ -1,0 +1,27 @@
+{
+  "analysis": "Leiden resolution sensitivity for the HCC main analysis (Reviewer 2 MC3)",
+  "varied": "leidenalg RBConfigurationVertexPartition resolution_parameter only",
+  "held_fixed": [
+    "DEWR coefficients (dewr_main_config.json)",
+    "K-Agent parameters",
+    "candidate gene universe",
+    "disease reference (C direct, HCC, 120 genes)",
+    "evaluator (final_adapted_corepeel)",
+    "min_module_size=3",
+    "seed=42"
+  ],
+  "resolutions": [
+    1.0,
+    1.5,
+    2.0
+  ],
+  "seed": 42,
+  "reference": "C direct disease-specific, HCC (MONDO_0007256), OT release 26.06, 120 genes",
+  "sanity_check": {
+    "resolution": 1.5,
+    "membership_identical_to_frozen_A6_full_kmad": true,
+    "reproduces_237_102_0.430": true
+  },
+  "leiden_env": "python3.11 + bib-kmad/pydeps (igraph 0.11.6, leidenalg 0.10.2)",
+  "eval_env": "python3.6 + scipy 1.5.4 (frozen evaluator env)"
+}

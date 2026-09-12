@@ -1,0 +1,11 @@
+{
+ "scenario": "HCC",
+ "branch": "notext",
+ "candidate_rows": 39114,
+ "candidate_undirected": 19557,
+ "ge700_rows": 1140,
+ "ge700_undirected": 570,
+ "ge700_nodes": 240,
+ "dewr_edges": 401,
+ "dewr_nodes": 116
+}

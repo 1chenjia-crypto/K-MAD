@@ -1,0 +1,72 @@
+Setting	Value	Source
+primary / gat_seed	42	configs/PRIMARY_PROTOCOL.json
+primary / leiden_seed	42	configs/PRIMARY_PROTOCOL.json
+primary / resolution	1.5	configs/PRIMARY_PROTOCOL.json
+gat / hidden_channels	128	configs/PRIMARY_PROTOCOL.json
+gat / out_channels	64	configs/PRIMARY_PROTOCOL.json
+gat / heads	2	configs/PRIMARY_PROTOCOL.json
+gat / epochs	10	configs/PRIMARY_PROTOCOL.json
+gat / lr	0.001	configs/PRIMARY_PROTOCOL.json
+gat / neg_ratio	2	configs/PRIMARY_PROTOCOL.json
+gat / dropout	0.2	configs/PRIMARY_PROTOCOL.json
+gat / weight_decay	1e-05	configs/PRIMARY_PROTOCOL.json
+gat / backend	torch_fallback.DenseGATConv	configs/PRIMARY_PROTOCOL.json
+gat / device	cpu	configs/PRIMARY_PROTOCOL.json
+gat / optimizer	Adam	configs/PRIMARY_PROTOCOL.json
+gat / scheduler	CosineAnnealingLR	configs/PRIMARY_PROTOCOL.json
+gat / loss	BCEWithLogitsLoss on cosine logits	configs/PRIMARY_PROTOCOL.json
+gat / fixed_epochs	True	configs/PRIMARY_PROTOCOL.json
+gat / early_stopping	False	configs/PRIMARY_PROTOCOL.json
+sparse / topk	15	configs/PRIMARY_PROTOCOL.json
+sparse / threshold	0.6	configs/PRIMARY_PROTOCOL.json
+sparse / L2_normalization	True	configs/PRIMARY_PROTOCOL.json
+sparse / clip	[0, 1]	configs/PRIMARY_PROTOCOL.json
+sparse / diagonal	0	configs/PRIMARY_PROTOCOL.json
+sparse / tie_break	gene identifier ascending	configs/PRIMARY_PROTOCOL.json
+sparse / symmetrization	union; keep cosine magnitude	configs/PRIMARY_PROTOCOL.json
+sparse / edge_lookup	symmetric matrix at endpoints	configs/PRIMARY_PROTOCOL.json
+sparse / diagnostic_threshold_count_unit	directed matrix entries	configs/PRIMARY_PROTOCOL.json
+fusion / eta_prior	0.6	configs/PRIMARY_PROTOCOL.json
+fusion / eta_sparse	0.4	configs/PRIMARY_PROTOCOL.json
+fusion / weights / topo	0.45	configs/PRIMARY_PROTOCOL.json
+fusion / weights / sem	0.3	configs/PRIMARY_PROTOCOL.json
+fusion / weights / intent	0.08	configs/PRIMARY_PROTOCOL.json
+fusion / weights / node	0.1	configs/PRIMARY_PROTOCOL.json
+fusion / weights / shared	0.07	configs/PRIMARY_PROTOCOL.json
+fusion / percentile_clip	[1, 99]	configs/PRIMARY_PROTOCOL.json
+fusion / normalization	percentile clipping followed by min-max	configs/PRIMARY_PROTOCOL.json
+fusion / low_evidence_penalty	read from frozen upstream component column	configs/PRIMARY_PROTOCOL.json
+leiden / objective	RBConfigurationVertexPartition	configs/PRIMARY_PROTOCOL.json
+leiden / resolution	1.5	configs/PRIMARY_PROTOCOL.json
+leiden / seed	42	configs/PRIMARY_PROTOCOL.json
+leiden / min_module_size	3	configs/PRIMARY_PROTOCOL.json
+leiden / n_iterations	2	configs/PRIMARY_PROTOCOL.json
+sensitivity / gat_seeds	[42, 43, 44, 45, 46, 47, 48, 49, 50, 51]	configs/PRIMARY_PROTOCOL.json
+sensitivity / leiden_seeds	[42, 43, 44, 45, 46]	configs/PRIMARY_PROTOCOL.json
+sensitivity / resolution_results	reference_tables/D3c_sensitivity_resolution.tsv	configs/PRIMARY_PROTOCOL.json
+benchmark / resource	Reactome_2022.gmt	configs/PRIMARY_PROTOCOL.json
+benchmark / reference	Open Targets 26.06 direct associations	configs/PRIMARY_PROTOCOL.json
+benchmark / background	union of GMT genes	configs/PRIMARY_PROTOCOL.json
+benchmark / pathway_size	[10, 500]	configs/PRIMARY_PROTOCOL.json
+benchmark / minimum_module_genes_in_background	3	configs/PRIMARY_PROTOCOL.json
+benchmark / ORA	hypergeometric upper tail	configs/PRIMARY_PROTOCOL.json
+benchmark / module_BH_family	eligible pathways with positive overlap	configs/PRIMARY_PROTOCOL.json
+benchmark / module_BH_threshold	0.05	configs/PRIMARY_PROTOCOL.json
+benchmark / supported_definition	at least two reference genes in pathway	configs/PRIMARY_PROTOCOL.json
+benchmark / primary_comparison	all unique significant pathways: supported vs unsupported	configs/PRIMARY_PROTOCOL.json
+benchmark / test	two-sided Fisher exact	configs/PRIMARY_PROTOCOL.json
+benchmark / BH_family	five K-MAD vs baseline comparisons within each disease	configs/PRIMARY_PROTOCOL.json
+ablation / A0	frozen benchmark PPI-Leiden partition	configs/PRIMARY_PROTOCOL.json
+ablation / mapping / A1_node_priority	C1_node_priority	configs/PRIMARY_PROTOCOL.json
+ablation / mapping / A2_topology_only	C2_topology_only	configs/PRIMARY_PROTOCOL.json
+ablation / mapping / A3_semantic_prior	C3_prior_only	configs/PRIMARY_PROTOCOL.json
+ablation / mapping / A4_topology_semantic	C4_no_sparse	configs/PRIMARY_PROTOCOL.json
+ablation / mapping / A5_semantic_final	C6_semantic_only_gat	configs/PRIMARY_PROTOCOL.json
+ablation / mapping / A6_full_kmad	C5_gat	configs/PRIMARY_PROTOCOL.json
+ablation / mapping / A7_full_no_gat	C5_raw	configs/PRIMARY_PROTOCOL.json
+ablation / family_A	A1-A7 vs A0; BH across seven comparisons per disease	configs/PRIMARY_PROTOCOL.json
+ablation / family_B	A6 vs A1-A5 and A7; BH across six comparisons per disease	configs/PRIMARY_PROTOCOL.json
+Baseline run records	Per-method commands, parameters, versions and input hashes	configs/BASELINE_RUN_RECORDS.json
+A0 membership	Identical to benchmark PPI-Leiden	reference_tables/D2f_A0_provenance.tsv
+Run entry	python run_kmad_pipeline.py benchmark --out runs/benchmark	run_kmad_pipeline.py
+File identity	Full SHA-256 manifest	reproducibility/RELEASE_SHA256.json

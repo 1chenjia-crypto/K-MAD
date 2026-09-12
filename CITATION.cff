@@ -1,49 +1,21 @@
 cff-version: 1.2.0
-message: "If you use this repository, please cite the K-MAD manuscript and link to this code repository."
-title: "K-MAD: A knowledge-guided multi-agent framework for functional module discovery in cancer protein-protein interaction networks"
+message: "If you use K-MAD, please cite the software and the accompanying article."
+title: "K-MAD: a knowledge-guided multi-agent framework for functional module discovery in cancer PPI networks"
+abstract: >-
+  K-MAD couples disease-context literature evidence with a high-confidence
+  protein-protein interaction network. K-Agent derives semantic evidence,
+  node-priority selection extracts a topology-supported core subnetwork,
+  DEWR-Agent reweights existing edges, M-Agent performs weighted Leiden
+  community detection, and E-Agent characterizes, names and evaluates the
+  resulting modules.
 type: software
-version: "0.1.0"
-authors:
-  - family-names: "Chen"
-    given-names: "Jia"
-  - family-names: "Xu"
-    given-names: "Bo"
-  - family-names: "Li"
-    given-names: "Haonan"
-  - family-names: "Zhong"
-    given-names: "Bingxu"
-  - family-names: "Li"
-    given-names: "Litong"
-  - family-names: "Kong"
-    given-names: "Yan"
-  - family-names: "Lu"
-    given-names: "Hui"
+license: MIT
 repository-code: "https://github.com/1chenjia-crypto/K-MAD"
-license: "MIT"
 keywords:
-  - knowledge-guided module discovery
-  - multi-agent
-  - PPI network
+  - protein-protein interaction network
+  - functional module discovery
+  - multi-agent framework
   - hepatocellular carcinoma
-  - cirrhosis-to-HCC transition
-preferred-citation:
-  type: article
-  title: "K-MAD: A knowledge-guided multi-agent framework for functional module discovery in cancer protein-protein interaction networks"
-  authors:
-    - family-names: "Chen"
-      given-names: "Jia"
-    - family-names: "Xu"
-      given-names: "Bo"
-    - family-names: "Li"
-      given-names: "Haonan"
-    - family-names: "Zhong"
-      given-names: "Bingxu"
-    - family-names: "Li"
-      given-names: "Litong"
-    - family-names: "Kong"
-      given-names: "Yan"
-    - family-names: "Lu"
-      given-names: "Hui"
-  journal: "Manuscript in preparation"
-  year: 2026
-  notes: "Use the final journal or preprint citation once available."
+  - community detection
+authors:
+  - name: "The K-MAD authors"

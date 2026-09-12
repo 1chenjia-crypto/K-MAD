@@ -1,0 +1,17 @@
+{
+  "status": "BLOCKED_PENDING_RULE_UNIFICATION",
+  "created_at": "2026-08-28",
+  "requested_dataset": "GSE20916 colorectal adenoma -> colorectal adenocarcinoma",
+  "hcc_formal_manifest": "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/hcc_benchmark_v1/benchmark_manifest.json",
+  "hcc_protocol": "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/protocols/literature_aligned_benchmark_protocol_v2.0.yaml",
+  "opentarget_variant_script": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark-dataset/open-target/run_corepeel_highconf_local_tsv_benchmark.py",
+  "decision": "Do not run CRC six-method benchmark until one unified rule version is explicitly frozen. Existing HCC and Open Targets implementations are not interchangeable.",
+  "fixed_crc_inputs": {
+    "kmad_run": "${KMAD_PROJECT_ROOT}/runs/colorectal_adenoma_colorectal_adenocarcinoma_adenoma_carcinoma_sequence_20260828_150607",
+    "candidate_ppi": "${KMAD_PROJECT_ROOT}/multi-disease/colorectal-adenoma/ppi/GSE20916_candidate_ppi_edges_score700.tsv",
+    "deg": "${KMAD_PROJECT_ROOT}/multi-disease/colorectal-adenoma/result/GSE20916_adenocarcinoma_vs_adenoma_gene_level_sig.csv",
+    "ot_adenoma": "${KMAD_PROJECT_ROOT}/multi-disease/colorectal-adenoma/colorectal-adenoma.tsv",
+    "ot_adenocarcinoma": "${KMAD_PROJECT_ROOT}/multi-disease/colorectal-adenoma/colorectal-adenocarcinoma.tsv"
+  },
+  "no_benchmark_run": true
+}

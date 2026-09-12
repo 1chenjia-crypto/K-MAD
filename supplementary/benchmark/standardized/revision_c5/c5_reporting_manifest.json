@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-09-02T14:22:25",
+  "task": "Reviewer 2 Major Concern 5 complete frozen partition reporting and representative-module selection audit",
+  "constraints": [
+    "no K-MAD discovery rerun",
+    "no module redefinition",
+    "no manuscript/response edits",
+    "no fabricated confidence score for baselines"
+  ],
+  "candidate_universe_file": "${KMAD_PROJECT_ROOT}/GSE63898_cirrhosis_hcc/GSE63898_sig_genes_p0.01_logFC1.0.csv",
+  "candidate_universe_gene_count": 605,
+  "input_files": {
+    "kmad_partition": "${KMAD_PROJECT_ROOT}/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A6/source_partitions/A6_full_kmad/all_modules.csv",
+    "kmad_aggregate": "${KMAD_PROJECT_ROOT}/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A6/source_partitions/A6_full_kmad/aggregate_metrics.csv",
+    "baseline_dirs": {
+      "K-MAD": "${KMAD_PROJECT_ROOT}/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A6/source_partitions/A6_full_kmad",
+      "PPI-Leiden": "${KMAD_PROJECT_ROOT}/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A6/source_partitions/A0_original_ppi_leiden",
+      "Louvain": "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/louvain",
+      "MCL": "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/mcl",
+      "ClusterONE": "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/clusterone",
+      "MCODE": "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/mcode"
+    },
+    "gse25097_replication": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/revision_c4/gse25097_module_replication_full.tsv",
+    "tcga_univariate": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/revision_c4/tcga_univariate_cox_all_modules.tsv",
+    "tcga_multivariable": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/revision_c4/tcga_multivariable_cox_all_modules.tsv",
+    "tcga_ph": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/revision_c4/tcga_ph_diagnostics_all_modules.tsv",
+    "corepeel_baseline": "${KMAD_PROJECT_ROOT}/bib-kmad/revision_frozen_benchmark_r1_5_20260901/05_corepeel_benchmark/corepeel_pathway_level_baseline_r1_5.tsv"
+  },
+  "outputs": {
+    "complete_partition_summary.tsv": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/revision_c5/complete_partition_summary.tsv",
+    "complete_partition_all_modules.tsv": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/revision_c5/complete_partition_all_modules.tsv",
+    "unassigned_genes_by_method.tsv": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/revision_c5/unassigned_genes_by_method.tsv",
+    "kmad_complete_module_characterization.tsv": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/revision_c5/kmad_complete_module_characterization.tsv",
+    "complete_baseline_benchmark_reporting.tsv": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/revision_c5/complete_baseline_benchmark_reporting.tsv",
+    "representative_module_selection_audit.md": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/revision_c5/representative_module_selection_audit.md"
+  },
+  "timestamp_refreshed_to_revision_c5": "2026-09-03T17:37:18.787199",
+  "output_directory": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/revision_c5",
+  "no_module_discovery_rerun": true,
+  "no_module_membership_changes": true,
+  "no_representative_module_reselection": true,
+  "manuscript_or_response_modified": false
+}

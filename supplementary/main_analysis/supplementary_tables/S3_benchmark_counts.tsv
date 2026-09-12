@@ -1,0 +1,19 @@
+scenario	method	run	modules	genes_assigned	genes_in_candidate_set	significant_pathways	supported_pathways	supported_fraction	wilson_low	wilson_high
+HCC	K-MAD	GAT seed 42 / Leiden seed 42	12	193	193	258	109	0.4225	0.3638	0.4835
+HCC	ClusterONE	frozen partition	60	320	320	483	159	0.3292	0.2888	0.3723
+HCC	Louvain	frozen partition	16	338	338	259	95	0.3668	0.3104	0.427
+HCC	MCL	frozen partition	45	293	293	405	135	0.3333	0.2892	0.3806
+HCC	PPI-Leiden	frozen partition	18	336	336	300	108	0.36	0.3078	0.4158
+HCC	MCODE	frozen partition	7	69	69	112	39	0.3482	0.2663	0.4401
+colorectal adenocarcinoma	K-MAD	GAT seed 42 / Leiden seed 42	12	118	118	154	56	0.3636	0.2918	0.4421
+colorectal adenocarcinoma	ClusterONE	frozen partition	73	380	380	501	161	0.3214	0.282	0.3635
+colorectal adenocarcinoma	Louvain	frozen partition	22	409	409	334	100	0.2994	0.2528	0.3506
+colorectal adenocarcinoma	MCL	frozen partition	48	368	368	398	121	0.304	0.2609	0.3509
+colorectal adenocarcinoma	MCODE	frozen partition	23	133	133	263	72	0.2738	0.2234	0.3306
+colorectal adenocarcinoma	PPI-Leiden	frozen partition	24	409	409	345	110	0.3188	0.2719	0.3698
+melanoma	K-MAD	GAT seed 42 / Leiden seed 42	20	479	479	428	103	0.2407	0.2026	0.2833
+melanoma	ClusterONE	frozen partition	193	992	979	1114	157	0.1409	0.1217	0.1626
+melanoma	Louvain	frozen partition	31	1050	1037	686	109	0.1589	0.1334	0.1881
+melanoma	MCL	frozen partition	146	907	895	1037	152	0.1466	0.1264	0.1694
+melanoma	MCODE	frozen partition	20	192	190	367	54	0.1471	0.1146	0.187
+melanoma	PPI-Leiden	frozen partition	38	1050	1037	821	134	0.1632	0.1395	0.1901

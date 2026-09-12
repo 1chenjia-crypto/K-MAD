@@ -1,0 +1,22 @@
+{
+  "protocol": "Standardized Benchmark Protocol v2 Stage 1",
+  "methods": [
+    "K-MAD",
+    "PPI-Leiden",
+    "Louvain",
+    "MCL",
+    "ClusterONE"
+  ],
+  "excluded_pending": [
+    "MCODE"
+  ],
+  "reactome_release": "Reactome_2022",
+  "background": "scenario candidate PPI node universe",
+  "min_module_size": 3,
+  "max_module_size": 100,
+  "fdr_threshold": 0.05,
+  "support_rule": "module intersection pathway intersection OT >= 2",
+  "bootstrap_B": 2000,
+  "bootstrap_seed": 42,
+  "status": "completed"
+}

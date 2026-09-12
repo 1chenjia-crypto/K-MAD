@@ -1,0 +1,44 @@
+analysis: resource_audit_v1
+date: "2026-08-21"
+status: completed_no_benchmark_run
+audited_locations:
+  - ${KMAD_PROJECT_ROOT}/KMAP
+  - ${KMAD_PROJECT_ROOT}/KMAP_multiagent
+  - ${KMAD_PROJECT_ROOT}/runs/GSE63898
+  - ${KMAD_PROJECT_ROOT}/bib-kmad
+confirmed_used_resources:
+  model_construction:
+    - Tumor.pubmed.abstract.txt
+    - STRING human_string_all.tsv / GSE63898 candidate PPI
+    - concept_db pathway_terms/process_terms/concept_synonym_map
+    - BioBERT local model
+    - gene_alias_map.pkl
+    - GSE63898 discovery DEGs
+  module_evaluation_or_characterization:
+    - GO_Biological_Process_2023
+    - KEGG_2021_Human
+    - Reactome_2022
+    - MSigDB_Hallmark_2020
+  external_expression_or_clinical_validation:
+    - GSE25097
+    - TCGA-LIHC
+candidate_resources_not_detected_in_audited_files:
+  - DisGeNET
+  - COSMIC Cancer Gene Census
+  - Open Targets
+  - ClinVar
+  - OMIM
+  - CTD
+  - Disease Ontology / DOID
+recommended_primary_candidates:
+  - DisGeNET
+  - Open Targets
+caveats:
+  - Local audit cannot exclude implicit pretraining or broad literature overlap.
+  - STRING text-mining-channel status still needs explicit reporting.
+  - No held-out resource should be used before a protocol is frozen.
+outputs:
+  - used_resource_audit.csv
+  - candidate_heldout_resource_audit.csv
+  - resource_audit_report_v1.md
+  - resource_audit_manifest.yaml

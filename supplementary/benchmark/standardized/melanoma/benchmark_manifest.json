@@ -1,0 +1,32 @@
+{
+  "scenario": "melanoma",
+  "evaluator": "frozen HCC-validated pathway-level Core&Peel-style evaluator",
+  "evaluator_validation": "reproduces corrected HCC baseline K-MAD HCC 113/151, K-MAD Cirrhosis 69/151",
+  "no_module_discovery_rerun": true,
+  "no_baseline_retuning": true,
+  "no_membership_edits": true,
+  "primary_background": "scenario-specific full DE candidate gene universe",
+  "de_candidate_universe_file": "${KMAD_PROJECT_ROOT}/multi-disease/melanoma/result/GSE3189_melanoma_vs_nevus_gene_level_sig.csv",
+  "de_candidate_universe_size": 1706,
+  "module_membership_file": "${KMAD_PROJECT_ROOT}/multi-disease/melanoma/six_method_benchmark_v2/all_method_module_membership.tsv",
+  "reactome_gmt": "${KMAD_PROJECT_ROOT}/KMAP/resources/enrichment_db/Reactome_2022.gmt",
+  "eligible_pathways_min3_in_U": 901,
+  "open_targets_reference": "high-confidence ge1 (>=1 whitelisted source, score>0)",
+  "open_targets_files": {
+    "melanocytic_nevus": "${KMAD_PROJECT_ROOT}/multi-disease/melanoma/melanocytic nevus.tsv",
+    "melanoma": "${KMAD_PROJECT_ROOT}/multi-disease/melanoma/cutaneous melanoma.tsv"
+  },
+  "open_targets_reference_sizes": {
+    "melanocytic_nevus": 292,
+    "melanoma": 1124
+  },
+  "significant_rule": "module x Reactome hypergeometric within U; FULL grid of valid-module x eligible-pathway pairs; BH FDR<0.05 within each method",
+  "support_rule": "unique significant Reactome pathway is disease-supported if the full pathway gene set contains >=2 OT ge1 reference genes",
+  "dedup_rule": "denominator = unique significant Reactome terms; numerator = OT-supported unique terms",
+  "module_size_filter": "3 <= |module \u2229 U| <= 100",
+  "software": {
+    "python": "3.6.8",
+    "numpy": "1.16.6",
+    "pandas": "0.24.1"
+  }
+}

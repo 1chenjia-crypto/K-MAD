@@ -1,0 +1,162 @@
+{
+ "experiment": "STRING text-mining channel sensitivity",
+ "question": "With the K-Agent literature semantics retained, remove the STRING text-mining channel and observe how network construction, module detection and disease-supported pathway recovery change.  This isolates one STRING evidence channel; it does not remove all literature evidence and does not eliminate circularity.",
+ "branches": {
+  "full_published": "frozen main analysis, published combined_score",
+  "full_recombined": "all seven channels recombined - control for the reconstruction formula",
+  "notext": "six channels excluding text-mining, recombined"
+ },
+ "fixed_settings": {
+  "string_threshold": 700,
+  "gat_seed": 42,
+  "leiden_seed": 42,
+  "resolution": 1.5,
+  "min_module_size": 3,
+  "gat": {
+   "epochs": 10,
+   "hidden": 128,
+   "out": 64,
+   "heads": 2,
+   "dropout": 0.2,
+   "neg_ratio": 2
+  },
+  "device": "cpu",
+  "sparse_rule": "L2 -> cosine -> clip -> diag0 -> thr 0.60 -> top15 -> union",
+  "fusion": "0.45 topo / 0.30 sem / 0.08 intent / 0.10 node / 0.07 shared - 0.05 penalty",
+  "eta": "0.60 prior + 0.40 sparse"
+ },
+ "reused_unchanged": [
+  "K-Agent embeddings",
+  "K-Agent semantic prior",
+  "K-Agent sentences",
+  "DEG candidate gene lists",
+  "Reactome GMT",
+  "Open Targets direct references"
+ ],
+ "rerun_because_network_changed": [
+  "candidate PPI induced subgraph",
+  "score>=700 filter",
+  "NodePriority core",
+  "DEWR components (TOM, edge betweenness, intent, node, shared, penalty)",
+  "GAT training",
+  "fusion",
+  "Leiden"
+ ],
+ "controls": {
+  "candidate_ppi_reproduces_frozen": {
+   "HCC": {
+    "full_published": {
+     "rows": 39114,
+     "nodes": 543,
+     "rows_ge700": 2140,
+     "undirected_edges": 19557,
+     "undirected_edges_ge700": 1070,
+     "sha256": "a1039a3d65b3b51721f14b9a2d7b7f0b2417c14a41e2894d3fac58568794a4f3",
+     "matches_frozen_candidate_ppi": true,
+     "frozen_sha256": "a1039a3d65b3b51721f14b9a2d7b7f0b2417c14a41e2894d3fac58568794a4f3"
+    },
+    "full_recombined": {
+     "rows": 39114,
+     "nodes": 543,
+     "rows_ge700": 2140,
+     "undirected_edges": 19557,
+     "undirected_edges_ge700": 1070,
+     "sha256": "7aebee87af39524239216041c92242073d45a844bb9c9385e8431d84f4c4cb0b"
+    },
+    "notext": {
+     "rows": 39114,
+     "nodes": 543,
+     "rows_ge700": 1140,
+     "undirected_edges": 19557,
+     "undirected_edges_ge700": 570,
+     "sha256": "bf9082cfcf651a6a50b60469dcf7d65d421573d1c7eee8a3693cef1ea9f5d22f"
+    }
+   },
+   "CRC": {
+    "full_published": {
+     "rows": 73646,
+     "nodes": 821,
+     "rows_ge700": 3064,
+     "undirected_edges": 36823,
+     "undirected_edges_ge700": 1532,
+     "sha256": "e5eef147c1fe888208a95914b8116c522bdc53c1b960be84e815911ddda31211",
+     "matches_frozen_candidate_ppi": true,
+     "frozen_sha256": "e5eef147c1fe888208a95914b8116c522bdc53c1b960be84e815911ddda31211"
+    },
+    "full_recombined": {
+     "rows": 73646,
+     "nodes": 821,
+     "rows_ge700": 3070,
+     "undirected_edges": 36823,
+     "undirected_edges_ge700": 1535,
+     "sha256": "62539178ba9f2dada7e23e43283ca3beeb076a2a266b2ba37b956ca7bc52b95f"
+    },
+    "notext": {
+     "rows": 73646,
+     "nodes": 821,
+     "rows_ge700": 764,
+     "undirected_edges": 36823,
+     "undirected_edges_ge700": 382,
+     "sha256": "46c37f655a81b2b7cf8b2a4da8636901b3331d6d786d4ec3bb664f4eba248878"
+    }
+   },
+   "MEL": {
+    "full_published": {
+     "rows": 171104,
+     "nodes": 1549,
+     "rows_ge700": 6598,
+     "undirected_edges": 85552,
+     "undirected_edges_ge700": 3299,
+     "sha256": "0680d06f00059be4baee761e6e34ca9670d77e885dd0726a5242bdd1838b688e",
+     "matches_frozen_candidate_ppi": true,
+     "frozen_sha256": "0680d06f00059be4baee761e6e34ca9670d77e885dd0726a5242bdd1838b688e"
+    },
+    "full_recombined": {
+     "rows": 171104,
+     "nodes": 1549,
+     "rows_ge700": 6618,
+     "undirected_edges": 85552,
+     "undirected_edges_ge700": 3309,
+     "sha256": "7234a3d5298abbd39572ddcce0816419cdd38237645329e1a7db0451fbc5f8c9"
+    },
+    "notext": {
+     "rows": 171104,
+     "nodes": 1549,
+     "rows_ge700": 2924,
+     "undirected_edges": 85552,
+     "undirected_edges_ge700": 1462,
+     "sha256": "a49026a8a4f588fde290751fbdf57c9bb8839a5ec15787f82a67a63ce034e29e"
+    }
+   }
+  },
+  "dewr_component_check_max_abs_diff": {
+   "HCC/full_published": 1.1920928955078125e-07,
+   "HCC/full_recombined": 0.0,
+   "HCC/notext": 0.0,
+   "colorectal adenocarcinoma/full_published": 0.0,
+   "colorectal adenocarcinoma/full_recombined": 0.0,
+   "colorectal adenocarcinoma/notext": 0.0,
+   "melanoma/full_published": 0.0,
+   "melanoma/full_recombined": 1.1920928955078125e-07,
+   "melanoma/notext": 0.0
+  }
+ },
+ "environment": {
+  "python": "3.11.5",
+  "platform": "Linux-3.10.0-693.el7.x86_64-x86_64-with-glibc2.17",
+  "numpy": "1.26.4",
+  "scipy": "1.11.4",
+  "igraph": "0.11.6",
+  "leidenalg": "0.10.2",
+  "torch": "2.6.0+cu124",
+  "torch_geometric": "absent (DenseGATConv fallback)"
+ },
+ "outputs": {
+  "T1_branch_results.tsv": "da60e2984e46abc2baf6a4f32011551503bfb74a0277ac2a8297f8f373b199cd",
+  "T2_pathway_set_decomposition.tsv": "7da75c28174377b324f57d5daeb61ca9bc7a1c7b302845200813d9d933d2d5c3",
+  "T3_full_vs_notext_significance.tsv": "c84b8a20e682b2f4a254b1c7c2f22aed3fdf791d667aece3e0f4ae150a20bbb0",
+  "T3b_full_comparator_sensitivity.tsv": "4357b0e8b50a2114d1fa24eb3a154918dcb832816ceca9b9b27b2a1c15f962c6",
+  "T4_partition_agreement.tsv": "d89cdb1e4ed0f87b409205095726cc5432a354ade3de577d6df82979b921699d",
+  "T5_module_mapping.tsv": "1788b2478d3c15923ac9c0d292536a396e915924ea76b09f8f15f24e994840d8"
+ }
+}

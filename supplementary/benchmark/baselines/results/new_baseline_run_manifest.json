@@ -1,0 +1,18 @@
+{
+  "purpose": "Additional baseline methods for HCC candidate PPI",
+  "input_file": "${KMAD_PROJECT_ROOT}/GSE63898_cirrhosis_hcc/GSE63898_PPI_700.tsv",
+  "input_sha256": "f9930e121c33e608f05caecd1e2cf0e267e3fc169b75f36d9bab854e8e5f0953",
+  "graph_nodes": 352,
+  "graph_edges": 1070,
+  "edge_weight": "combined_score / 1000",
+  "methods": [
+    "louvain",
+    "mcl",
+    "clusterone"
+  ],
+  "output_dirs": [
+    "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/louvain",
+    "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/mcl",
+    "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/clusterone"
+  ]
+}

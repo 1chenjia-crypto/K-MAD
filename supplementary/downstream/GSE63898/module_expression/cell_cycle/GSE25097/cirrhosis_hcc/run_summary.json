@@ -1,0 +1,6 @@
+{
+  "EXPR_FILE": "${KMAD_PROJECT_ROOT}/LIHC/data/geo/process/GSE25097_processed/GSE25097_gene_expression_with_symbols.csv",
+  "META_FILE": "${KMAD_PROJECT_ROOT}/LIHC/data/geo/process/GSE25097_processed/GSE25097_sample_info.csv",
+  "spearman_core19_vs_module11_r": -0.5295962453990013,
+  "spearman_core19_vs_module11_p": 1.3626395409760564e-41
+}

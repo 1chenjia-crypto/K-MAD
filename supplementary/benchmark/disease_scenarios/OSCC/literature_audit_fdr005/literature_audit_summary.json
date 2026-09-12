@@ -1,0 +1,21 @@
+{
+  "audit_method": "rg -i -F -c for per-keyword hits; rg -i -c alternation for union unique lines",
+  "expected_actual_abstracts_processed_by_KAgent": 8864,
+  "frozen_KAGENT_MAX_DOCS": 50000,
+  "keywords": [
+    "oral epithelial dysplasia",
+    "oral squamous cell carcinoma",
+    "oral epithelial dysplasia to oral squamous cell carcinoma progression"
+  ],
+  "literature_db_file": "${KMAD_PROJECT_ROOT}/KMAP_multiagent/resources/literature_db/Tumor.pubmed.abstract.txt",
+  "nonempty_abstract_records": 2298429,
+  "per_keyword_hits": {
+    "oral epithelial dysplasia": 333,
+    "oral epithelial dysplasia to oral squamous cell carcinoma progression": 0,
+    "oral squamous cell carcinoma": 8708
+  },
+  "selection_rule": "case-insensitive line-level keyword count over same local Tumor.pubmed.abstract.txt records; equivalent for these exact disease phrases because PMID/TITLE/ABSTRACT markers do not contain the phrases",
+  "total_lines_scanned": 2298429,
+  "union_unique_candidate_abstracts_no_cap": 8864,
+  "would_cap_apply": false
+}
