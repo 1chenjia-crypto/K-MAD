@@ -52,7 +52,7 @@ methods:
       graph_nodes: 195
       graph_edges: 752
       isolates: "embedding-derived semantic propagation contribution without topology"
-    A6_full_kmad:
+    A7_full_kmad:
       graph_nodes: 195
       graph_edges: 752
       isolates: "full K-MAD DEWR weighting used for main module partition"

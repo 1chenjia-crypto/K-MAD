@@ -26,7 +26,7 @@ Mapping to Reviewer 2, Major Concern 3
                                              not as an arm
 """
 
-FULL = "A6_full_kmad"
+FULL = "A7_full_kmad"
 BASE = "A0_baseline"
 
 ARMS = {
@@ -105,8 +105,8 @@ ARMS = {
         changed=["S_topo", "intent", "node", "shared", "penalty"],
         role="fused semantic term alone, topology removed"),
     FULL: dict(
-        label="A6  Full K-MAD",
-        plot_label="A6  Full K-MAD",
+        label="A7  Full K-MAD",
+        plot_label="A7  Full K-MAD",
         network="DEWR edge set",
         node_priority=True,
         edge_weight="W_final, S_sem = 0.60 prior + 0.40 sparse(GAT)",
@@ -116,14 +116,14 @@ ARMS = {
         normalisation="percentile clip (1,99) + min-max",
         changed=[],
         role="complete framework; the main analysis"),
-    "A7_full_no_gat": dict(
-        label="A7  Full, no GAT",
-        plot_label="A7  Full, no GAT",
+    "A6_full_no_gat": dict(
+        label="A6  no-GAT",
+        plot_label="A6  no-GAT",
         network="DEWR edge set",
         node_priority=True,
         edge_weight="W_final, S_sem = 0.60 prior + 0.40 sparse(raw)",
         embeddings="raw K-Agent BioBERT, 768-d",
-        sparse_term="same rules as A6, raw embeddings",
+        sparse_term="same rules as A7, raw embeddings",
         lambdas="0.45/0.30/0.08/0.10/0.07, penalty 0.05",
         normalisation="percentile clip (1,99) + min-max",
         changed=["embedding source for S_sparse (GAT-refined -> raw)"],
@@ -144,7 +144,7 @@ ARMS = {
 }
 
 ORDER = [BASE, "A1_node_priority", "A2_topology_only", "A3_semantic_prior",
-         "A4_topology_semantic", "A5_semantic_final", "A7_full_no_gat", FULL, "R_asrun"]
+         "A4_topology_semantic", "A5_semantic_final", "A6_full_no_gat", FULL, "R_asrun"]
 
 # Figure 3 plots A0-A7 with the two "full pipeline" variants adjacent at the bottom and the
 # complete framework last, so the eye lands on it after the configurations it is compared
@@ -153,8 +153,8 @@ PLOT_ORDER = [a for a in ORDER if a != "R_asrun"]
 
 # Planned comparisons.  Both families are reported in full; neither is chosen by result.
 FAMILY_A = [a for a in ORDER if a not in (BASE, "R_asrun")]        # 7 arms vs A0
-FAMILY_B = [a for a in ORDER if a not in (BASE, FULL, "R_asrun")]  # 6 arms vs A6
-SUPPLEMENTARY = ["R_asrun"]                                        # vs A6, reported apart
+FAMILY_B = [a for a in ORDER if a not in (BASE, FULL, "R_asrun")]  # 6 arms vs A7
+SUPPLEMENTARY = ["R_asrun"]                                        # vs A7, reported apart
 
 OLD_ID_MAP = {
     BASE: "A0 - same configuration and the same partition as the submitted figure",
@@ -163,9 +163,9 @@ OLD_ID_MAP = {
     "A3_semantic_prior": "A3 - same configuration",
     "A4_topology_semantic": "A4 - same configuration",
     "A5_semantic_final": "A5 - same configuration; value changes with the revised sparse term",
-    FULL: "A6 - same configuration; value changes with the revised sparse term",
-    "A7_full_no_gat": "new arm; no counterpart in the submitted figure",
-    "R_asrun": "the implementation behind the submitted A5/A6 values",
+    FULL: "A7 - same configuration; value changes with the revised sparse term",
+    "A6_full_no_gat": "new arm; no counterpart in the submitted figure",
+    "R_asrun": "the implementation behind the submitted A5/A7 values",
 }
 
 

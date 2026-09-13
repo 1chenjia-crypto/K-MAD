@@ -1,0 +1,37 @@
+number_id	section	metric	entity	dataset_or_disease	arm_or_module	numerator	denominator	value	extra	manuscript_text	status
+FIG2_HCC_KMAD	Results 3.1	supported/total	benchmark	HCC	K-MAD	109	258	0.4225	Wilson 36.4-48.4%	109/258 (42.3%)	PASS_ROUNDING
+FIG2_CRC_KMAD	Results 3.1	supported/total	benchmark	colorectal	K-MAD	56	154	0.3636	Wilson 29.2-44.2%	56/154 (36.4%)	PASS_EXACT
+FIG2_MEL_KMAD	Results 3.1	supported/total	benchmark	melanoma	K-MAD	103	428	0.2407	Wilson 20.3-28.3%	103/428 (24.1%)	PASS_ROUNDING
+FIG2_BASE_HCC	Results 3.1	top baseline fraction	benchmark	HCC	Louvain			0.3668		36.7%	PASS_ROUNDING
+FIG2_BASE_CRC	Results 3.1	top baseline fraction	benchmark	colorectal	ClusterONE			0.3214		32.1%	PASS_ROUNDING
+FIG2_BASE_MEL	Results 3.1	top baseline fraction	benchmark	melanoma	PPI-Leiden			0.1632		16.3%	PASS_ROUNDING
+FIG2_C1_ABS	Results 3.1	absolute supported	benchmark	all	ClusterONE	159/161/157				159, 161 and 157	PASS_EXACT
+FIG3_HCC_A6	Results 3.2/Fig3	supported/total	ablation	HCC	A6_full_no_gat	101	227	0.4449		0.445(101/227)	PASS_EXACT
+FIG3_HCC_A7	Results 3.2/Fig3	supported/total	ablation	HCC	A7_full_kmad	109	258	0.4225	qA 0.245	0.422(109/258)	PASS_EXACT
+FIG3_CRC_A6	Results 3.2/Fig3	supported/total	ablation	colorectal	A6_full_no_gat	79	197	0.4010		0.401(79/197)	PASS_EXACT
+FIG3_CRC_A7	Results 3.2/Fig3	supported/total	ablation	colorectal	A7_full_kmad	56	154	0.3636	qA 0.355	0.364(56/154)	PASS_EXACT
+FIG3_MEL_A6	Results 3.2/Fig3	supported/total	ablation	melanoma	A6_full_no_gat	104	516	0.2016		0.202(104/516)	PASS_EXACT
+FIG3_MEL_A7	Results 3.2/Fig3	supported/total	ablation	melanoma	A7_full_kmad	103	428	0.2407	qA 0.00753	0.241(103/428)	PASS_EXACT
+FAMB_MIN	Results 3.2	min family-B adjusted P	ablation	all	A7 vs A1-A6			0.4665		minimum, 0.466	PASS_ROUNDING
+NET_CANDIDATES	Results 3.3	candidate genes	network	HCC	-			605		605 candidate genes	PASS_EXACT
+NET_STRINGMAP	Results 3.3	STRING-mapped	network	HCC	-			543		543 mapped	PASS_EXACT
+NET_PREFILTER	Results 3.3	prefilter associations	network	HCC	-			19557		19,557	PASS_EXACT
+NET_HICONF	Results 3.3	nodes/edges	network	HCC	-	352	1070			352 nodes/1,070 edges	PASS_EXACT
+NET_NODEPRI	Results 3.3	nodes/edges	network	HCC	-	213	864			213 nodes/864 edges	PASS_EXACT
+NET_FINAL	Results 3.3	nodes/edges	network	HCC	-	195	752			195-node/752-edge	PASS_EXACT
+PART_ASSIGNED	Results 3.3	assigned genes	partition	HCC	12 retained modules	191	195	0.979	31.6% of 605	191 genes, 97.9%, 31.6%	SEE C1
+PART_UNASSIGNED	Results 3.3	unassigned genes	partition	HCC	-	4	195			four genes unassigned	SEE C1
+WEIGHT_SHARE	Results 3.5	within-module weight share	network	HCC	-			0.932		93.2%	PASS_EXACT
+TCGA_COHORT	Results 3.7	patients/deaths	survival	TCGA-LIHC	-	365	130			365 patients, 130 deaths	PASS_EXACT
+TCGA_CC	Results 3.7	complete case/events	survival	TCGA-LIHC	-	339	114			339 / 114	PASS_EXACT
+TCGA_HR	Results 3.7	hazard ratio	survival	TCGA-LIHC	cell-cycle execution			1.47	CI 1.18-1.83; BH 0.00652	HR 1.47	PASS_ROUNDING
+TCGA_SCHOEN	Results 3.7	Schoenfeld P	survival	TCGA-LIHC	cell-cycle execution			0.00114	global 0.0515	P = 0.00114	PASS_EXACT
+TCGA_LOGT	Results 3.7	log-time interaction P	survival	TCGA-LIHC	cell-cycle execution			0.129		P = 0.129	PASS_EXACT
+MOD_CELLCYCLE	Results 3.4	module size	module	HCC	cell-cycle execution	28				28 genes	PASS_EXACT
+MOD_CHECKPOINT	Results 3.4	module size	module	HCC	checkpoint regulation	6				6 genes	PASS_EXACT
+MOD_CORE	Results 3.4	consensus core	module	HCC	cross-method	19				shared 19-gene core	PASS_EXACT
+PERM_N	Results 3.5	permutations	network null	HCC	all 12	10000			seed 42	10,000 permutations	PASS_EXACT
+GSE63898_N	Methods/Results	samples	dataset	GSE63898	-	168	228		cirrhosis/HCC	168 / 228	PASS_EXACT
+GSE25097_N	Results 3.6	samples	dataset	GSE25097	-			6/40/243/268	healthy/cirr/adj/HCC	6, 40, 243, 268	PASS_EXACT
+DEG_SPLIT	Results 3.3	up/down	DE	GSE63898	-	156	449			156 up / 449 down	PASS_EXACT
+REL_TAG	Code availability	release tag	release	-	-			v2026.09.12-frozen	commit fa8933ca	v2026.09.12-frozen	PASS_EXACT

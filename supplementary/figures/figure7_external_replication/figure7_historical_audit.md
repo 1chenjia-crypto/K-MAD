@@ -19,7 +19,7 @@ Primary external contrast: **HCC (tumor, n = 268) versus cirrhosis (n = 40), unp
 
 ## 1B. Frozen module definitions
 
-- Current frozen manifest: `${KMAD_PROJECT_ROOT}/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A6/source_partitions/A6_full_kmad/all_modules.csv`
+- Current frozen manifest: `${KMAD_PROJECT_ROOT}/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A7/source_partitions/A7_full_kmad/all_modules.csv`
 - Current labels: `${KMAD_PROJECT_ROOT}/bib-kmad/revision_figures/figure5_cellcycle/module_id_to_final_label.tsv`
 
   [PASS] exactly 12 retained modules                                12 modules

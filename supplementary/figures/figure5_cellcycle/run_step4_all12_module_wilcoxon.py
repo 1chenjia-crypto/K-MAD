@@ -2,8 +2,8 @@
 """Step 4: cirrhosis vs HCC Wilcoxon rank-sum on the 12 frozen K-MAD module-expression
 scores, with Benjamini-Hochberg correction across the full 12-module family.
 Frozen scores are read unchanged; no module is recomputed or reselected."""
-import os
 from __future__ import print_function
+import os
 import csv, io, os
 import numpy as np
 from scipy.stats import mannwhitneyu

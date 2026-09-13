@@ -17,9 +17,9 @@
     "sample_info_sha256": "8f5b479790929de9943fd7f794eaba62e1f63b9144b9dd52bfcf757d7edd40fa"
   },
   "frozen_partition": {
-    "file": "${KMAD_PROJECT_ROOT}/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A6/source_partitions/A6_full_kmad/all_modules.csv",
+    "file": "${KMAD_PROJECT_ROOT}/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A7/source_partitions/A7_full_kmad/all_modules.csv",
     "sha256": "1f680ca72832c8169d0bccc425a9eeab08fd4a8522989dc428f08026d2238dd1",
-    "method": "K-MAD (A6_full_kmad)",
+    "method": "K-MAD (A7_full_kmad)",
     "leiden_resolution": 1.5,
     "seed": 42,
     "n_modules": 12,

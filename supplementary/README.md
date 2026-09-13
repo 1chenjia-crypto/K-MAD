@@ -18,7 +18,7 @@ does not touch it.
 | `ablation_sensitivity/` | component arms and sensitivity analyses (Figure 3) | arm runners, matched-node-set check |
 | `downstream/` | expression, network, external replication, survival (Figures 4–8) | GSE63898, GSE25097, TCGA-LIHC analyses |
 | `main_analysis/supplementary_tables/` | Supplementary Tables S1–S5 as published | the statistics the manuscript cites |
-| `main_analysis/figures/` | **Figures 1–3, from committed data** | `make_figures.py` + `source_data/` |
+| `main_analysis/figures/` | **Figures 2–3, from committed data** | `make_figures.py` + `source_data/` |
 | `main_analysis/code/` | the upstream analysis that produces those tables | `run_main_analysis.py`, `stats_main.py`, `arms_config.py` |
 | `textmining_sensitivity/` | STRING text-mining channel sensitivity | channel recombination + branch runner |
 | `figures/` | Figure 4–8 generation | per-figure directories |
@@ -28,7 +28,19 @@ statistics**, with a status column. Read it before running anything: several row
 are marked `needs licence-bound data`, and the map says which.
 `check_map.py` verifies that every path the map cites exists; CI runs it.
 
-Figures 1–3 need no downloads at all:
+## Component arms
+
+**A6 is the no-GAT variant; A7 is Full K-MAD.** `qA` compares A1–A7 against A0,
+`qB` compares A7 Full K-MAD against A1–A6. `main_analysis/` is authoritative and
+`check_arms.py` asserts the ids, both family reference arms and the frozen
+counts in CI.
+
+`benchmark/` and `ablation_sensitivity/` hold the upstream run records and now use
+the same identifiers. Specific result numbers are not repeated in this directory's
+documentation: the finalized values live in the manuscript and Supplementary
+Tables S1–S5, so the two cannot drift apart.
+
+Figures 2–3 need no downloads at all:
 
 ```bash
 cd supplementary/main_analysis/figures && python make_figures.py
@@ -71,17 +83,3 @@ and no file contains a machine-specific path. That is not the same as an
 end-to-end reproduction test, which is still outstanding — see
 `docs/REPRODUCTION.md`.
 
-## Status of the figure set
-
-The frozen primary pipeline is the GAT build. Figures 2 and 3 correspond to it.
-Figures 4c–4e, 6, 7 and 8a were generated from the earlier pre-GAT partition and
-are marked `REGENERATE` in `FIGURE_TABLE_MAP.tsv`. Concretely, the GAT partition
-assigns **193 of 195** genes to 12 modules where the earlier one assigned 191,
-the ECM/fibrosis and GH–IGF/JAK–STAT modules merge into one 32-gene module, the
-7-gene bile-acid module retains its size but loses all four bile-acid genes, and
-a new 4-gene module appears. The cell-cycle execution (28) and checkpoint
-regulation (6) modules are unchanged, so Figure 5 and the unadjusted survival
-statistics are unaffected.
-
-This is recorded here rather than left implicit, so that anyone comparing the
-committed figure scripts against the manuscript can see which rows are pending.

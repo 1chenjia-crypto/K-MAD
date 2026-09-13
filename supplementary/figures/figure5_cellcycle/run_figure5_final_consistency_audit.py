@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Final targeted consistency audit before freezing Figure 5 / Section 3.4."""
-import os
 from __future__ import print_function
+import os
 import csv, io, os, re, glob
 ROOT = os.environ.get("KMAD_PROJECT_ROOT", ".")
 OUT=os.path.join(ROOT,"bib-kmad/revision_figures/figure5_cellcycle")
@@ -15,9 +15,9 @@ TXT={p:rt(p) for p in FINAL}
 def load_part(p,mod):
     for r in csv.DictReader(io.open(p,encoding="utf-8-sig")):
         if r["Module"]==mod: return set(r["Genes"].split(";"))
-F=os.path.join(ROOT,"bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A6/source_partitions")
-K=load_part(os.path.join(F,"A6_full_kmad/all_modules.csv"),"seed42_r1_5_module_03")
-C=load_part(os.path.join(F,"A6_full_kmad/all_modules.csv"),"seed42_r1_5_module_11")
+F=os.path.join(ROOT,"bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A7/source_partitions")
+K=load_part(os.path.join(F,"A7_full_kmad/all_modules.csv"),"seed42_r1_5_module_03")
+C=load_part(os.path.join(F,"A7_full_kmad/all_modules.csv"),"seed42_r1_5_module_11")
 P=load_part(os.path.join(F,"A0_original_ppi_leiden/all_modules.csv"),"seed42_r1_5_module_03")
 M=set(x.strip() for x in io.open(os.path.join(ROOT,"runs/GSE63898_verify/cell_cycle/module/MCODE.txt"),encoding="utf-8-sig") if x.strip())
 

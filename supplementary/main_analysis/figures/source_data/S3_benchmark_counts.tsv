@@ -1,4 +1,4 @@
-scenario	method	run	modules	genes_assigned	genes_in_candidate_set	significant_pathways	supported_pathways	supported_fraction	wilson_low	wilson_high
+scenario	method	run	modules	genes_in_raw_communities	genes_in_candidate_set	significant_pathways	supported_pathways	supported_fraction	wilson_low	wilson_high
 HCC	K-MAD	GAT seed 42 / Leiden seed 42	12	193	193	258	109	0.4225	0.3638	0.4835
 HCC	ClusterONE	frozen partition	60	320	320	483	159	0.3292	0.2888	0.3723
 HCC	Louvain	frozen partition	16	338	338	259	95	0.3668	0.3104	0.427

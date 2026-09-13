@@ -44,7 +44,7 @@ Fairness rule:
 | MCODE | available_standardized_with_manual_parameter_verification | `${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/mcode` |
 | MCL | available_standardized | `${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/mcl` |
 | ClusterONE | available_standardized | `${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/clusterone` |
-| K-MAD | available_standardized | `${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation/A6_full_kmad` |
+| K-MAD | available_standardized | `${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation/A7_full_kmad` |
 
 MCODE note: user-provided Cytoscape MCODE raw module gene lists were found under
 `${KMAD_PROJECT_ROOT}/bib-kmad/benchmark/cirrhosis-hcc/mcode` and
@@ -264,9 +264,9 @@ These rules are frozen before evaluator execution:
 | Leiden | `A0_original_ppi_leiden/all_modules.csv` | `050c487d973b1922562bc04556f7664a5c5102a17b5ef0a673bf3e73094bfe23` |
 | Leiden | `A0_original_ppi_leiden/gene_membership.csv` | `de77cb3515f81cc6c165ff4f158a03a28619e1f3f717adabbe474a59dcaf6bb8` |
 | Leiden | `A0_original_ppi_leiden/aggregate_metrics.csv` | `4e8bcf74f4a6144fa0bb410d393b044c02432e9fc45fc6e9404c853be04f7faf` |
-| K-MAD | `A6_full_kmad/all_modules.csv` | `6d466c7ece25943d4f6a7730acaab0d7d7921c4a12dae91a1f193f9a85f43192` |
-| K-MAD | `A6_full_kmad/gene_membership.csv` | `e26d8b038da4e4c5635da606a5f1c1128fc38eaf729ffb130efb9c9838d73fb4` |
-| K-MAD | `A6_full_kmad/aggregate_metrics.csv` | `1c66b10f25bdb3b83799f8b8c40c090bab19452b5c600a64dccef40c85d3a733` |
+| K-MAD | `A7_full_kmad/all_modules.csv` | `6d466c7ece25943d4f6a7730acaab0d7d7921c4a12dae91a1f193f9a85f43192` |
+| K-MAD | `A7_full_kmad/gene_membership.csv` | `e26d8b038da4e4c5635da606a5f1c1128fc38eaf729ffb130efb9c9838d73fb4` |
+| K-MAD | `A7_full_kmad/aggregate_metrics.csv` | `1c66b10f25bdb3b83799f8b8c40c090bab19452b5c600a64dccef40c85d3a733` |
 | Louvain | `new_baseline/results/louvain/all_modules.csv` | `41c076075352282d018dfcc3f3386de3f85cc2983c0b5d1f4fba902247207e2e` |
 | MCL | `new_baseline/results/mcl/all_modules.csv` | `43befd4f35bb2286eff10ab0dd890e1623a4139788b7769cd84bc156f8e13603` |
 | ClusterONE | `new_baseline/results/clusterone/all_modules.csv` | `5e5f64d21c56cc68a005929381f902b6bbee98fe32e866aa767f5e774f795542` |

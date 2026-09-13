@@ -19,8 +19,8 @@ bg = pd.read_csv(OUT / "corrected_background_manifest.tsv", sep="\t")
 pb = pd.read_csv(OUT / "panel_b_corrected_plot_data.tsv", sep="\t")
 red = pd.read_csv(OUT / "corrected_functional_sublayer_term_redundancy.tsv", sep="\t").iloc[0]
 lab = pd.read_csv(FIG / "module_id_to_final_label.tsv", sep="\t")
-part = pd.read_csv(ROOT / "bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A6"
-                          "/source_partitions/A6_full_kmad/all_modules.csv", encoding="utf-8-sig")
+part = pd.read_csv(ROOT / "bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A7"
+                          "/source_partitions/A7_full_kmad/all_modules.csv", encoding="utf-8-sig")
 
 # Manuscript-facing text produced by this pass.
 FACING = [FIG / "figure5_step10_section_3_4_corrected.md",

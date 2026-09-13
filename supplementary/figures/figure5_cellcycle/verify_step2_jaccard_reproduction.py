@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-import os
 from __future__ import print_function
+import os
 import csv, io, os
 ROOT = os.environ.get("KMAD_HOME", ".")
 ENR=os.path.join(ROOT,"agent_protein/runs/GSE63898/DEWR_result_main/leiden/resolution_1_5/module_validation_step1/enrichment_results")

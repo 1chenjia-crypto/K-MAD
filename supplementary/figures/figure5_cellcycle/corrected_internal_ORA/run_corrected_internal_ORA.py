@@ -36,7 +36,7 @@ ROOT = Path(os.environ.get("KMAD_PROJECT_ROOT", "."))
 OUT = Path(__file__).resolve().parent
 OUT.mkdir(parents=True, exist_ok=True)
 
-A6 = ROOT / "bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A6/source_partitions/A6_full_kmad/all_modules.csv"
+A6 = ROOT / "bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A7/source_partitions/A7_full_kmad/all_modules.csv"
 GD = ROOT / "KMAP/resources/enrichment_db"
 LABELS = OUT.parent / "module_id_to_final_label.tsv"
 

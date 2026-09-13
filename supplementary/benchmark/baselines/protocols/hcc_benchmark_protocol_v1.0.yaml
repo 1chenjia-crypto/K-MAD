@@ -179,7 +179,7 @@ method_sources:
       raw_output_sha256: "02b33b3d4ba4eed4e6be84a7c2889a2351983155538c9be139767e223a237f20"
   K-MAD:
     status: "available_standardized"
-    source_dir: "${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation/A6_full_kmad"
+    source_dir: "${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation/A7_full_kmad"
     start_graph_nodes: 352
     start_graph_edges: 1070
     final_graph_nodes: 195
@@ -195,13 +195,13 @@ method_sources:
     dewr_protocol: "${KMAD_PROJECT_ROOT}/bib-kmad/protocols/ablation_protocol_v1.0.yaml"
     files:
       all_modules:
-        path: "${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation/A6_full_kmad/all_modules.csv"
+        path: "${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation/A7_full_kmad/all_modules.csv"
         sha256: "6d466c7ece25943d4f6a7730acaab0d7d7921c4a12dae91a1f193f9a85f43192"
       gene_membership:
-        path: "${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation/A6_full_kmad/gene_membership.csv"
+        path: "${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation/A7_full_kmad/gene_membership.csv"
         sha256: "e26d8b038da4e4c5635da606a5f1c1128fc38eaf729ffb130efb9c9838d73fb4"
       aggregate_metrics:
-        path: "${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation/A6_full_kmad/aggregate_metrics.csv"
+        path: "${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation/A7_full_kmad/aggregate_metrics.csv"
         sha256: "1c66b10f25bdb3b83799f8b8c40c090bab19452b5c600a64dccef40c85d3a733"
 
 standard_output_contract:

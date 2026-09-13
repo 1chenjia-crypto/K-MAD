@@ -354,7 +354,7 @@ Every plotted number traces to a frozen output. Mapping table:
 
 | Panel | Item | Frozen source | Traceable |
 |---|---|---|---|
-| a | K-MAD / PPI-Leiden module membership | `revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A6/source_partitions/{A6_full_kmad,A0_original_ppi_leiden}/all_modules.csv` | yes |
+| a | K-MAD / PPI-Leiden module membership | `revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A7/source_partitions/{A7_full_kmad,A0_original_ppi_leiden}/all_modules.csv` | yes |
 | a | MCODE membership | `runs/GSE63898_HCC_vs_Cirrhosis/mcode/mcode_modules/Cluster_1.txt` | yes |
 | a | all region counts and gene-difference statements | set operations, recorded in `panel_a_final_*.tsv` | yes |
 | b | bar adjusted *P* values | frozen E1 enrichment tables | yes |
@@ -466,7 +466,7 @@ boundary, not as evidence that K-MAD resolves every module more finely than exis
 
 **Figure 5. Cross-method comparison and functional characterization of the cell-cycle axis.**
 **(a)** Overlap of the corresponding cell-cycle modules recovered by three methods from the same
-GSE63898 differential-expression input: K-MAD (frozen partition `A6_full_kmad`,
+GSE63898 differential-expression input: K-MAD (frozen partition `A7_full_kmad`,
 `seed42_r1_5_module_03`, n = 28), PPI-Leiden (frozen baseline partition `A0_original_ppi_leiden`,
 `seed42_r1_5_module_03`, n = 39), and MCODE (`Cluster_1`, n = 20). Corresponding modules were
 matched across methods by their discovery-set functional annotation: for each method, the module

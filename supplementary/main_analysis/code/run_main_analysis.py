@@ -37,7 +37,7 @@ GAT_SEED, LEIDEN_SEED, RESOLUTION = 42, 42, 1.5
 # Figure 2, so the two figures report the identical number for that configuration.
 ARM_SOURCE = {"A1_node_priority": "C1_node_priority",
               "A2_topology_only": "C2_topology_only", "A3_semantic_prior": "C3_prior_only",
-              "A4_topology_semantic": "C4_no_sparse", "A7_full_no_gat": "C5_raw",
+              "A4_topology_semantic": "C4_no_sparse", "A6_full_no_gat": "C5_raw",
               AC.FULL: "C5_gat", "A5_semantic_final": "C6_semantic_only_gat",
               "R_asrun": "H_asrun"}
 
@@ -101,7 +101,7 @@ def main():
                 n_terms_changed_vs_full=len(AC.ARMS[arm]["changed"]),
                 single_component_ablation=(len(AC.ARMS[arm]["changed"]) == 1),
                 graph_nodes=nv, graph_edges=ne,
-                modules=len(mm), genes_assigned=len(genes),
+                modules=len(mm), genes_in_raw_communities=len(genes),
                 genes_in_candidate_set=len(genes & cand),
                 significant_pathways=s["unique_significant_pathways"],
                 supported_pathways=s["unique_supported_pathways"],
@@ -112,7 +112,7 @@ def main():
             if arm == AC.FULL:
                 bench_rows.append(dict(
                     scenario=LABEL[scen], method="K-MAD", run="GAT seed 42 / Leiden seed 42",
-                    modules=len(mm), genes_assigned=len(genes),
+                    modules=len(mm), genes_in_raw_communities=len(genes),
                     genes_in_candidate_set=len(genes & cand),
                     significant_pathways=s["unique_significant_pathways"],
                     supported_pathways=s["unique_supported_pathways"],
@@ -131,7 +131,7 @@ def main():
             genes = set().union(*[g for _, g in mods])
             bench_rows.append(dict(
                 scenario=LABEL[scen], method=method, run="frozen partition",
-                modules=len(mods), genes_assigned=len(genes),
+                modules=len(mods), genes_in_raw_communities=len(genes),
                 genes_in_candidate_set=len(genes & cand),
                 significant_pathways=s["unique_significant_pathways"],
                 supported_pathways=s["unique_supported_pathways"],

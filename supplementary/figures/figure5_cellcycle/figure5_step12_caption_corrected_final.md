@@ -8,7 +8,7 @@ whole figure.
 
 **Figure 5. Cross-method comparison and functional characterization of the cell-cycle axis.**
 **(a)** Overlap of the corresponding cell-cycle modules recovered by three methods from the same
-GSE63898 differential-expression input: K-MAD (frozen partition `A6_full_kmad`,
+GSE63898 differential-expression input: K-MAD (frozen partition `A7_full_kmad`,
 `seed42_r1_5_module_03`, n = 28), PPI-Leiden (frozen baseline partition `A0_original_ppi_leiden`,
 `seed42_r1_5_module_03`, n = 39), and MCODE (`Cluster_1`, n = 20). Corresponding modules were
 matched across methods by their discovery-set functional annotation (Methods); post hoc, the three

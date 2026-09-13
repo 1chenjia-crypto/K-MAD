@@ -23,7 +23,7 @@ Inputs are frozen manuscript-aligned files:
 - `A3_semantic_prior_only`: semantic prior only, `S_semantic_prior`.
 - `A4_topology_semantic_no_propagation`: DEWR fusion using semantic prior instead of propagated semantics.
 - `A5_semantic_propagation_only`: embedding-derived top-k semantic propagation only, `S_semantic_final`.
-- `A6_full_kmad`: full manuscript-aligned K-MAD, `W_final`.
+- `A7_full_kmad`: full manuscript-aligned K-MAD, `W_final`.
 
 Note: The submitted implementation uses embedding-derived top-k semantic
 propagation rather than a trainable GAT call. Therefore the reviewer-requested

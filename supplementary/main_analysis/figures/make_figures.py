@@ -98,29 +98,45 @@ def benchmark():
 
 def ablation():
     d=pd.read_csv(TABLES/'S4_ablation_counts.tsv',sep='\t'); st=pd.read_csv(TABLES/'S4_ablation_statistics.tsv',sep='\t')
-    names=['A0  PPI-Leiden','A1  Node priority','A2  Topology only','A3  Semantic prior',
-           'A4  No sparse term','A5  Semantic only','A6  Full K-MAD','A7  No GAT']
-    ids=sorted(d.arm.unique())
-    fig=plt.figure(figsize=(12.5,9.8));gs=fig.add_gridspec(3,2,width_ratios=[2.4,1.3],hspace=.62,wspace=.10)
+    # Explicit arm_id -> display label.  Never derive the row order from
+    # sorted(); a rename would then silently move a label onto another arm's
+    # data.  A6 is the no-GAT variant, A7 is the complete framework.
+    ARM_DISPLAY=[('A0_baseline','A0  PPI-Leiden'),('A1_node_priority','A1  Node priority'),
+                 ('A2_topology_only','A2  Topology only'),('A3_semantic_prior','A3  Semantic prior'),
+                 ('A4_topology_semantic','A4  No sparse term'),('A5_semantic_final','A5  Semantic only'),
+                 ('A6_full_no_gat','A6  no-GAT'),('A7_full_kmad','A7  Full K-MAD')]
+    FULL_ARM='A7_full_kmad'
+    ids=[a for a,_ in ARM_DISPLAY];names=[n for _,n in ARM_DISPLAY]
+    unknown=set(d.arm.unique())-set(ids)-{'R_asrun'}
+    if unknown:raise SystemExit('unmapped arm ids in S4: %s'%sorted(unknown))
+    missing=set(ids)-set(d.arm.unique())
+    if missing:raise SystemExit('arm ids missing from S4: %s'%sorted(missing))
+    # Submitted layout: fraction + Wilson 95% CI + supported/total only.
+    # Exact qA/qB values live in Supplementary Table S4 and are deliberately not
+    # drawn here, so the regenerated figure matches the submitted Figure 3.
+    fig,axes=plt.subplots(3,1,figsize=(12.0,11.4))
     for j,(sc,title) in enumerate(zip(SC,LABEL)):
-        ax=fig.add_subplot(gs[j,0]);tab=fig.add_subplot(gs[j,1]);tab.axis('off')
-        ax.set(yticks=range(8),yticklabels=names,xlim=(0,.52),ylim=(7.65,-.75),xticks=[0,.1,.2,.3,.4,.5])
-        ax.set_title(f'{chr(97+j)}   {title}',loc='left',fontweight='bold',fontsize=12,pad=12)
-        tab.set(xlim=(0,1),ylim=(7.65,-.75))
-        for x,txt in [(.14,'Supported/total'),(.52,'qA'),(.84,'qB')]:tab.text(x,-.72,txt,ha='center',va='bottom',fontsize=10,fontweight='bold')
-        for i,arm in enumerate(ids):
-            r=d[(d.scenario==sc)&(d.arm==arm)].iloc[0];p=r.supported_pathways/r.significant_pathways;lo,hi=wilson(r.supported_pathways,r.significant_pathways)
-            if i==6:
-                ax.axhspan(i-.42,i+.42,color='#FAECE7',zorder=0);tab.axhspan(i-.42,i+.42,color='#FAECE7',zorder=0)
-            ax.errorbar(p,i,xerr=[[p-lo],[hi-p]],fmt='o',color=RED if i==6 else BLUE,markersize=5,capsize=3,lw=1.2)
-            qa=st[(st.scenario==sc)&(st.family_id=='A')&(st.method_a==arm)]
-            qb=st[(st.scenario==sc)&(st.family_id=='B')&(st.method_b==arm)]
-            tab.text(.14,i,f'{int(r.supported_pathways)}/{int(r.significant_pathways)}',ha='center',va='center')
-            for x,q in [(.52,None if qa.empty else qa.iloc[0].p_bh),(.84,None if qb.empty else qb.iloc[0].p_bh)]:
-                tab.text(x,i,qstr(q),ha='center',va='center',fontweight='bold' if q is not None and q<.05 else 'normal')
-        ax.xaxis.set_major_formatter(PercentFormatter(1,decimals=0));ax.set_xlabel('Disease-supported fraction')
-        ax.spines['left'].set_visible(False);ax.tick_params(axis='y',length=0);ax.grid(axis='x',alpha=.15);ax.set_axisbelow(True)
-    fig.subplots_adjust(left=.20,right=.96,top=.95,bottom=.07)
+        ax=axes[j]
+        vals=[]
+        for arm in ids:
+            r=d[(d.scenario==sc)&(d.arm==arm)].iloc[0]
+            p=r.supported_pathways/r.significant_pathways
+            lo,hi=wilson(r.supported_pathways,r.significant_pathways)
+            vals.append((p,lo,hi,int(r.supported_pathways),int(r.significant_pathways)))
+        lo_all=min(v[1] for v in vals);hi_all=max(v[2] for v in vals);pad=(hi_all-lo_all)*.16
+        ax.set(yticks=range(8),yticklabels=names,ylim=(7.7,-.9),xlim=(lo_all-pad,hi_all+pad))
+        ax.set_title(f'{chr(97+j)}   {title}',loc='left',fontweight='bold',fontsize=13,pad=14)
+        for i,(p,lo,hi,sup,tot) in enumerate(vals):
+            arm=ids[i]
+            ax.errorbar(p,i,xerr=[[p-lo],[hi-p]],fmt='o',
+                        color=RED if arm==FULL_ARM else BLUE,markersize=6,capsize=3.5,lw=1.3)
+            ax.annotate(f'{p:.3f}({sup}/{tot})',(p,i),textcoords='offset points',
+                        xytext=(0,9),ha='center',fontsize=9.5)
+        ax.set_xlabel('Supported-pathway fraction (Wilson 95% CI)')
+        ax.spines['left'].set_visible(False);ax.spines['top'].set_visible(False)
+        ax.spines['right'].set_visible(False)
+        ax.tick_params(axis='y',length=0);ax.grid(axis='x',alpha=.18);ax.set_axisbelow(True)
+    fig.tight_layout(h_pad=2.6)
     save(fig,'Figure_3_component_ablations')
 
 if __name__=='__main__':

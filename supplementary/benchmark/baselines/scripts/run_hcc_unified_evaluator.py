@@ -31,7 +31,7 @@ MODULE_SOURCES = {
         "resolution": 1.5,
     },
     "K-MAD": {
-        "path": os.path.join(ROOT, "bib-kmad", "results", "ablation", "A6_full_kmad", "all_modules.csv"),
+        "path": os.path.join(ROOT, "bib-kmad", "results", "ablation", "A7_full_kmad", "all_modules.csv"),
         "resolution": 1.5,
     },
     "Louvain": {

@@ -10,11 +10,11 @@
   "candidate_universe_file": "${KMAD_PROJECT_ROOT}/GSE63898_cirrhosis_hcc/GSE63898_sig_genes_p0.01_logFC1.0.csv",
   "candidate_universe_gene_count": 605,
   "input_files": {
-    "kmad_partition": "${KMAD_PROJECT_ROOT}/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A6/source_partitions/A6_full_kmad/all_modules.csv",
-    "kmad_aggregate": "${KMAD_PROJECT_ROOT}/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A6/source_partitions/A6_full_kmad/aggregate_metrics.csv",
+    "kmad_partition": "${KMAD_PROJECT_ROOT}/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A7/source_partitions/A7_full_kmad/all_modules.csv",
+    "kmad_aggregate": "${KMAD_PROJECT_ROOT}/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A7/source_partitions/A7_full_kmad/aggregate_metrics.csv",
     "baseline_dirs": {
-      "K-MAD": "${KMAD_PROJECT_ROOT}/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A6/source_partitions/A6_full_kmad",
-      "PPI-Leiden": "${KMAD_PROJECT_ROOT}/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A6/source_partitions/A0_original_ppi_leiden",
+      "K-MAD": "${KMAD_PROJECT_ROOT}/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A7/source_partitions/A7_full_kmad",
+      "PPI-Leiden": "${KMAD_PROJECT_ROOT}/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A7/source_partitions/A0_original_ppi_leiden",
       "Louvain": "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/louvain",
       "MCL": "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/mcl",
       "ClusterONE": "${KMAD_PROJECT_ROOT}/bib-kmad/new_baseline/results/clusterone",

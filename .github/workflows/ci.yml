@@ -55,3 +55,8 @@ jobs:
 
       - name: Every path in FIGURE_TABLE_MAP.tsv resolves
         run: python supplementary/check_map.py
+
+      # A6 = no-GAT, A7 = Full K-MAD. Pins the arm ids, both comparison-family
+      # reference arms, and the counts, so a label-only edit cannot pass.
+      - name: Component-arm convention
+        run: python supplementary/check_arms.py

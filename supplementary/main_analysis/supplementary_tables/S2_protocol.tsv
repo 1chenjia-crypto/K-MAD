@@ -62,8 +62,8 @@ ablation / mapping / A2_topology_only	C2_topology_only	configs/PRIMARY_PROTOCOL.
 ablation / mapping / A3_semantic_prior	C3_prior_only	configs/PRIMARY_PROTOCOL.json
 ablation / mapping / A4_topology_semantic	C4_no_sparse	configs/PRIMARY_PROTOCOL.json
 ablation / mapping / A5_semantic_final	C6_semantic_only_gat	configs/PRIMARY_PROTOCOL.json
-ablation / mapping / A6_full_kmad	C5_gat	configs/PRIMARY_PROTOCOL.json
-ablation / mapping / A7_full_no_gat	C5_raw	configs/PRIMARY_PROTOCOL.json
+ablation / mapping / A7_full_kmad	C5_gat	configs/PRIMARY_PROTOCOL.json
+ablation / mapping / A6_full_no_gat	C5_raw	configs/PRIMARY_PROTOCOL.json
 ablation / family_A	A1-A7 vs A0; BH across seven comparisons per disease	configs/PRIMARY_PROTOCOL.json
 ablation / family_B	A6 vs A1-A5 and A7; BH across six comparisons per disease	configs/PRIMARY_PROTOCOL.json
 Baseline run records	Per-method commands, parameters, versions and input hashes	configs/BASELINE_RUN_RECORDS.json

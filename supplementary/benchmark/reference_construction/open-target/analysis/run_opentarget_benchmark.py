@@ -64,7 +64,7 @@ METHOD_ORDER = ["K-MAD", "Leiden", "Louvain", "MCODE", "MCL", "ClusterONE"]
 
 METHOD_MODULE_SOURCES = {
     "K-MAD": {
-        "path": BIB_ROOT / "results" / "ablation" / "A6_full_kmad" / "all_modules.csv",
+        "path": BIB_ROOT / "results" / "ablation" / "A7_full_kmad" / "all_modules.csv",
         "resolution": 1.5,
     },
     "Leiden": {

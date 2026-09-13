@@ -3,8 +3,8 @@
 
 Reads frozen enrichment tables only; nothing is recomputed upstream and no file is modified.
 """
-import os
 from __future__ import print_function
+import os
 import csv, io, os
 from scipy.stats import hypergeom
 from scipy.optimize import brentq

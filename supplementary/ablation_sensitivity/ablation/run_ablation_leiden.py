@@ -260,7 +260,7 @@ def build_ablation_edges(cfg):
     )
     ablations.append(
         (
-            "A6_full_kmad",
+            "A7_full_kmad",
             "Full manuscript-aligned K-MAD edge weights W_final.",
             dewr_weighted_edges(dewr, "W_final", normalize=False),
         )

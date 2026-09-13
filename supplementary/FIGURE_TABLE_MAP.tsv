@@ -3,7 +3,7 @@ Figure 1	K-MAD framework schematic	main_analysis/figures/make_figures.py	drawn p
 Figure 2a	Supported-pathway fraction, 6 methods x 3 scenarios, Wilson 95% CI	main_analysis/figures/make_figures.py	main_analysis/supplementary_tables/S3_benchmark_counts.tsv	reproduces from a clean clone
 Figure 2b	BH-adjusted Fisher P, K-MAD vs 5 baselines	main_analysis/figures/make_figures.py	main_analysis/supplementary_tables/S3_benchmark_statistics.tsv	reproduces from a clean clone
 Figure 2 (upstream)	the benchmark that generates the Figure 2 counts	benchmark/run_frozen_evaluation.py	requires Reactome, Open Targets 26.06, six method partitions	needs licence-bound data - see docs/RESOURCES.md
-Figure 3a-c	Ablation arms A0-A7, three scenarios	main_analysis/figures/make_figures.py	main_analysis/supplementary_tables/S4_ablation_counts.tsv, S4_ablation_statistics.tsv, S4_arm_definitions.tsv	reproduces from a clean clone
+Figure 3a-c	Ablation arms A0-A7 (A6 = no-GAT, A7 = Full K-MAD), three scenarios	main_analysis/figures/make_figures.py	main_analysis/supplementary_tables/S4_ablation_counts.tsv, S4_ablation_statistics.tsv, S4_arm_definitions.tsv	reproduces from a clean clone
 Figure 3 (upstream)	arm configurations and per-arm partitions	main_analysis/code/arms_config.py, main_analysis/code/run_main_analysis.py	requires the frozen scenario bundles	needs licence-bound data - see docs/RESOURCES.md
 Figure 4a	Volcano plot of differentially expressed genes	figures/figure4_final_v4/	GSE63898 limma contrast	needs the GEO expression matrix
 Figure 4b	Network reduction cascade 605/543/19,557/352/1,070/213/864/195/752	figures/figure4_final_v4/	frozen run manifest	numbers verified against the frozen manifest
@@ -16,6 +16,6 @@ Supplementary text-mining figure	STRING text-mining channel sensitivity	textmini
 Table S1	Core method parameters	main_analysis/code/run_main_analysis.py	main_analysis/supplementary_tables/S1_core_parameters.tsv	included
 Table S2	Frozen primary protocol	main_analysis/code/run_main_analysis.py	main_analysis/supplementary_tables/S2_protocol.tsv	included
 Table S3	Benchmark counts and significance	main_analysis/code/stats_main.py	main_analysis/supplementary_tables/S3_benchmark_counts.tsv, S3_benchmark_statistics.tsv	included
-Table S4	Ablation counts, significance and arm definitions	main_analysis/code/stats_main.py	main_analysis/supplementary_tables/S4_ablation_counts.tsv, S4_ablation_statistics.tsv, S4_arm_definitions.tsv	included
+Table S4	Ablation counts, significance and arm definitions (qA = A1-A7 vs A0; qB = A7 Full K-MAD vs A1-A6)	main_analysis/code/stats_main.py	main_analysis/supplementary_tables/S4_ablation_counts.tsv, S4_ablation_statistics.tsv, S4_arm_definitions.tsv	included
 Table S5 (seed/resolution)	GAT seed, Leiden seed and resolution sensitivity	main_analysis/code/run_sensitivity.py	main_analysis/supplementary_tables/S5_gat_seed.tsv, S5_leiden_seed.tsv, S5_resolution.tsv	included
 Table S5 (text mining)	STRING text-mining branch results and partition agreement	main_analysis/code/run_sensitivity.py	main_analysis/supplementary_tables/S5_string_branches.tsv, S5_string_statistics.tsv, S5_string_partition_agreement.tsv, S5_string_module_mapping.tsv	included

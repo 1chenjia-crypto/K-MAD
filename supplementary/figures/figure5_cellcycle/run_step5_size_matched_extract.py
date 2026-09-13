@@ -2,8 +2,8 @@
 """Step 5: extract frozen C5 size-matched statistics for the two Figure 5 modules.
 Reads frozen outputs only; nothing is recomputed. Quantities absent from the frozen
 tables are written as 'not available in frozen output'."""
-import os
 from __future__ import print_function
+import os
 import csv, io, os
 ROOT = os.environ.get("KMAD_HOME", ".")
 C5=os.path.join(ROOT,"agent_protein/bib-kmad/benchmark/revision_c5")

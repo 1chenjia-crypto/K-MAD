@@ -1,9 +1,9 @@
 {
   "task": "Reviewer 2 Major Concern 5 functional sublayer quantitative evaluation",
   "timestamp": "2026-09-03T17:23:08.126048",
-  "module_definitions": "${KMAD_PROJECT_ROOT}/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A6/source_partitions/A6_full_kmad/all_modules.csv",
+  "module_definitions": "${KMAD_PROJECT_ROOT}/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A7/source_partitions/A7_full_kmad/all_modules.csv",
   "fixed_partition": {
-    "ablation": "A6_full_kmad",
+    "ablation": "A7_full_kmad",
     "seed": 42,
     "leiden_resolution": 1.5,
     "no_module_discovery_rerun": true,

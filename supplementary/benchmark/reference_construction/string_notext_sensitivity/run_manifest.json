@@ -7,7 +7,7 @@
     "audit_edge_detail": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark-dataset/string_channel_audit/core752_edge_channel_details.tsv",
     "primary_config": "${KMAD_PROJECT_ROOT}/runs/GSE63898/DEWR_result_main/dewr_main_config.json",
     "primary_dewr_edges": "${KMAD_PROJECT_ROOT}/runs/GSE63898/DEWR_result_main/dewr_main_reconstructed_edges.csv",
-    "primary_a6_modules": "${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation/A6_full_kmad/all_modules.csv",
+    "primary_a6_modules": "${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation/A7_full_kmad/all_modules.csv",
     "primary_functional_labels": "${KMAD_PROJECT_ROOT}/runs/GSE63898/DEWR_result_main/leiden/resolution_1_5/module_validation_step1/module_functional_labels.csv",
     "frozen_benchmark_summary": "${KMAD_PROJECT_ROOT}/bib-kmad/benchmark-dataset/open-target/corepeel_highconf_ablation_benchmark/ablation_corepeel_highconf_pathway_summary.tsv",
     "reactome_gmt": "${KMAD_PROJECT_ROOT}/KMAP/resources/enrichment_db/Reactome_2022.gmt",

@@ -10,7 +10,7 @@ random seed and statistical procedure are untouched; every number is read from
 | Item | Value | Source |
 |---|---|---|
 | Network | 195 nodes / 752 edges, weight `W_final` | `runs/PPI_verify/module/dewr_main_reconstructed_edges.csv` (sha256 in the manifest) |
-| Partition | 12 retained K-MAD modules, 191 assigned genes | `revision_frozen_benchmark_r1_5_20260901/.../A6_full_kmad/all_modules.csv` |
+| Partition | 12 retained K-MAD modules, 191 assigned genes | `revision_frozen_benchmark_r1_5_20260901/.../A7_full_kmad/all_modules.csv` |
 | Statistic | weighted module density = Σ internal `W_final` / number of possible undirected within-module pairs | frozen |
 | Primary null | 10,000 degree-matched permutations | `degree_matched_density_null_all_modules.tsv` |
 | Sensitivity null | 10,000 strength-matched permutations | `strength_matched_density_null_all_modules.tsv` |

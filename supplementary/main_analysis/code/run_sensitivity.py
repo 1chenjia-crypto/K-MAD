@@ -48,7 +48,7 @@ def score(sc, pairs, w, scen, pathways, universe, seed=42, res=1.5):
     mods, _, _ = core.leiden_partition(_PairView(sc, pairs), w, seed=seed, resolution=res)
     mm = [("M%02d" % (i + 1), set(m)) for i, m in enumerate(mods)]
     s, _ = evaluate.evaluate(mm, scen, pathways, universe)
-    return dict(modules=len(mm), genes_assigned=sum(len(g) for _, g in mm),
+    return dict(modules=len(mm), genes_in_raw_communities=sum(len(g) for _, g in mm),
                 significant_pathways=s["unique_significant_pathways"],
                 supported_pathways=s["unique_supported_pathways"],
                 supported_fraction=round(s["supported_fraction"], 4))
@@ -60,7 +60,7 @@ def summarise(df, keys, label):
         vals = vals if isinstance(vals, tuple) else (vals,)
         r = dict(zip(keys, vals))
         r.update(row_type="SUMMARY (median; min-max)", n_runs=len(g))
-        for c in ["modules", "genes_assigned", "significant_pathways",
+        for c in ["modules", "genes_in_raw_communities", "significant_pathways",
                   "supported_pathways", "supported_fraction"]:
             r[c] = "%.4g (%.4g-%.4g)" % (np.median(g[c]), g[c].min(), g[c].max())
         r["summary_of"] = label
@@ -89,7 +89,7 @@ def main():
         # ---- S2: Leiden seed, on each arm's own primary graph ---------------------
         for arm, key, note in ((AC.FULL, "C5_gat", "GAT seed 42 graph"),
                                ("A4_topology_semantic", "C4_no_sparse", "deterministic graph"),
-                               ("A7_full_no_gat", "C5_raw", "deterministic graph")):
+                               ("A6_full_no_gat", "C5_raw", "deterministic graph")):
             for ls in core.LEIDEN_SEEDS:
                 r = score(sc, w42[key][0], w42[key][1], scen, pathways, universe, seed=ls)
                 r.update(scenario=LABEL[scen], arm=arm, graph=note, leiden_seed=ls,

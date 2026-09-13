@@ -34,7 +34,7 @@ ABLATION_ORDER = [
     "A3_semantic_prior_only",
     "A4_topology_semantic_no_propagation",
     "A5_semantic_propagation_only",
-    "A6_full_kmad",
+    "A7_full_kmad",
 ]
 
 ABLATION_LABELS = {
@@ -44,7 +44,7 @@ ABLATION_LABELS = {
     "A3_semantic_prior_only": "A3 semantic-prior only",
     "A4_topology_semantic_no_propagation": "A4 topology+semantic no propagation",
     "A5_semantic_propagation_only": "A5 semantic propagation only",
-    "A6_full_kmad": "A6 full K-MAD",
+    "A7_full_kmad": "A7 full K-MAD",
 }
 
 
@@ -205,9 +205,9 @@ def run_benchmark(helpers, modules: pd.DataFrame, reactome_sets: list[dict], ref
 
 def build_contrast_summary(summary: pd.DataFrame) -> pd.DataFrame:
     rows = []
-    full = summary[summary["method"].eq("A6_full_kmad")]
+    full = summary[summary["method"].eq("A7_full_kmad")]
     for comparator in ABLATION_ORDER:
-        if comparator == "A6_full_kmad":
+        if comparator == "A7_full_kmad":
             continue
         comp = summary[summary["method"].eq(comparator)]
         for disease in ["HCC", "Cirrhosis"]:
@@ -215,7 +215,7 @@ def build_contrast_summary(summary: pd.DataFrame) -> pd.DataFrame:
             c = comp[comp["disease"].eq(disease)].iloc[0]
             rows.append(
                 {
-                    "contrast": f"A6_full_kmad_vs_{comparator}",
+                    "contrast": f"A7_full_kmad_vs_{comparator}",
                     "comparator": comparator,
                     "comparator_label": ABLATION_LABELS[comparator],
                     "disease": disease,
@@ -260,7 +260,7 @@ def main() -> int:
             "Reactome enrichment background: 605 GSE63898 candidate genes.",
             "Significant pathway: module-Reactome BH FDR < 0.05.",
             "Disease-supported pathway: significant Reactome pathway containing at least two complete Open Targets local high-confidence disease genes.",
-            "Primary contrast: A6 full K-MAD vs A2 topology-only DEWR for the contribution of semantic knowledge in the final K-MAD design.",
+            "Primary contrast: A7 full K-MAD vs A2 topology-only DEWR for the contribution of semantic knowledge in the final K-MAD design.",
         ]
     )
     (OUT_DIR / "README.md").write_text(readme + "\n", encoding="utf-8")

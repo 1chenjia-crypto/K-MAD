@@ -10,7 +10,7 @@
       "resolution": 1.5
     },
     "K-MAD": {
-      "path": "${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation/A6_full_kmad/all_modules.csv",
+      "path": "${KMAD_PROJECT_ROOT}/bib-kmad/results/ablation/A7_full_kmad/all_modules.csv",
       "resolution": 1.5
     },
     "Louvain": {

@@ -26,7 +26,7 @@ SEED = 42
 os.makedirs(OUT, exist_ok=True)
 cfg = json.load(open(A.DEWR_CONFIG, encoding="utf-8"))
 ablations = A.build_ablation_edges(cfg)
-name, desc, edges = [a for a in ablations if a[0] == "A6_full_kmad"][0]
+name, desc, edges = [a for a in ablations if a[0] == "A7_full_kmad"][0]
 print("A6 edge set: %d edges, %d nodes"
       % (len(edges), len(set(edges.gene1) | set(edges.gene2))))
 print("min_module_size = %d (frozen default)" % A.MIN_MODULE_SIZE)

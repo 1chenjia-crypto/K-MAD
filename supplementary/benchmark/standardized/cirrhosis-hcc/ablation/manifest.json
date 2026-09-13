@@ -13,7 +13,7 @@
     "A3_semantic_prior_only",
     "A4_topology_semantic_no_propagation",
     "A5_semantic_propagation_only",
-    "A6_full_kmad"
+    "A7_full_kmad"
   ],
   "A0": "original PPI-Leiden",
   "A6": "full K-MAD"

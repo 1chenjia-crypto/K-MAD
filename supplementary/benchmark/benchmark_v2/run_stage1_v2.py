@@ -57,7 +57,7 @@ def wilson(k,n):
 def main():
     h = BK/'results/ablation'; c = BK/'benchmark-v2/scenarios/colorectal_adenoma_adenocarcinoma'
     frozen = ROOT/'runs/colorectal_adenoma_colorectal_adenocarcinoma_adenoma_carcinoma_sequence_20260828_150607/benchmark_frozen_audit/GSE20916_resolution_1_5_full_partition_membership.tsv'
-    H = {'K-MAD':modules(h/'A6_full_kmad/all_modules.csv','K-MAD',1.5),'PPI-Leiden':modules(h/'A0_original_ppi_leiden/all_modules.csv','PPI-Leiden',1.5),'Louvain':modules(BK/'new_baseline/results/louvain/all_modules.csv','Louvain'),'MCL':modules(BK/'new_baseline/results/mcl/all_modules.csv','MCL'),'ClusterONE':modules(BK/'new_baseline/results/clusterone/all_modules.csv','ClusterONE')}
+    H = {'K-MAD':modules(h/'A7_full_kmad/all_modules.csv','K-MAD',1.5),'PPI-Leiden':modules(h/'A0_original_ppi_leiden/all_modules.csv','PPI-Leiden',1.5),'Louvain':modules(BK/'new_baseline/results/louvain/all_modules.csv','Louvain'),'MCL':modules(BK/'new_baseline/results/mcl/all_modules.csv','MCL'),'ClusterONE':modules(BK/'new_baseline/results/clusterone/all_modules.csv','ClusterONE')}
     C = {'K-MAD':kmad(frozen)}
     for m in ('PPI-Leiden','Louvain','MCL','ClusterONE'): C[m]=modules(c/m.lower().replace('-','_')/'all_modules.csv',m)
     C['MCODE']=mcode_dir(ROOT/'multi-disease/colorectal-adenoma/mcode-module')

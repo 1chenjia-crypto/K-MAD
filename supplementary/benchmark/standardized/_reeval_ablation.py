@@ -24,13 +24,13 @@ os.makedirs(OUTDIR, exist_ok=True)
 
 ORDER = ["A0_original_ppi_leiden", "A1_node_priority_only", "A2_topology_only_dewr",
          "A3_semantic_prior_only", "A4_topology_semantic_no_propagation",
-         "A5_semantic_propagation_only", "A6_full_kmad"]
+         "A5_semantic_propagation_only", "A7_full_kmad"]
 
 
 def load_ablation_modules():
     tsv = R.ROOT + "/bib-kmad/revision_frozen_benchmark_r1_5_20260901/09_tables/complete_module_level_benchmark.tsv"
     d = pd.read_csv(tsv, sep="\t")
-    d = d[d.analysis_group == "ablation_A0_A6"]
+    d = d[d.analysis_group == "ablation_A0_A7"]
     out = {}
     for cond, g in d.groupby("condition"):
         mods = {}
@@ -80,7 +80,7 @@ def main():
             "rank_by_fraction", "rank_by_absolute",
             "delta_fraction_vs_A0", "delta_absolute_vs_A0",
             "delta_fraction_vs_prev", "delta_absolute_vs_prev"]
-    df[cols].to_csv(f"{OUTDIR}/ablation_A0_A6_C_reference_HCC.tsv", sep="\t", index=False)
+    df[cols].to_csv(f"{OUTDIR}/ablation_A0_A7_C_reference_HCC.tsv", sep="\t", index=False)
 
     with open(f"{OUTDIR}/manifest.json", "w") as fh:
         json.dump({"analysis": "A0-A6 component ablation RE-EVALUATED under final benchmark",
@@ -94,7 +94,7 @@ def main():
 
     print("\n" + df[["variant", "modules", "unique_significant_pathways", "unique_supported_pathways",
                      "supported_fraction", "rank_by_fraction", "delta_fraction_vs_A0", "delta_fraction_vs_prev"]].to_string(index=False))
-    print(f"\nWrote {OUTDIR}/ablation_A0_A6_C_reference_HCC.tsv")
+    print(f"\nWrote {OUTDIR}/ablation_A0_A7_C_reference_HCC.tsv")
 
 
 if __name__ == "__main__":

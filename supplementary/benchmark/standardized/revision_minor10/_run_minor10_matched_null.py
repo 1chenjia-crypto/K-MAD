@@ -24,7 +24,7 @@ NULLDIR = os.path.join(OUT, "null_distributions")
 os.makedirs(NULLDIR, exist_ok=True)
 
 EDGE_FILE   = os.path.join(BASE, "runs/PPI_verify/module/dewr_main_reconstructed_edges.csv")
-FROZEN      = os.path.join(BASE, "bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A6/source_partitions/A6_full_kmad/all_modules.csv")
+FROZEN      = os.path.join(BASE, "bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A7/source_partitions/A7_full_kmad/all_modules.csv")
 HIST_PERM   = os.path.join(BASE, "runs/PPI_verify/module/ppi_module_structure_results/permutation_results.csv")
 ORIG_SCRIPT = os.path.join(BASE, "runs/PPI_verify/code/ppi_module_structure_analysis.py")
 
@@ -360,7 +360,7 @@ manifest = {
     },
     "frozen_module_membership": {
         "path": FROZEN, "sha256": sha256(FROZEN),
-        "method": "A6_full_kmad", "leiden_resolution": 1.5, "partition_seed": 42,
+        "method": "A7_full_kmad", "leiden_resolution": 1.5, "partition_seed": 42,
         "n_modules": len(module_ids), "n_assigned_genes": int(sum(len(v) for v in modules.values())),
         "genes_absent_from_network": 0,
         "modules_analysed": "all 12 retained modules (not only the 5 representative modules)",

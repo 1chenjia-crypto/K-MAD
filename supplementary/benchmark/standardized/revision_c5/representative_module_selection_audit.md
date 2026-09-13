@@ -4,9 +4,9 @@
 This audit uses existing frozen outputs only. No K-MAD discovery, clustering, module membership, covariate selection, or manuscript/response text was modified.
 
 ## Frozen primary partition
-- Frozen K-MAD partition: `${KMAD_PROJECT_ROOT}/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A6/source_partitions/A6_full_kmad/all_modules.csv`
+- Frozen K-MAD partition: `${KMAD_PROJECT_ROOT}/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A7/source_partitions/A7_full_kmad/all_modules.csv`
 - Resolution: 1.5; seed: 42.
-- Frozen DEWR/input network evidence: `${KMAD_PROJECT_ROOT}/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A6/source_partitions/A6_full_kmad/aggregate_metrics.csv`.
+- Frozen DEWR/input network evidence: `${KMAD_PROJECT_ROOT}/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A7/source_partitions/A7_full_kmad/aggregate_metrics.csv`.
 - Candidate universe: `${KMAD_PROJECT_ROOT}/GSE63898_cirrhosis_hcc/GSE63898_sig_genes_p0.01_logFC1.0.csv` with 605 unique genes.
 - K-MAD network size: 195 nodes / 752 edges.
 - K-MAD retained modules: 12; assigned genes: 191; unassigned genes: 414.

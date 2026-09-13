@@ -19,7 +19,7 @@
   "reference": "C direct disease-specific, HCC (MONDO_0007256), OT release 26.06, 120 genes",
   "sanity_check": {
     "resolution": 1.5,
-    "membership_identical_to_frozen_A6_full_kmad": true,
+    "membership_identical_to_frozen_A7_full_kmad": true,
     "reproduces_237_102_0.430": true
   },
   "leiden_env": "python3.11 + bib-kmad/pydeps (igraph 0.11.6, leidenalg 0.10.2)",

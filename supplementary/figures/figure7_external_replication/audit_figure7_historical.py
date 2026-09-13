@@ -21,8 +21,8 @@ C4 = ROOT / "bib-kmad/benchmark/revision_c4"
 OUT = Path(__file__).resolve().parent
 OUT.mkdir(parents=True, exist_ok=True)
 
-FROZEN_A6 = (ROOT / "bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A6"
-                    "/source_partitions/A6_full_kmad/all_modules.csv")
+FROZEN_A6 = (ROOT / "bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A7"
+                    "/source_partitions/A7_full_kmad/all_modules.csv")
 LEIDEN_SUMMARY = (ROOT / "runs/GSE63898/DEWR_result_main/leiden/resolution_1_5"
                          "/leiden_resolution_1_5_summary.csv")
 LABELS = ROOT / "bib-kmad/revision_figures/figure5_cellcycle/module_id_to_final_label.tsv"

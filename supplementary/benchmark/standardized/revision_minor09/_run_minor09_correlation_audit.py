@@ -22,7 +22,7 @@ OUT  = os.path.join(BASE, "bib-kmad/benchmark/revision_minor09")
 
 EXPR   = os.path.join(BASE, "LIHC/data/geo/process/GSE63898_processed/GSE63898_gene_expression_with_symbols.csv")
 META   = os.path.join(BASE, "LIHC/data/geo/process/GSE63898_processed/GSE63898_sample_info.csv")
-FROZEN = os.path.join(BASE, "bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A6/source_partitions/A6_full_kmad/all_modules.csv")
+FROZEN = os.path.join(BASE, "bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A7/source_partitions/A7_full_kmad/all_modules.csv")
 REPRO  = os.path.join(BASE, "runs/GSE63898_verify/cell_cycle/enrich_express/module_scores_GSE63898.csv")
 G25_SCORES = os.path.join(BASE, "runs/GSE25097/result/module_score_validation_final/GSE25097_module_scores.csv")
 
@@ -391,7 +391,7 @@ manifest = {
     },
     "frozen_partition": {
         "file": FROZEN, "sha256": sha256(FROZEN),
-        "method": "K-MAD (A6_full_kmad)", "leiden_resolution": 1.5, "seed": 42,
+        "method": "K-MAD (A7_full_kmad)", "leiden_resolution": 1.5, "seed": 42,
         "n_modules": len(module_ids), "module_ids": module_ids,
     },
     "focus_pair": {

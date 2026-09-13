@@ -29,8 +29,8 @@ ROOT = Path(os.environ.get("KMAD_PROJECT_ROOT", "."))
 OUT = ROOT / "bib-kmad/revision_figures/figure5_cellcycle"
 
 FROZEN = ROOT / "bib-kmad/revision_frozen_benchmark_r1_5_20260901"
-A0 = FROZEN / "03_ablation_A0_A6/source_partitions/A0_original_ppi_leiden/all_modules.csv"
-A6 = FROZEN / "03_ablation_A0_A6/source_partitions/A6_full_kmad/all_modules.csv"
+A0 = FROZEN / "03_ablation_A0_A7/source_partitions/A0_original_ppi_leiden/all_modules.csv"
+A6 = FROZEN / "03_ablation_A0_A7/source_partitions/A7_full_kmad/all_modules.csv"
 OLD_DIR = ROOT / "runs/GSE63898_verify/cell_cycle/module"
 ENRICH_DIR = ROOT / "runs/GSE63898/DEWR_result_main/leiden/resolution_1_5/module_validation_step1/enrichment_results"
 C5 = ROOT / "bib-kmad/benchmark/revision_c5"

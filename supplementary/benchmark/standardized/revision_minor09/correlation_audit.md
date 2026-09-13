@@ -25,8 +25,8 @@ Sample counts were verified programmatically (assertion in the script), not assu
 
 ### Frozen primary K-MAD partition
 
-- File: `bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A6/source_partitions/A6_full_kmad/all_modules.csv`
-- Method `A6_full_kmad`, Leiden resolution **1.5**, seed 42, **12 frozen modules**.
+- File: `bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A7/source_partitions/A7_full_kmad/all_modules.csv`
+- Method `A7_full_kmad`, Leiden resolution **1.5**, seed 42, **12 frozen modules**.
 - Focus pair, taken from the frozen mapping in `benchmark/revision_c5/representative_module_selection_audit.md`
   and `benchmark/revision_c5/cellcycle_sublayer_annotation.md`:
   - **Cell-cycle execution** = `seed42_r1_5_module_03` (28 genes)

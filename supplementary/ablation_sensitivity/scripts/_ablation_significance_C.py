@@ -2,7 +2,7 @@
 """Fisher's exact + BH-FDR on the ALREADY-COMPUTED A0-A6 ablation counts.
 
 No module discovery, no partitioning, no re-evaluation. Reads frozen counts only.
-Primary source: benchmark/cirrhosis-hcc/ablation/ablation_A0_A6_C_reference_HCC.tsv
+Primary source: benchmark/cirrhosis-hcc/ablation/ablation_A0_A7_C_reference_HCC.tsv
   (C direct disease-specific reference, HCC MONDO_0007256, OT 26.06, 120 genes)
 Secondary (reported in chat only, NOT written): the historical r1_5 ablation table.
 """
@@ -16,8 +16,8 @@ import csv, sys
 from scipy.stats import fisher_exact
 
 BASE = PROJECT_ROOT + "/bib-kmad"
-PRIMARY = BASE + "/benchmark/cirrhosis-hcc/ablation/ablation_A0_A6_C_reference_HCC.tsv"
-HIST = BASE + "/revision_frozen_benchmark_r1_5_20260901/corepeel_pathway_level_ablation_A0_A6_r1_5.tsv"
+PRIMARY = BASE + "/benchmark/cirrhosis-hcc/ablation/ablation_A0_A7_C_reference_HCC.tsv"
+HIST = BASE + "/revision_frozen_benchmark_r1_5_20260901/corepeel_pathway_level_ablation_A0_A7_r1_5.tsv"
 OUT = BASE + "/benchmark/cirrhosis-hcc/ablation/corepeel_ablation_significance_C.tsv"
 
 LABEL = {
@@ -27,10 +27,10 @@ LABEL = {
     "A3_semantic_prior_only": "A3 semantic-prior only",
     "A4_topology_semantic_no_propagation": "A4 topology+semantic no propagation",
     "A5_semantic_propagation_only": "A5 semantic propagation only",
-    "A6_full_kmad": "A6 full K-MAD",
+    "A7_full_kmad": "A7 full K-MAD",
 }
 ORDER = ["A1_node_priority_only", "A2_topology_only_dewr", "A3_semantic_prior_only",
-         "A4_topology_semantic_no_propagation", "A5_semantic_propagation_only", "A6_full_kmad"]
+         "A4_topology_semantic_no_propagation", "A5_semantic_propagation_only", "A7_full_kmad"]
 
 
 def bh(pvals):
@@ -88,7 +88,7 @@ def run(counts, tag):
 
 
 prim = run(load(PRIMARY, "unique_significant_pathways", "unique_supported_pathways"),
-           "PRIMARY: C direct reference, HCC (ablation_A0_A6_C_reference_HCC.tsv)")
+           "PRIMARY: C direct reference, HCC (ablation_A0_A7_C_reference_HCC.tsv)")
 
 hist = run(load(HIST, "total_significant_pathways", "disease_supported_pathways",
                 "disease", "HCC"),

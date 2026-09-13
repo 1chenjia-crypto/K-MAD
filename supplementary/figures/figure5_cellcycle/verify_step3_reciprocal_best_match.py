@@ -1,15 +1,15 @@
 # -*- coding: utf-8 -*-
-import os
 from __future__ import print_function
+import os
 import csv, io, os, glob
 ROOT = os.environ.get("KMAD_HOME", ".")
-F=os.path.join(ROOT,"agent_protein/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A6/source_partitions")
+F=os.path.join(ROOT,"agent_protein/bib-kmad/revision_frozen_benchmark_r1_5_20260901/03_ablation_A0_A7/source_partitions")
 def load_partition(p):
     out={}
     with io.open(p,encoding="utf-8-sig") as fh:
         for r in csv.DictReader(fh): out[r["Module"]]=set(r["Genes"].split(";"))
     return out
-A6=load_partition(os.path.join(F,"A6_full_kmad/all_modules.csv"))
+A6=load_partition(os.path.join(F,"A7_full_kmad/all_modules.csv"))
 A0=load_partition(os.path.join(F,"A0_original_ppi_leiden/all_modules.csv"))
 MC={}
 for p in sorted(glob.glob(os.path.join(ROOT,"agent_protein/runs/GSE63898_HCC_vs_Cirrhosis/mcode/mcode_modules/Cluster_*.txt"))):

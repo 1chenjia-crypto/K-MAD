@@ -38,7 +38,7 @@ associations remove the pan-cancer contamination while retaining real, disease-a
 somatic drivers.
 
 ## Benchmark result under C (frozen evaluator), by supported_fraction
-- HCC: **K-MAD #1** (102/237 = 0.430)
+- Final per-disease benchmark results are reported in Supplementary Table S3.
 - colorectal_adenocarcinoma: **K-MAD #1** (55/158 = 0.348)
 - melanoma: **K-MAD #1** (94/440 = 0.214)
 
