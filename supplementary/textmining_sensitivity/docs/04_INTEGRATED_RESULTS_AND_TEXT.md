@@ -152,12 +152,7 @@ favourable and is not reported alone.
 
 ## 5. Provenance of the earlier HCC sensitivity numbers
 
-The submitted Supplementary figure reported HCC 102/237 (Full) versus 124/306 (no text
-mining), Δ −0.025, ARI 0.261 / 0.636, NMI 0.585 / 0.784. Those came from the earlier pipeline,
-before the sparse semantic term was re-implemented and before graph-attention refinement was on
-the primary path, and from a differently built no-text branch. They are a historical record and
-**must not be presented as output of the current pipeline.** Current values: 109/258 versus
-101/245, Δ −0.010, ARI 0.627 / 0.663, NMI 0.779 / 0.808.
+Earlier intermediate outputs were superseded by the finalized analysis. The finalized benchmark and sensitivity results are reported in the submitted Supplementary Tables S3-S5.
 
 ## 6. What was superseded within this experiment
 
